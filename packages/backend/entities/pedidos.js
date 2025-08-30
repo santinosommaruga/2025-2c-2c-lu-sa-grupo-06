@@ -91,7 +91,7 @@ export class ItemPedido{
 const walter = new Usuario(1, "Walter", "elwalas@gmail.com", "1123343232", TipoUsuario.Comprador, new Date)
 const banfield = new DireccionEntrega("Medrano", 930, 4, "B", 1416, "CABA", "CABA", "ARG", 123, 456)
 
-const alfajor = new Producto("23", walter, "alfajor", "Un rasta", "comida", 2000, Moneda.Peso_Arg, 5, "", true)
+const alfajor = new Producto("23", walter, "alfajor", "Un rasta", [], 2000, Moneda.Peso_Arg, 5, [] , true)
 
 const itemAlfajor = new ItemPedido(alfajor, 3)
 
@@ -111,11 +111,5 @@ const cambio1 = new CambioEstadoPedido(new Date("2025-08-30"), EstadoPedido.En_P
 pedido1.historialEstados.push(cambio1)
 
 const suma = pedido1.calcularTotal()
-const sub = itemAlfajor.subTotal()
 
-const precioProd = alfajor.precio
-
-console.log(`el precio del producto es: ${precioProd}`)
-
-console.log(`El subtotal del pedido es: ${sub}`)
 console.log(`El total del pedido es: ${suma}`)
