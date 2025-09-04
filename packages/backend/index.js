@@ -16,6 +16,10 @@ app.get("/hello", (req, res) => {
   res.json({ message: "hello world" });
 });
 
-app.listen(process.env.SERVER_PORT, () => {
-  console.log(`Backend escuchando en puerto ${process.env.SERVER_PORT}`);
+app.get("/health", (req,res) => {
+  res.send("ok")
+})
+
+app.listen(3000, () => {
+  console.log(`Backend escuchando en puerto 3000`);
 });
