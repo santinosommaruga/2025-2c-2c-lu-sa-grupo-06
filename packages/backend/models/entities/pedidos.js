@@ -6,17 +6,21 @@ import{ TipoUsuario, Moneda, EstadoPedido } from "./enums.js";
 
 
 export class Pedido {
-    constructor(id, comprador, items, total, moneda, direccionEntrega, estado, fechaCreacion, historialEstados) {
+    
+    constructor(id, comprador, items, total, moneda, direccionEntrega) {
         this.id = id;
         this.comprador = comprador;
         this.items = items;
         this.total = total;
         this.moneda = moneda;
         this.direccionEntrega = direccionEntrega;
-        this.estado = estado;
-        this.fechaCreacion = fechaCreacion;
-        this.historialEstados = historialEstados; 
+        this.estado = EstadoPedido.Pendiente;
+        this.fechaCreacion = new Date;
+        this.historialEstados = []; 
     }
+
+
+  
 
     calcularTotal(){
         return this.items.map(i => i.subTotal()).reduce((acc, num) => acc + num, 0);
@@ -55,7 +59,7 @@ export class CambioEstadoPedido {
 
 export class DireccionEntrega{
     constructor(calle, altura, piso, departamento, codigoPostal, ciudad, provincia, pais, lat, lon) {
-        this.calle = calle;
+        this.calle = calle; 
         this.altura = altura;
         this.piso = piso;
         this.departamento= departamento;
@@ -67,6 +71,22 @@ export class DireccionEntrega{
         this.lon = lon;
     }
 }
+
+
+/*
+export class DireccionEntrega {
+    constructor({ calle, altura, piso, departamento, codigoPostal, ubicacion, coordenadas }) {
+        this.calle = calle;
+        this.altura = altura;
+        this.piso = piso;
+        this.departamento = departamento;
+        this.codigoPostal = codigoPostal;
+        this.ubicacion = ubicacion;       // { ciudad, provincia, pais }
+        this.coordenadas = coordenadas;   // { lat, lon }
+    }
+}
+
+*/
 
     
 export class ItemPedido{
