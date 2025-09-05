@@ -8,7 +8,7 @@ export class Notificacion{
         this.id = null;
         this.usuarioDestino = usuarioDestino;
         this.mensaje = mensaje;
-        this.fechaAlta = new Date;
+        this.fechaAlta = new Date();
         this.leida = false;
         this.fechaLeida = null;
     }
@@ -18,10 +18,6 @@ export class Notificacion{
         this.fechaLeida = new Date();
     }
 
-    enviar(){
-        //TODO
-        return true
-    }
 }
 
 

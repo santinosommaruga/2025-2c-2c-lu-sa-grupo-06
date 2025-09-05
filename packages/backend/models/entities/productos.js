@@ -1,16 +1,16 @@
 
 export class Producto {
-	constructor(id, vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos, activo = true) {
+	constructor(id, vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
 		this.id = id;
 		this.vendedor = vendedor; // Usuario 
 		this.titulo = titulo;
 		this.descripcion = descripcion;
-		this.categorias = categorias; 
+		this.categorias = categorias;  // List <Categoria>
 		this.precio = precio;
 		this.moneda = moneda; // Moneda
 		this.stock = stock;
 		this.fotos = fotos; // Lista de String
-		this.activo = activo;
+		this.activo = true; // Cuando se instancia, el producto esta activo por defecto
 	}
     
     obtenerPrecio(){
@@ -37,7 +37,7 @@ export class Producto {
 }
 
 export class Categoria{
-    constructor({nombre}){
+    constructor(nombre){
         this.nombre = nombre;
     }
 }
