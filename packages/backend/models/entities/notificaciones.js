@@ -25,16 +25,13 @@ export class FactoryNotificacion{
 
     crearSegunEstadoPedido(estadoPedido){
         
-        let mensaje = null
-
         switch(estadoPedido){
-            case EstadoPedido.Pendiente : mensaje = "X realizo una compra de Y, con un precio de Z, a la direccion W"; break;
-            case EstadoPedido.Enviado : mensaje = "Tu pedido esta en camino"; break;
-            case EstadoPedido.Cancelado : mensaje = "Un pedido fue cancelado"; break;
-            default: break;
+            case EstadoPedido.Pendiente : return "X realizo una compra de Y, con un precio de Z, a la direccion W";
+            case EstadoPedido.Enviado : return "Tu pedido esta en camino";
+            case EstadoPedido.Cancelado : return "Tu pedido fue cancelado";
+            default: throw new Error(`Estado de pedido desconocido: ${estadoPedido}`);
         }
 
-        return
     }
 
     crearSegunPedido(pedido){
@@ -54,17 +51,14 @@ export class FactoryNotificacion{
     }
 
     receptor(estadoPedido){
-
-        let receptor = null
         
         switch(estadoPedido){
-            case EstadoPedido.Pendiente : receptor = TipoUsuario.Vendedor; break;
-            case EstadoPedido.Enviado : receptor = TipoUsuario.Comprador; break;
-            case EstadoPedido.Cancelado : receptor = TipoUsuario.Vendedor; break;
-            default: break;
+            case EstadoPedido.Pendiente : return TipoUsuario.Vendedor;
+            case EstadoPedido.Enviado : return TipoUsuario.Comprador;
+            case EstadoPedido.Cancelado : return TipoUsuario.Vendedor;
+            default: throw new Error(`Estado de pedido desconocido: ${estadoPedido}`);
         }
-
-        return receptor
+return receptor
     }
 
 }
