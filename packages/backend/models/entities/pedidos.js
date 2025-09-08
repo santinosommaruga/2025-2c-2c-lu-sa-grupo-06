@@ -19,9 +19,10 @@ export class Pedido {
         this.historialEstados = []; 
     }
 
-
+    obtenerVendedor(){
+        return this.items[0].producto.vendedor
+    }
   
-
     calcularTotal(){
         return this.items.map(i => i.subTotal()).reduce((acc, num) => acc + num, 0);
     }
@@ -42,6 +43,11 @@ export class Pedido {
     validarStock() {
         // Retorna true si todos los productos están disponibles en la cantidad solicitada
         return this.items.every((i) => i.producto.estaDisponible(i.cantidad));
+    }
+
+
+    obtenerListaProductos(){
+        return this.items.map(it => it.producto.titulo).join(", ")
     }
         
 }
@@ -69,6 +75,10 @@ export class DireccionEntrega{
         this.pais = pais;
         this.lat = lat;
         this.lon = lon;
+    }
+
+    obtenerDireccion(){
+        return this.calle + " " + this.altura + " " + ((this.piso  + this.departamento) || "") + ", " + this.ciudad + ", " + this.pais
     }
 }
 
@@ -100,36 +110,10 @@ export class ItemPedido{
     subTotal(){
         return this.cantidad * this.precioUnitario
     }
+
+
 }
 
 
 
 
-/*  PRUEBAS  */ 
-
-
-const walter = new Usuario(1, "Walter", "elwalas@gmail.com", "1123343232", TipoUsuario.Comprador, new Date)
-const banfield = new DireccionEntrega("Medrano", 930, 4, "B", 1416, "CABA", "CABA", "ARG", 123, 456)
-
-const alfajor = new Producto("23", walter, "alfajor", "Un rasta", [], 2000, Moneda.Peso_Arg, 5, [] , true)
-
-const itemAlfajor = new ItemPedido(alfajor, 3)
-
-const pedido1 = new Pedido(
-    1,
-    walter,
-    [itemAlfajor],
-    100,
-    Moneda.Peso_Arg,
-    banfield,
-    EstadoPedido.En_Preparacion,
-    new Date("2025-08-30"),
-    [] 
-)
-
-const cambio1 = new CambioEstadoPedido(new Date("2025-08-30"), EstadoPedido.En_Preparacion, pedido1, walter, "Qcyo")
-pedido1.historialEstados.push(cambio1)
-
-const suma = pedido1.calcularTotal()
-
-console.log(`El total del pedido es: ${suma}`)

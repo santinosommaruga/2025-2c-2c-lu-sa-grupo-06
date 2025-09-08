@@ -7,5 +7,10 @@ export class Usuario {
         this.tipo = tipo;
         this.fechaAlta = new Date();
     }
+
+
+    obtenerNombre(){
+        return this.nombre;
+    }
 }
 
