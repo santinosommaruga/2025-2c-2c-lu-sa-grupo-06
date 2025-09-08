@@ -96,9 +96,28 @@ export class DireccionEntrega {
     }
 }
 
+
+new DireccionEntrega({
+    calle: "Medrano",
+    altura: 930,
+    piso: 2,
+    departamento: "A",
+    codigoPostal: 1416,
+    ubicacion: {
+        ciudad: "CABA",
+        provincia: "CABA",
+        pais: "ARG"
+    },
+    coordenadas: {
+        lat: 123,
+        lon: 456
+    }
+});
+
+
 */
 
-    
+
 export class ItemPedido{
     constructor(producto, cantidad){
         this.producto = producto
@@ -106,11 +125,9 @@ export class ItemPedido{
         this.precioUnitario = producto.obtenerPrecio()
     }
 
-
     subTotal(){
         return this.cantidad * this.precioUnitario
     }
-
 
 }
 
