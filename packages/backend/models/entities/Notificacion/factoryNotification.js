@@ -1,41 +1,19 @@
-import{ TipoUsuario, EstadoPedido, Moneda } from "./enums.js";
-import{ Pedido, ItemPedido, DireccionEntrega, CambioEstadoPedido } from "./pedidos.js";
-import{ Producto , Categoria } from "./productos.js";
-import{ Usuario } from "./usuarios.js";
-import mensajesES from "../../mensajes_idiomas/mensaje_es.json" with { type: "json" };
-import mensajesEN from "../../mensajes_idiomas/mensaje_en.json" with { type: "json" };
+import mensajesES from "../../../mensajes_idiomas/mensaje_es.json" with { type: "json" };
+import mensajesEN from "../../../mensajes_idiomas/mensaje_en.json" with { type: "json" };
+import { Usuario } from "../usuario.js";
+import { Notificacion } from "./notificacion.js";
+import { TipoUsuario, EstadoPedido } from "../enum.js";
+import { Pedido } from "../Pedido/pedido.js";
 
 const mensajes = {es: mensajesES, en: mensajesEN};
 let lang = 'en';
-
-export class Notificacion{
-    constructor(usuarioDestino, mensaje) {
-        this.id = null;
-        this.usuarioDestino = usuarioDestino;
-        this.mensaje = mensaje;
-        this.fechaAlta = new Date();
-        this.leida = false;
-        this.fechaLeida = null;
-    }
-
-    marcarComoLeida() {
-        this.leida = true;
-        this.fechaLeida = new Date();
-    }
-
-    // cambiarIdioma(nuevoIdioma) {
-    //     return lang = nuevoIdioma;
-    // }
-
-}
 
 
 export class FactoryNotificacion{
 
     crearSegunEstadoPedido(estadoPedido){
        
-        const mensajesIdioma = mensajes[lang]; //|| mensajes["es"];
-            if (!mensajesIdioma) throw new Error(`Idioma desconocido: ${lang}`);
+        const mensajesIdioma = mensajes[lang] || mensajes["es"]; // Tomamos como predeterminado el español
         
         const mensajeBase = mensajesIdioma[estadoPedido];
             if (!mensajeBase) throw new Error(`Estado de pedido desconocido: ${estadoPedido}`);

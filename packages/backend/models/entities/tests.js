@@ -1,31 +1,34 @@
-import { Usuario } from "./usuarios.js";
-import { Pedido, DireccionEntrega, CambioEstadoPedido, ItemPedido } from "./pedidos.js";
-import { EstadoPedido, TipoUsuario, Moneda } from "./enums.js";
-import { Producto, Categoria } from "./productos.js"
-import { Notificacion, FactoryNotificacion } from "./notificaciones.js";
+import { Usuario } from "./usuario.js";
+import { Pedido } from "./Pedido/pedido.js";
+import { EstadoPedido, TipoUsuario, Moneda } from "./enum.js";
+import { Producto} from "./Producto/producto.js";
+import { Notificacion } from "./Notificacion/notificacion.js";
+import { FactoryNotificacion } from "./Notificacion/factoryNotification.js";
+import { CambioEstadoPedido } from "./Pedido/cambioEstadoPedido.js";
+import { DireccionEntrega } from "./Pedido/direccionEntrega.js";
+import { ItemPedido } from "./Pedido/itemPedido.js";
+
+
+
 
 
 /* PRUEBAS */ 
 
-const lucas = new Usuario(2, "lucas", "lucas123@gmail.com", "3423425321", TipoUsuario.Vendedor, new Date())
-const walter = new Usuario(1, "Walter", "elwalas@gmail.com", "1123343232", TipoUsuario.Comprador, new Date())
-const banfield = new DireccionEntrega("Medrano", 930, 2, "A", 1416, "CABA", "CABA", "ARG", 123, 456)
+const lucas = new Usuario("lucas", TipoUsuario.Vendedor)
+const walter = new Usuario("Walter", TipoUsuario.Comprador)
+const banfield = new DireccionEntrega("Medrano", 930, 1416, "CABA", "CABA", "ARG", (123, 456))
 
-const alfajor = new Producto("23", lucas, "alfajor", "Un rasta", [], 2000, Moneda.Peso_Arg, 5, [] , true)
+const alfajor = new Producto(lucas, "alfajor", 2000, Moneda.Peso_Arg, 5)
 
 const itemAlfajor = new ItemPedido(alfajor, 3)
 
 const pedido1 = new Pedido(
-    1,
     walter,
-    [itemAlfajor],
-    100,
     Moneda.Peso_Arg,
-    banfield,
-    EstadoPedido.En_Preparacion,
-    new Date("2025-08-30"),
-    [] 
+    banfield
 )
+
+pedido1.agregarItem(itemAlfajor)
 
 const cambio1 = new CambioEstadoPedido(new Date("2025-08-30"), EstadoPedido.En_Preparacion, pedido1, walter, "Qcyo")
 pedido1.historialEstados.push(cambio1)
