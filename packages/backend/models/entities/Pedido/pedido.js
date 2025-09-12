@@ -1,5 +1,7 @@
-import{ EstadoPedido } from "../enum.js";
+import{ EstadoPedido, estados } from "../enum.js";
 import { Usuario } from "../usuario.js";
+import { CambioEstadoPedido } from "./cambioEstadoPedido.js";
+import { DireccionEntrega } from "./direccionEntrega.js";
 
 
 export class Pedido {
@@ -31,16 +33,12 @@ export class Pedido {
     } 
 
     actualizarEstado(nuevoEstado, usuario, motivo){
-        /*
-        switch(this.estado){
-            case EstadoPedido.Pendiente : if(nuevoEstado != EstadoPedido.Confirmado || nuevoEstado != EstadoPedido.Cancelado){ throw new Error('Cambio de estado no aceptado')};
-            case EstadoPedido.Confirmado : if(nuevoEstado != EstadoPedido.En_Preparacion || nuevoEstado != EstadoPedido.Cancelado){ throw new Error('Cambio de estado no aceptado')};
-            case EstadoPedido.En_Preparacion : if(nuevoEstado != EstadoPedido.Enviado || nuevoEstado != EstadoPedido.Cancelado){ throw new Error('Cambio de estado no aceptado')};
-            case EstadoPedido.Enviado : if(nuevoEstado != EstadoPedido.Entregado || nuevoEstado != EstadoPedido.Cancelado){ throw new Error('Cambio de estado no aceptado')};
-            case EstadoPedido.Entregado : throw new Error('Cambio de estado no aceptado');
-            case EstadoPedido.Cancelado : throw new Error('Cambio de estado no aceptado');
+
+        if(this.estado == EstadoPedido.Cancelado || this.estado == EstadoPedido.Entregado){ 
+            throw new Error(`No se puede cambiar el estado ${this.estado}`); }
             
-        }*/
+        if((this.obtenerNumeroEstado(this.estado) +1 != this.obtenerNumeroEstado(nuevoEstado)) && (nuevoEstado != EstadoPedido.Cancelado)){
+             throw new Error(`No se puede cambiar del estado ${this.estado} al estado ${nuevoEstado}`); }
         
         const estadoNuevo = new CambioEstadoPedido(new Date(), nuevoEstado, this, usuario, motivo)
 
@@ -48,4 +46,8 @@ export class Pedido {
         this.estado = nuevoEstado
     }
 
+
+    obtenerNumeroEstado(estado){
+        return estados.indexOf(estado);
+    }
 }

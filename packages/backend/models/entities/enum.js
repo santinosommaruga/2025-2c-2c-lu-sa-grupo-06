@@ -20,3 +20,11 @@ export const EstadoPedido = Object.freeze({
 });
 
 
+export const estados = [
+            EstadoPedido.Pendiente,
+            EstadoPedido.Confirmado,
+            EstadoPedido.En_Preparacion,
+            EstadoPedido.Enviado,
+            EstadoPedido.Entregado,
+            EstadoPedido.Cancelado
+        ];
