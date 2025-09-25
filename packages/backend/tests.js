@@ -4,9 +4,9 @@ import { EstadoPedido, TipoUsuario, Moneda } from "./models/entities/enum.js";
 import { Producto} from "./models/entities/Producto/producto.js";
 import { Notificacion } from "./models/entities/Notificacion/notificacion.js";
 import { FactoryNotificacion } from "./models/entities/Notificacion/factoryNotification.js";
-import { CambioEstadoPedido } from "./models/entities/Pedido/cambioEstadoPedido.js";
 import { DireccionEntrega } from "./models/entities/Pedido/direccionEntrega.js";
 import { ItemPedido } from "./models/entities/Pedido/itemPedido.js";
+//import { CambioEstadoPedido } from "./models/entities/Pedido/cambioEstadoPedido.js";
 
 
 

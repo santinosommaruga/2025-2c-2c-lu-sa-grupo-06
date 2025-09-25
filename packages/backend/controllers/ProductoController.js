@@ -2,8 +2,8 @@ import { z } from "zod";
 
 export class ProductoController {
 
-    constructor(productoService){
-        this.productoService = productoService;
+    constructor(ProductoService){
+        this.ProductoService = ProductoService;
     }
 
     async obtenerPorVendedor(req, res){
