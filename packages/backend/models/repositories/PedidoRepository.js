@@ -1,0 +1,27 @@
+export class PedidoRepository{
+    constructor(){
+        this.pedidos = [];
+        this.nextId = 1;
+    }
+
+    crear(pedido) {
+        pedido.id = this.nextId++;
+        this.pedidos.push(pedido)
+        return pedido
+    }
+
+    actualizar(id, pedidoModificado){
+        const indice = this.pedidos.findIndex(p => p.id === id);
+        if(indice === -1){
+            return null
+        }
+        const pedidoModificadoConId = {
+            ...this.pedidos[indice],
+            ...pedidoModificado
+        }
+        this.pedidos[indice] = pedidoModificadoConId;
+        return pedidoModificadoConId;
+    }
+}
+
+

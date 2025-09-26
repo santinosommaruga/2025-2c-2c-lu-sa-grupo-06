@@ -1,3 +1,52 @@
+import {PedidoRepository} from "../repositories/PedidoRepository.js"
+import { Pedido } from "../models/entities/Pedido/pedido.js"
 
+export class PedidoService{
+
+    constructor(PedidoRepository){
+        this.PedidoRepository = PedidoRepository
+    }
+
+    async crearPedido(nuevoPedidoJSON){
+        
+        const nuevoPedido = new Pedido(
+            nuevoPedidoJSON.comprador,
+            nuevoPedidoJSON.moneda,
+            nuevoPedidoJSON.direccionEntrega
+        )
+        
+        for (const item of nuevoPedidoJSON.items) {
+            if (!nuevoPedido.validarStock(item)) {
+                throw new Error(`El stock es insuficiente para el producto ${item.id}`);
+            } else {
+                nuevoPedido.agregarItem(item);
+            }
+        } //verificar stock por item. Si no hay stock, tirar error. Si hay, agregar item.
+
+        const pedidoGuardado = await this.PedidoRepository.crear(nuevoPedido)
+
+        // ENVIAR NOTIFICACION AL VENDEDOR
+        const notificacion = FactoryNotificacion.crearSegunPedido(pedidoGuardado) //después habría que ver con tema de idiomas
+        await NotificacionRepository.save(notificacion)
+        
+        return pedidoGuardado
+    }
+
+    async cancelarPedido(pedidoJSON){
+        const pedido = await this.PedidoRepository.obtenerPorId(pedidoJSON.id)
+        if(!pedido){
+            throw new Error(`El pedido con id ${pedidoJSON.id} no existe`)
+        }
+
+        pedido.actualizarEstado("cancelado", pedidoJSON.usuario, pedidoJSON.motivo)
+        const pedidoActualizado = await this.PedidoRepository.actualizar(pedido)
+        
+        // ENVIAR NOTIFICACION AL VENDEDOR
+        const notificacion = FactoryNotificacion.crearSegunPedido(pedido) //después habría que ver con tema de idiomas
+        await NotificacionRepository.save(notificacion)
+        
+        return pedidoActualizado
+    }
+}
 
 

@@ -4,7 +4,7 @@ import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 
 const pathProductos = "/productos";
 
-export default function alojamientoRoutes(getController) {
+export default function productosRoutes(getController) {
     const router = express.Router();
 
     router.use(loggerMiddleware);

@@ -17,7 +17,7 @@ export class Pedido {
         this.historialEstados = []; 
     }
 
-    validarStock(){ return this.items.every((i) => i.producto.estaDisponible(i.cantidad)); } // Retorna true si todos los productos están disponibles en la cantidad solicitada
+    validarStock(item){return item.producto.estaDisponible(item.cantidad)} 
 
     obtenerListaProductos(){ return this.items.map(it => it.producto.titulo).join(", ") }
         

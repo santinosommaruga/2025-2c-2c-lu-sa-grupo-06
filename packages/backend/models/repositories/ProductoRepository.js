@@ -21,7 +21,7 @@ class ProductoRepository{
     }
 
     async eliminar(id){
-         const indice = this.productos.findIndex(aloj => aloj.id === id)
+         const indice = this.productos.findIndex(prod => prod.id === id)
         if(indice === -1) return null
         const producto = this.productos[indice]
         this.productos.splice(indice, 1)
@@ -29,7 +29,7 @@ class ProductoRepository{
     }
 
     async actualizar(id, productoModificado){
-        const indice = this.alojamientos.findIndex(a => a.id === id);
+        const indice = this.productos.findIndex(p => p.id === id);
         if(indice === -1) return null
         const productoActualizado = {
             ...this.productos[indice],
