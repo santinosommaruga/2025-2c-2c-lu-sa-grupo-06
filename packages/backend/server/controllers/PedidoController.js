@@ -42,10 +42,9 @@ export class PedidoController {
 
 }
 
-/*
+
 const pedidoSchema = z.object({
-    idUsuario: z.number().int().positive(),
-    idProducto: z.number().int().positive(),
-    cantidad: z.number().min(1).optional()
+    comprador: z.object({
+        nombre: z.string().min(1, "El nombre es obligatorio"),
+    }),
 });
-*/

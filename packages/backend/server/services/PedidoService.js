@@ -1,4 +1,4 @@
-import {PedidoRepository} from "../repositories/PedidoRepository.js"
+import {PedidoRepository} from "../models/repositories/PedidoRepository.js"
 import { Pedido } from "../models/entities/Pedido/pedido.js"
 
 export class PedidoService{
@@ -17,7 +17,7 @@ export class PedidoService{
         
         for (const item of nuevoPedidoJSON.items) {
             if (!nuevoPedido.validarStock(item)) {
-                throw new Error(`El stock es insuficiente para el producto ${item.id}`);
+                throw new Error(`El stock es insuficiente para el producto ${item.producto.nombre}`);
             } else {
                 nuevoPedido.agregarItem(item);
             }
@@ -40,7 +40,7 @@ export class PedidoService{
 
         pedido.actualizarEstado("cancelado", pedidoJSON.usuario, pedidoJSON.motivo)
         const pedidoActualizado = await this.PedidoRepository.actualizar(pedido)
-        
+
         // ENVIAR NOTIFICACION AL VENDEDOR
         const notificacion = FactoryNotificacion.crearSegunPedido(pedido) //después habría que ver con tema de idiomas
         await NotificacionRepository.save(notificacion)

@@ -1,5 +1,5 @@
 import express from "express";
-import { productosErrorHandler } from "../middlewares/Middleware.js";
+import { productosErrorHandler } from "../middlewares/productosMiddleware.js";
 import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 
 const pathProductos = "/productos";
