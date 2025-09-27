@@ -1,6 +1,7 @@
 import express from "express";
 import { productosErrorHandler } from "../middlewares/productosMiddleware.js";
 import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
+import { ProductoController } from "../controllers/ProductoController.js";
 
 const pathProductos = "/productos";
 
@@ -9,11 +10,16 @@ export default function productosRoutes(getController) {
 
     router.use(loggerMiddleware);
 
+    router.post(pathProductos, (req,res) => {
+        getController(ProductoController).crearProducto(req, res);
+    });
+
+    
 
     //Buscar productos segun vendedor
     router.get(pathProductos + "/:idVendedor", async (req, res, next) => {
         try {
-            await getController(ProductosController).obtenerPorVendedor(req, res);
+            await getController(ProductoController).obtenerPorVendedor(req, res);
         } catch (err) {
             next(err);
         }
@@ -22,7 +28,7 @@ export default function productosRoutes(getController) {
     //Buscar productos mas caros
     router.get(pathProductos + "/:idVendedor/mayor_precio", async (req, res, next) => {
         try {
-            await getController(ProductosController).obtenerMasCaros(req, res);
+            await getController(ProductoController).obtenerMasCaros(req, res);
         } catch (err) {
             next(err);
         }
@@ -31,7 +37,7 @@ export default function productosRoutes(getController) {
     //Buscar productos mas baratos
     router.get(pathProductos + "/:idVendedor/menor_precio", async (req, res, next) => {
         try {
-            await getController(ProductosController).obtenerMasBaratos(req, res);
+            await getController(ProductoController).obtenerMasBaratos(req, res);
         } catch (err) {
             next(err);
         }
@@ -40,14 +46,14 @@ export default function productosRoutes(getController) {
     //Buscar productos mas vendidos
     router.get(pathProductos + "/:idVendedor/mas_vendido", async (req, res, next) => {
         try {
-            await getController(ProductosController).obtenerMasVendidos(req, res);
+            await getController(ProductoController).obtenerMasVendidos(req, res);
         } catch (err) {
             next(err);
         }
     });
 
 
-    router.use(productosErrorHandler);
+    //router.use(productosErrorHandler);
 
     return router;
 }

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+
+
 export class PedidoController {
     constructor(PedidoService){
         this.PedidoService = PedidoService;
@@ -23,8 +25,8 @@ export class PedidoController {
     }
 
     async cancelarPedido(req, res){
-        const pedido = req.body;
-        const resultBody = pedidoSchema.safeParse(pedido);
+        const idPedido = req.body;
+        const resultBody = idPedidoSchema.safeParse(idPedido);
         if(resultBody.error){
             res.status(400).json({ error: resultBody.error.issues });
             return;
@@ -63,17 +65,13 @@ const pedidoSchema = z.object({
   }),
   items: z.array(
     z.object({
-      producto: z.object({
-        vendedor: z.object({
-          nombre: z.string(),
-          tipo: z.enum(["VENDEDOR"])
-        }),
-        titulo: z.string(),
-        precio: z.number(),
-        moneda: z.string(),
-        stock: z.number()
-      }),
-      cantidad: z.number()
-    })
+        idProducto: z.number(),
+        cantidad: z.number()
+      })
   )
+});
+
+const idPedidoSchema = z.object({
+    id: z.number().min(1),
+    motivo: z.string().min(2).max(100)
 });

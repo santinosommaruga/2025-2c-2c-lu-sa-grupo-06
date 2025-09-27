@@ -1,8 +1,8 @@
 import{ EstadoPedido, estados } from "../enum.js";
 import { Usuario } from "../usuario.js";
 import { CambioEstadoPedido } from "./cambioEstadoPedido.js";
-import { DireccionEntrega } from "./direccionEntrega.js";
-import { Producto } from "../Producto/producto.js";
+import { DireccionEntrega } from "./DireccionEntrega.js";
+import { Producto } from "../Producto/Producto.js";
 
 
 export class Pedido {
@@ -41,7 +41,7 @@ export class Pedido {
         if((this.obtenerNumeroEstado(this.estado) +1 != this.obtenerNumeroEstado(nuevoEstado)) && (nuevoEstado != EstadoPedido.Cancelado)){
              throw new Error(`No se puede cambiar del estado ${this.estado} al estado ${nuevoEstado}`); }
         
-        const estadoNuevo = new CambioEstadoPedido(new Date(), nuevoEstado, this, usuario, motivo)
+        const estadoNuevo = new CambioEstadoPedido(new Date(), nuevoEstado, this.id, usuario, motivo)
 
         this.historialEstados.push(estadoNuevo)
         this.estado = nuevoEstado

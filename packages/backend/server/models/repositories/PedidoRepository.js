@@ -22,6 +22,11 @@ export class PedidoRepository{
         this.pedidos[indice] = pedidoModificadoConId;
         return pedidoModificadoConId;
     }
+
+     async obtenerPorId(id){
+        return this.pedidos.filter( (p) => p.id === id)[0]
+    }
+
 }
 
 

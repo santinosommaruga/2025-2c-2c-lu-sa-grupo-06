@@ -1,19 +1,20 @@
-class ProductoRepository{
+import { Producto } from "../entities/Producto/Producto.js";
+
+export class ProductoRepository{
     
     constructor(){
         this.productos = [];
-        this.id = 1;
+        this.nextId = 1;
     }
 
     async crear(producto){
-        this.id++
-        producto.asignarId(id)
+        producto.id = this.nextId++;
         this.productos.push(producto)
         return producto
     }
-
+    
     async buscarPorId(id){
-        return this.productos.filter( (a) => a.id === id)[0]
+        return this.productos.filter( (p) => p.id === id)[0]
     }
 
     async buscarTodos(filtros){
@@ -21,7 +22,7 @@ class ProductoRepository{
     }
 
     async eliminar(id){
-         const indice = this.productos.findIndex(prod => prod.id === id)
+        const indice = this.productos.findIndex(prod => prod.id === id)
         if(indice === -1) return null
         const producto = this.productos[indice]
         this.productos.splice(indice, 1)

@@ -1,8 +1,8 @@
 export class CambioEstadoPedido {
-    constructor(fecha, estado, pedido, usuario, motivo) {
+    constructor(fecha, estado, idPedido, usuario, motivo) {
         this.fecha = fecha;
         this.estado = estado;
-        this.pedido = pedido;
+        this.idPedido = idPedido;
         this.usuario = usuario;
         this.motivo = motivo;
     }

@@ -1,7 +1,7 @@
 import { PedidoController } from '../controllers/PedidoController.js';  
 import express from 'express';
 
-const pathPedido = '/pedido'
+const pathPedido = '/pedidos'
 
 
 export default function pedidosRoutes(getController) {
@@ -11,6 +11,9 @@ export default function pedidosRoutes(getController) {
         getController(PedidoController).crearPedido(req,res);
     });
 
+    router.delete(pathPedido, (req,res)=>{
+        getController(PedidoController).cancelarPedido(req,res);
+    });
 
     return router;
 }

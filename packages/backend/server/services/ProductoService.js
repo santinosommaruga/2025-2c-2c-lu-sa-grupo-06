@@ -1,8 +1,29 @@
+ import { Producto } from "../models/entities/Producto/Producto.js"; 
+import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
+
+
 export class ProductoService {
 
     constructor(ProductoRepository){
         this.ProductoRepository = ProductoRepository
     }
+
+    async crearProducto(nuevoProductoJSON){
+
+        const nuevoProducto = new Producto(
+            nuevoProductoJSON.vendedor,
+            nuevoProductoJSON.titulo,
+            nuevoProductoJSON.precio,
+            nuevoProductoJSON.moneda,
+            nuevoProductoJSON.stock
+
+        )
+
+        const productoGuardado = await this.ProductoRepository.crear(nuevoProducto)
+
+        return productoGuardado
+    }
+
 
 
     async buscarTodos(page, limit, filtros){

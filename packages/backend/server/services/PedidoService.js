@@ -1,14 +1,17 @@
-import {PedidoRepository} from "../models/repositories/PedidoRepository.js"
+import { PedidoRepository } from "../models/repositories/PedidoRepository.js"
+import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
 import { Pedido } from "../models/entities/Pedido/pedido.js"
 import { ItemPedido } from "../models/entities/Pedido/itemPedido.js"
-import { Producto } from "../models/entities/Producto/producto.js"
+import { Producto } from "../models/entities/Producto/Producto.js"
 import { NotificacionRepository } from "../models/repositories/NotificacionRepository.js"
 import { FactoryNotificacion } from "../models/entities/Notificacion/factoryNotificacion.js"
+import { EstadoPedido } from "../models/entities/enum.js"
 
 export class PedidoService{
 
-    constructor(PedidoRepository){
-        this.PedidoRepository = PedidoRepository
+    constructor(PedidoRepository, ProductoRepository){
+        this.PedidoRepository = PedidoRepository;
+        this.ProductoRepository = ProductoRepository
     }
 
     async crearPedido(nuevoPedidoJSON){
@@ -20,17 +23,13 @@ export class PedidoService{
         )
         
         for (const item of nuevoPedidoJSON.items) {
-            const producto = new Producto(
-                item.producto.vendedor,
-                item.producto.titulo,
-                item.producto.precio,
-                item.producto.moneda,
-                item.producto.stock
-            );
+            const producto = await this.ProductoRepository.buscarPorId(item.idProducto); //Buscar producto en BD por id
+
+            if (!producto) {
+                throw new Error(`El producto con id ${item.idProducto} no existe`);
+            }
 
             const itemPedido = new ItemPedido(producto, item.cantidad);
-
-
 
             if (!nuevoPedido.validarStock(itemPedido)) {
                 throw new Error(`El stock es insuficiente para el producto ${itemPedido.producto.titulo}`);
@@ -55,8 +54,8 @@ export class PedidoService{
             throw new Error(`El pedido con id ${pedidoJSON.id} no existe`)
         }
 
-        pedido.actualizarEstado("cancelado", pedidoJSON.usuario, pedidoJSON.motivo)
-        const pedidoActualizado = await this.PedidoRepository.actualizar(pedido)
+        pedido.actualizarEstado(EstadoPedido.Cancelado, pedido.usuario, pedidoJSON.motivo)
+        const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido)
 
         // ENVIAR NOTIFICACION AL VENDEDOR
         //const notificacion = FactoryNotificacion.crearSegunPedido(pedido) //después habría que ver con tema de idiomas
