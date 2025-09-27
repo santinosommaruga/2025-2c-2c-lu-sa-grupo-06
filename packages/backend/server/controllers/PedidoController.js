@@ -44,7 +44,36 @@ export class PedidoController {
 
 
 const pedidoSchema = z.object({
-    comprador: z.object({
-        nombre: z.string().min(1, "El nombre es obligatorio"),
-    }),
+  comprador: z.object({
+    nombre: z.string(),
+    tipo: z.enum(["COMPRADOR"])
+  }),
+  moneda: z.string(),
+  direccionEntrega: z.object({
+    calle: z.string(),
+    altura: z.number(),
+    codigoPostal: z.number(),
+    ciudad: z.string(),
+    provincia: z.string(),
+    pais: z.string(),
+    coordenadas: z.object({
+      lat: z.number(),
+      lon: z.number()
+    })
+  }),
+  items: z.array(
+    z.object({
+      producto: z.object({
+        vendedor: z.object({
+          nombre: z.string(),
+          tipo: z.enum(["VENDEDOR"])
+        }),
+        titulo: z.string(),
+        precio: z.number(),
+        moneda: z.string(),
+        stock: z.number()
+      }),
+      cantidad: z.number()
+    })
+  )
 });

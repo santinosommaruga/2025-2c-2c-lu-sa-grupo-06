@@ -4,7 +4,7 @@ import{ Categoria } from "./categoriaProducto.js";
 
 export class Producto {
 	
-	constructor(vendedor, titulo, /*descripcion, */precio, moneda, stock) {
+	constructor(vendedor, titulo, precio, moneda, stock) {
 		this.id = null;
 		this.vendedor = vendedor; // Usuario 
 		this.titulo = titulo;
