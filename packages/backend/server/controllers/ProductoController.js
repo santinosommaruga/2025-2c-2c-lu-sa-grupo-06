@@ -27,7 +27,7 @@ export class ProductoController {
         const { page = 1, limit = 10 } = req.query;
         const filtros = req.query;
         
-        const productosPaginados = await this.productoService.buscarTodos(page, limit, filtros);
+        const productosPaginados = await this.ProductoService.buscarTodos(page, limit, filtros);
 
         if (productosPaginados === null) {
             return res.status(204).send();
@@ -41,7 +41,7 @@ export class ProductoController {
         const { page = 1, limit = 10 } = req.query;
         const filtros = req.query;
         
-        const productosPaginados = await this.productoService.buscarMasCaros(page, limit, filtros);
+        const productosPaginados = await this.ProductoService.buscarMasCaros(page, limit, filtros);
 
         if (productosPaginados === null) {
             return res.status(204).send();
@@ -54,7 +54,7 @@ export class ProductoController {
         const { page = 1, limit = 10 } = req.query;
         const filtros = req.query;
         
-        const productosPaginados = await this.productoService.buscarMasBaratos(page, limit, filtros);
+        const productosPaginados = await this.ProductoService.buscarMasBaratos(page, limit, filtros);
 
         if (productosPaginados === null) {
             return res.status(204).send();
@@ -68,7 +68,7 @@ export class ProductoController {
         const { page = 1, limit = 10 } = req.query;
         const filtros = req.query;
         
-        const productosPaginados = await this.productoService.buscarMasVendidos(page, limit, filtros);
+        const productosPaginados = await this.ProductoService.buscarMasVendidos(page, limit, filtros);
 
         if (productosPaginados === null) {
             return res.status(204).send();

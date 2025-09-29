@@ -1,4 +1,7 @@
-import { ProductoRepository } from '../models/repositories/ProductoRepository';
+
+import { jest } from '@jest/globals';
+import { ProductoRepository } from '../server/models/repositories/ProductoRepository.js'
+
 
 
 describe('ProductoRepository', () => {
