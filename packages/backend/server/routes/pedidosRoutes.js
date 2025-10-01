@@ -11,15 +11,13 @@ export default function pedidosRoutes(getController) {
         getController(PedidoController).crearPedido(req,res);
     });
 
-    router.delete(pathPedido, (req,res)=>{
-        getController(PedidoController).cancelarPedido(req,res);
-    });
-
     router.get(pathPedido, (req,res)=>{
         getController(PedidoController).listarPedidos(req,res);
     });
 
-    //marcar un pedido como enviado
+    router.put(`${pathPedido}/:id/cancelar`, (req, res) => {
+        getController(PedidoController).cancelarPedido(req, res);
+    });
 
     router.put(`${pathPedido}/:id/enviar`, (req, res) => {
         getController(PedidoController).enviarPedido(req, res);
