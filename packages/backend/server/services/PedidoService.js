@@ -6,12 +6,15 @@ import { Producto } from "../models/entities/Producto/Producto.js"
 import { NotificacionRepository } from "../models/repositories/NotificacionRepository.js"
 import { FactoryNotificacion } from "../models/entities/Notificacion/factoryNotificacion.js"
 import { EstadoPedido } from "../models/entities/enum.js"
+import { NotificacionService } from "./NotificacionService.js"
 
 export class PedidoService{
 
-    constructor(PedidoRepository, ProductoRepository){
+    constructor(PedidoRepository, ProductoRepository, NotificacionService){
         this.PedidoRepository = PedidoRepository;
-        this.ProductoRepository = ProductoRepository
+        this.ProductoRepository = ProductoRepository;
+        this.NotificacionService = NotificacionService //duda
+        
     }
 
     async crearPedido(nuevoPedidoJSON){
@@ -44,6 +47,8 @@ export class PedidoService{
         // ENVIAR NOTIFICACION AL VENDEDOR
         //const notificacion = FactoryNotificacion.crearSegunPedido(pedidoGuardado) //después habría que ver con tema de idiomas
         //await NotificacionRepository.save(notificacion)
+
+        this.NotificacionService.enviarNotificacion(pedidoGuardado)
         
         return pedidoGuardado
     }
@@ -60,6 +65,8 @@ export class PedidoService{
         // ENVIAR NOTIFICACION AL VENDEDOR
         //const notificacion = FactoryNotificacion.crearSegunPedido(pedido) //después habría que ver con tema de idiomas
         //await NotificacionRepository.save(notificacion)
+
+        this.NotificacionService.enviarNotificacion(pedidoActualizado)
 
         return pedidoActualizado
     }
@@ -81,6 +88,8 @@ export class PedidoService{
         // ENVIAR NOTIFICACION AL VENDEDOR
         //const notificacion = FactoryNotificacion.crearSegunPedido(pedido) //después habría que ver con tema de idiomas
         //await NotificacionRepository.save(notificacion)
+
+        this.NotificacionService.enviarNotificacion(pedidoActualizado)
 
         return pedidoActualizado;
     }

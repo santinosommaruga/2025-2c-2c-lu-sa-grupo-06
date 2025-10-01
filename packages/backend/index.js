@@ -10,6 +10,10 @@ import { PedidoRepository } from "./server/models/repositories/PedidoRepository.
 import { ProductoRepository } from "./server/models/repositories/ProductoRepository.js";
 import { ProductoService } from "./server/services/ProductoService.js";
 import { ProductoController } from "./server/controllers/ProductoController.js";
+import { NotificacionRepository } from "./server/models/repositories/NotificacionRepository.js";
+import { NotificacionController } from "./server/controllers/NotificacionController.js";
+import { Notificacion } from "./server/models/entities/Notificacion/notificacion.js";
+import { NotificacionService } from "./server/services/NotificacionService.js";
 
 const app = express();
 app.use(express.json());
@@ -25,14 +29,20 @@ app.get("/health", (req,res) => {
 
 const productoRepository = new ProductoRepository()
 const pedidoRepository = new PedidoRepository()
-const productoService = new ProductoService(productoRepository)
-const productoController = new ProductoController(productoService)
+const notificacionRepository = new NotificacionRepository()
 
-const pedidoService = new PedidoService(pedidoRepository, productoRepository)
+const productoService = new ProductoService(productoRepository)
+const notificacionService = new NotificacionService(notificacionRepository)
+const pedidoService = new PedidoService(pedidoRepository, productoRepository, notificacionService)
+
+
+const productoController = new ProductoController(productoService)
+const notificacionController = new NotificacionController(notificacionService)
 const pedidosController = new PedidoController(pedidoService)
 
 server.setController(ProductoController, productoController)
 server.setController(PedidoController, pedidosController)
+server.setController(NotificacionController, notificacionController)
 
 routes.forEach(route => server.addRoute(route))
 server.configureRoutes();

@@ -1,4 +1,4 @@
-import{ Usuario } from "../usuario.js";
+import{ Usuario } from "../Usuario.js";
 
 export class Notificacion{
     constructor(usuarioDestino, mensaje) {
