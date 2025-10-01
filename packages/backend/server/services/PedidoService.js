@@ -68,6 +68,21 @@ export class PedidoService{
         const pedidos = await this.PedidoRepository.listarTodos()
         return pedidos
     }
+
+    async enviarPedido(id) {
+        const pedido = await this.PedidoRepository.obtenerPorId(id);
+        if (!pedido) {
+            throw new Error(`El pedido con id ${id} no existe`);
+        }
+
+        pedido.actualizarEstado(EstadoPedido.Enviado, pedido.usuario);
+        const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido);
+
+        // ENVIAR NOTIFICACION AL VENDEDOR
+        //const notificacion = FactoryNotificacion.crearSegunPedido(pedido) //después habría que ver con tema de idiomas
+        //await NotificacionRepository.save(notificacion)
+
+        return pedidoActualizado;
+    }
+
 }
-
-

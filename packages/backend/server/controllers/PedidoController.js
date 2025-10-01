@@ -46,6 +46,17 @@ export class PedidoController {
         const pedidos = await this.PedidoService.listarPedidos();
         res.status(200).json(pedidos);
     }
+
+    async enviarPedido(req, res) {
+        const id = parseInt(req.params.id, 10);
+        const resultado = await this.PedidoService.enviarPedido(id);
+        if (resultado) {
+            res.status(200).json(resultado);
+        } else {
+            res.status(404).json({ error: "Pedido no encontrado" });
+        }
+    }
+
 }
 
 

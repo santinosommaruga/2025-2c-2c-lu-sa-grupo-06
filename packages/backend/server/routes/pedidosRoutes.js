@@ -19,6 +19,11 @@ export default function pedidosRoutes(getController) {
         getController(PedidoController).listarPedidos(req,res);
     });
 
+    //marcar un pedido como enviado
+
+    router.put(`${pathPedido}/:id/enviar`, (req, res) => {
+        getController(PedidoController).enviarPedido(req, res);
+    });
 
     return router;
 }

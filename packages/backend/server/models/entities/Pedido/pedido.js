@@ -38,7 +38,7 @@ export class Pedido {
         if(this.estado == EstadoPedido.Cancelado || this.estado == EstadoPedido.Entregado){ 
             throw new Error(`No se puede cambiar el estado ${this.estado}`); }
             
-        if((this.obtenerNumeroEstado(this.estado) +1 != this.obtenerNumeroEstado(nuevoEstado)) && (nuevoEstado != EstadoPedido.Cancelado)){
+        if((this.obtenerNumeroEstado(this.estado) /*+1 !=*/ > this.obtenerNumeroEstado(nuevoEstado)) && (nuevoEstado != EstadoPedido.Cancelado)){
              throw new Error(`No se puede cambiar del estado ${this.estado} al estado ${nuevoEstado}`); }
         
         const estadoNuevo = new CambioEstadoPedido(new Date(), nuevoEstado, this.id, usuario, motivo)
