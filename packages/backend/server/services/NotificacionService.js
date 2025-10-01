@@ -3,8 +3,9 @@ import { FactoryNotificacion } from "../models/entities/Notificacion/factoryNoti
 import { NotificacionRepository } from "../models/repositories/NotificacionRepository.js";
 
 export class NotificacionService {
-    constructor(NotificacionRepository) {
+    constructor(NotificacionRepository, FactoryNotificacion) {
         this.NotificacionRepository = NotificacionRepository;
+        this.FactoryNotificacion = FactoryNotificacion;
     }
 
     async enviarNotificacion(pedido) {
@@ -13,7 +14,7 @@ export class NotificacionService {
             mensaje
         });*/
 
-        const notificacion = FactoryNotificacion.crearSegunPedido(pedido)
+        const notificacion = this.FactoryNotificacion.crearSegunPedido(pedido)
 
 
        await this.notificacionRepository.save(notificacion);

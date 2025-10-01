@@ -21,6 +21,8 @@ export class Pedido {
     validarStock(item){return item.producto.estaDisponible(item.cantidad)} 
 
     obtenerListaProductos(){ return this.items.map(it => it.producto.titulo).join(", ") }
+
+    obtenerNombreComprador(){ return this.comprador.obtenerNombre() }
         
     agregarItem(item){ this.items.push(item) }
 

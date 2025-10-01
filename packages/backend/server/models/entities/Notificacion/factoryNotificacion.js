@@ -24,7 +24,7 @@ export class FactoryNotificacion {
   crearSegunPedido(pedido) {
     const claveMensaje = pedido.estado;
     const valores = {
-      COMPRADOR: pedido.comprador.obtenerNombre(),
+      COMPRADOR: pedido.obtenerNombreComprador(),
       PRODUCTOS: pedido.obtenerListaProductos(),
       PRECIO: pedido.calcularTotal(),
       DIRECCION: pedido.direccionEntrega.obtenerDireccion()
