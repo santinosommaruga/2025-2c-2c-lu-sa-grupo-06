@@ -1,0 +1,5 @@
+{
+  "Pendiente": "El pedido está pendiente. Comprador: ${COMPRADOR}, Productos: ${PRODUCTOS}, Precio: ${PRECIO}, Dirección: ${DIRECCION}.",
+  "Enviado": "El pedido ha sido enviado a ${DIRECCION}. Comprador: ${COMPRADOR}.",
+  "Cancelado": "El pedido fue cancelado por ${COMPRADOR}."
+}

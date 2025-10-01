@@ -1,4 +1,4 @@
-import{ Usuario } from "../usuario.js";
+import{ Usuario } from "../Usuario.js";
 import{ TipoUsuario, Moneda } from "../enum.js";
 import{ Categoria } from "./categoriaProducto.js";
 
