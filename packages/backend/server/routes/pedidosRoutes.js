@@ -15,5 +15,10 @@ export default function pedidosRoutes(getController) {
         getController(PedidoController).cancelarPedido(req,res);
     });
 
+    router.get(pathPedido, (req,res)=>{
+        getController(PedidoController).listarPedidos(req,res);
+    });
+
+
     return router;
 }

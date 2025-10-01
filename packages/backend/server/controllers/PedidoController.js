@@ -42,6 +42,10 @@ export class PedidoController {
     
     }
 
+    async listarPedidos(req, res){
+        const pedidos = await this.PedidoService.listarPedidos();
+        res.status(200).json(pedidos);
+    }
 }
 
 

@@ -63,6 +63,11 @@ export class PedidoService{
 
         return pedidoActualizado
     }
+
+    async listarPedidos(){
+        const pedidos = await this.PedidoRepository.listarTodos()
+        return pedidos
+    }
 }
 
 

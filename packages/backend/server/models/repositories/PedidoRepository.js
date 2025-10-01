@@ -4,13 +4,13 @@ export class PedidoRepository{
         this.nextId = 1;
     }
 
-    crear(pedido) {
+    async crear(pedido) {
         pedido.id = this.nextId++;
         this.pedidos.push(pedido)
         return pedido
     }
 
-    actualizar(id, pedidoModificado){
+    async actualizar(id, pedidoModificado){
         const indice = this.pedidos.findIndex(p => p.id === id);
         if(indice === -1){
             return null
@@ -23,8 +23,12 @@ export class PedidoRepository{
         return pedidoModificadoConId;
     }
 
-     async obtenerPorId(id){
+    async obtenerPorId(id){
         return this.pedidos.filter( (p) => p.id === id)[0]
+    }
+
+    async listarTodos(){
+        return this.pedidos;
     }
 
 }
