@@ -1,28 +1,37 @@
 import { PedidoRepository } from "../models/repositories/PedidoRepository.js"
 import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
-import { Pedido } from "../models/entities/Pedido/pedido.js"
+import { Pedido } from "../models/entities/Pedido/Pedido.js"
 import { ItemPedido } from "../models/entities/Pedido/itemPedido.js"
 import { Producto } from "../models/entities/Producto/Producto.js"
 import { NotificacionRepository } from "../models/repositories/NotificacionRepository.js"
 import { FactoryNotificacion } from "../models/entities/Notificacion/factoryNotificacion.js"
 import { EstadoPedido } from "../models/entities/enum.js"
 import { NotificacionService } from "./NotificacionService.js"
+import { UsuarioRepository } from "../models/repositories/UsuarioRepository.js"
+import { DireccionEntrega } from "../models/entities/Pedido/DireccionEntrega.js"
 
 export class PedidoService{
 
-    constructor(PedidoRepository, ProductoRepository, NotificacionService){
+    constructor(PedidoRepository, ProductoRepository, NotificacionService, UsuarioRepository){
         this.PedidoRepository = PedidoRepository;
         this.ProductoRepository = ProductoRepository;
-        this.NotificacionService = NotificacionService //duda
-        
+        this.NotificacionService = NotificacionService; //duda
+        this.UsuarioRepository = UsuarioRepository;
     }
 
     async crearPedido(nuevoPedidoJSON){
+        const comprador = await this.UsuarioRepository.buscarPorId(nuevoPedidoJSON.compradorId);
+
+        if (!comprador || comprador.tipo !== "COMPRADOR") {
+            throw new Error(`El comprador con id ${nuevoPedidoJSON.compradorId} no existe o no es un comprador`);
+        }
+
+        const direccionEntrega = new DireccionEntrega(nuevoPedidoJSON.direccionEntrega.calle, nuevoPedidoJSON.direccionEntrega.altura, nuevoPedidoJSON.direccionEntrega.codigoPostal);
         
         const nuevoPedido = new Pedido(
-            nuevoPedidoJSON.comprador,
+            comprador,
             nuevoPedidoJSON.moneda,
-            nuevoPedidoJSON.direccionEntrega
+            direccionEntrega
         )
         
         for (const item of nuevoPedidoJSON.items) {
@@ -45,8 +54,6 @@ export class PedidoService{
         const pedidoGuardado = await this.PedidoRepository.crear(nuevoPedido)
 
         // ENVIAR NOTIFICACION AL VENDEDOR
-        //const notificacion = FactoryNotificacion.crearSegunPedido(pedidoGuardado) //después habría que ver con tema de idiomas
-        //await NotificacionRepository.save(notificacion)
 
         this.NotificacionService.enviarNotificacion(pedidoGuardado)
         

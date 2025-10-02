@@ -8,9 +8,12 @@ export class NotificacionController{
     
     async obtenerNotificaciones(req, res) {
         const idUsuario = req.params.id
-        const leidas = req.query
+        const boolLeidas = marcarComoLeidaSchema.safeParse(req.query)
+        if (!boolLeidas.success) {
+            return res.status(400).json({ errores: boolLeidas.error.errors })
+        }
 
-        const notificaciones = await this.NotificacionService.obtenerNotificacionesLeidasDeUsuario(idUsuario, leidas)
+        const notificaciones = await this.NotificacionService.obtenerNotificacionesLeidasDeUsuario(idUsuario, boolLeidas.data.leidas)
         if (notificaciones === null) {
             return res.status(204).send()
         }
@@ -29,3 +32,7 @@ export class NotificacionController{
 
 
 }
+
+const marcarComoLeidaSchema = z.object({
+    leidas: z.string().transform((val) => val === "true")
+});

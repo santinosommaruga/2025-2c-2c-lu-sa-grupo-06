@@ -1,17 +1,23 @@
- import { Producto } from "../models/entities/Producto/Producto.js"; 
+import { Producto } from "../models/entities/Producto/Producto.js"; 
 import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
-
+import { UsuarioRepository } from "../models/repositories/UsuarioRepository.js"
 
 export class ProductoService {
 
-    constructor(ProductoRepository){
+    constructor(ProductoRepository, UsuarioRepository){
         this.ProductoRepository = ProductoRepository
+        this.UsuarioRepository = UsuarioRepository
     }
 
     async crearProducto(nuevoProductoJSON){
+        const vendedor = await this.UsuarioRepository.buscarPorId(nuevoProductoJSON.vendedorId);
+
+        if (!vendedor || vendedor.tipo !== "VENDEDOR") {
+            throw new Error(`El vendedor con id ${nuevoProductoJSON.vendedorId} no existe o no es un vendedor`);
+        }
 
         const nuevoProducto = new Producto(
-            nuevoProductoJSON.vendedor,
+            vendedor,
             nuevoProductoJSON.titulo,
             nuevoProductoJSON.precio,
             nuevoProductoJSON.moneda,

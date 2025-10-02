@@ -15,6 +15,7 @@ import { NotificacionController } from "./server/controllers/NotificacionControl
 import { Notificacion } from "./server/models/entities/Notificacion/notificacion.js";
 import { NotificacionService } from "./server/services/NotificacionService.js";
 import { FactoryNotificacion } from "./server/models/entities/Notificacion/factoryNotificacion.js";
+import { UsuarioRepository } from "./server/models/repositories/UsuarioRepository.js";
 
 const app = express();
 app.use(express.json());
@@ -28,15 +29,17 @@ app.get("/health", (req,res) => {
   res.send("ok")
 })
 
+
+const usuarioRepository = new UsuarioRepository()
 const productoRepository = new ProductoRepository()
 const pedidoRepository = new PedidoRepository()
 const notificacionRepository = new NotificacionRepository()
 
 const factoryNotificacion = new FactoryNotificacion()
 
-const productoService = new ProductoService(productoRepository)
+const productoService = new ProductoService(productoRepository, usuarioRepository)
 const notificacionService = new NotificacionService(notificacionRepository, factoryNotificacion)
-const pedidoService = new PedidoService(pedidoRepository, productoRepository, notificacionService)
+const pedidoService = new PedidoService(pedidoRepository, productoRepository, notificacionService, usuarioRepository)
 
 
 const productoController = new ProductoController(productoService)

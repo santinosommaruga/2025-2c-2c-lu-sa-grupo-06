@@ -9,22 +9,14 @@ export class NotificacionService {
     }
 
     async enviarNotificacion(pedido) {
-       /* const notificacion = new Notificacion({
-            usuarioDestino,
-            mensaje
-        });*/
-
         const notificacion = this.FactoryNotificacion.crearSegunPedido(pedido)
-
-
-       await this.notificacionRepository.save(notificacion);
+        await this.NotificacionRepository.save(notificacion);
 
     }
 
-    async obtenerNotificacionesLeidasDeUsuario(usuario, leidas){
-       const notificaciones = await this.NotificacionRepository.filtrarNotificacionesLeidas(usuario, leidas)
-       return notificaciones
-        
+    async obtenerNotificacionesLeidasDeUsuario(idUsuario, leidas){
+       const notificaciones = await this.NotificacionRepository.filtrarNotificacionesLeidas(idUsuario, leidas)
+       return notificaciones 
     }
 
     async marcarComoLeida(idNotificacion){

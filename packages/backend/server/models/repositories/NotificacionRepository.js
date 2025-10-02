@@ -34,13 +34,13 @@ export class NotificacionRepository {
         this.notificaciones = this.notificaciones.filter(n => n.id !== id);
     }
 
-    obtenerPorUsuario(idUsuario){
-        return this.notificaciones.find(n=> n.usuarioDestino.id === idUsuario)
+    obtenerPorUsuarioID(idUsuario){
+        return this.notificaciones.filter(n=> n.usuarioDestino.id === idUsuario)
     }
 
     filtrarNotificacionesLeidas(idUsuario, leidas){
 
-        this.obtenerPorUsuario(idUsuario)
+        const todas = this.obtenerPorUsuarioID(idUsuario)
         if (leidas === true){ 
             return todas.filter(n=> n.leida === true);
         } else{
