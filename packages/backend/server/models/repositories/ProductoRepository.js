@@ -1,44 +1,62 @@
 import { Producto } from "../entities/Producto/Producto.js";
+import { ProductoModel } from "../schemas/ProductoSchema.js";
 
 export class ProductoRepository{
     
     constructor(){
-        this.productos = [];
-        this.nextId = 1;
+        this.model = ProductoModel
     }
 
-    async crear(producto){
-        producto.id = this.nextId++;
-        this.productos.push(producto)
-        return producto
-    }
+    // async crear(producto){
+    //     producto.id = this.nextId++;
+    //     this.productos.push(producto)
+    //     return producto
+    // }
     
-    async buscarPorId(id){
-        return this.productos.filter( (p) => p.id === id)[0]
+    async guardar(producto) {
+        const nuevoproducto = new this.model(producto);
+        return await nuevoproducto.save();
+        //este metodo puede guardar y actualizar, pero hay que poner una cosa mas
     }
+
+    async buscarPorId(id){
+       // return this.productos.filter( (p) => p.id === id)[0]
+       return await this.model.findById(id);
+    }
+
 
     async buscarTodos(filtros){
-        return this.productos //ver lo de los filtros
+//        return this.productos //ver lo de los filtros
+      return await this.model.findById(id);
     }
+
+
 
     async eliminar(id){
-        const indice = this.productos.findIndex(prod => prod.id === id)
-        if(indice === -1) return null
-        const producto = this.productos[indice]
-        this.productos.splice(indice, 1)
-        return producto
+        // const indice = this.productos.findIndex(prod => prod.id === id)
+        // if(indice === -1) return null
+        // const producto = this.productos[indice]
+        // this.productos.splice(indice, 1)
+        // return producto
+        return await this.model.findByIdAndDelete(id);
     }
 
-    async actualizar(id, productoModificado){
-        const indice = this.productos.findIndex(p => p.id === id);
-        if(indice === -1) return null
-        const productoActualizado = {
-            ...this.productos[indice],
-            ...productoModificado
-        }
-        this.productos[indice] = productoActualizado
-        return productoActualizado
+    // async actualizar(id, productoModificado){
+    //     const indice = this.productos.findIndex(p => p.id === id);
+    //     if(indice === -1) return null
+    //     const productoActualizado = {
+    //         ...this.productos[indice],
+    //         ...productoModificado
+    //     }
+    //     this.productos[indice] = productoActualizado
+    //     return productoActualizado
+    // }
+
+    async encontrarPorFiltros(filtros = {}){
+        return await this.model.find(filtros);
     }
+
+    //no se bien como funciona pero creo que ahorraria la logica de abajo
 
     async buscarPorPagina(numeroPagina, elementosXPagina, filtros){
         const offset = (numeroPagina - 1) * elementosXPagina;

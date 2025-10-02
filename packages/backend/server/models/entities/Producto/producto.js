@@ -18,17 +18,17 @@ export class Producto {
 		this.cantidadVentas = 0;
 	}
     
-    obtenerPrecio(){ return this.precio }
+    //obtenerPrecio(){ return this.precio }
 
     estaDisponible(cantidad) { return this.stock >= cantidad }
 
 	aumentarStock(cantidad) { this.stock += cantidad }
 
-	agregarFoto(foto){ this.fotos.push(foto) }
+	//agregarFoto(foto){ this.fotos.push(foto) }
 
-	agregarCategoria(categoria){ this.categorias.push(categoria) }
+	//agregarCategoria(categoria){ this.categorias.push(categoria) }
 
-	agregarDescripcion(descripcion){ this.descripcion = descripcion }
+	//agregarDescripcion(descripcion){ this.descripcion = descripcion }
 
 	aumentarVentas(cantidad){ this.cantidadVentas += cantidad }
 
@@ -41,9 +41,9 @@ export class Producto {
 	}
 
 
-	asignarId(id){
-		this.id = id
-	}
+	// asignarId(id){
+	// 	this.id = id
+	// }
 }
 
 

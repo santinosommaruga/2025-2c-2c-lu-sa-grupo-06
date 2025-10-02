@@ -36,6 +36,7 @@
   },
   "homepage": "https://github.com/ddso-utn/2025-2c-2c-lu-sa-grupo-06#readme",
   "dependencies": {
+    "mongoose": "^8.18.3",
     "zod": "^4.1.11"
   }
 }
