@@ -1,3 +1,5 @@
+import { Pedido } from "../entities/Pedido/Pedido.js";
+
 export class PedidoRepository{
     constructor(){
         this.pedidos = [];
@@ -6,8 +8,8 @@ export class PedidoRepository{
 
     async crear(pedido) {
         pedido.id = this.nextId++;
-        this.pedidos.push(pedido)
-        return pedido
+        this.pedidos.push(pedido);
+        return pedido;
     }
 
     async actualizar(id, pedidoModificado){

@@ -61,12 +61,9 @@ export class PedidoController {
 
 
 const pedidoSchema = z.object({
-  comprador: z.object({
-    nombre: z.string(),
-    tipo: z.enum(["COMPRADOR"])
-  }),
-  moneda: z.string(),
-  direccionEntrega: z.object({
+    compradorId: z.number().min(1),
+    moneda: z.string(),
+    direccionEntrega: z.object({
     calle: z.string(),
     altura: z.number(),
     codigoPostal: z.number(),

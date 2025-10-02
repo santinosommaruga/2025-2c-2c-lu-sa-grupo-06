@@ -81,10 +81,7 @@ export class ProductoController {
 
 
 const productoSchema = z.object({
-  vendedor: z.object({
-    nombre: z.string(),
-    tipo: z.enum(["VENDEDOR"])
-  }),
+  vendedorId: z.number().min(1),
   titulo: z.string(),
   precio: z.number().min(0),
   moneda: z.string(),

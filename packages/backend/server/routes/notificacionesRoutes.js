@@ -15,4 +15,5 @@ export default function pedidosRoutes(getController) {
         getController(NotificacionController).marcarComoLeida(req,res);
     })
 
+    return router;
 }

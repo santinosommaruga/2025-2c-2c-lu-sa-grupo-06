@@ -1,7 +1,7 @@
 export class Usuario {
-    constructor(nombre, tipo) {
+    constructor(id,nombre,tipo) {
 
-        this.id = null;
+        this.id = id;
         this.nombre = nombre;
         this.email = null;
         this.telefono = null;
@@ -9,7 +9,7 @@ export class Usuario {
         this.fechaAlta = new Date();
     }
     
-    obtenerNombre(){ return this.nombre; }
+    obtenerNombre(){ return this.nombre }
 
     static esEmailValido(email) { return typeof email === "string" && email.includes("@") && email.includes("."); } // Validación: contiene "@" y "."
 
