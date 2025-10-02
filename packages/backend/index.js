@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+dotenv.config({ path: "./.env" });
 import express from "express";
 import {Server} from "./server/server.js"
 
@@ -16,6 +17,8 @@ import { Notificacion } from "./server/models/entities/Notificacion/notificacion
 import { NotificacionService } from "./server/services/NotificacionService.js";
 import { FactoryNotificacion } from "./server/models/entities/Notificacion/factoryNotificacion.js";
 import { UsuarioRepository } from "./server/models/repositories/UsuarioRepository.js";
+import { ZodMiniCustomStringFormat } from "zod/mini";
+import { MongoDBClient } from "./server/config/database.js";
 
 const app = express();
 app.use(express.json());
@@ -53,3 +56,6 @@ server.setController(NotificacionController, notificacionController)
 routes.forEach(route => server.addRoute(route))
 server.configureRoutes();
 server.launch();
+
+
+MongoDBClient.connect();

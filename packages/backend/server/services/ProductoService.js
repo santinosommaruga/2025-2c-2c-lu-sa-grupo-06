@@ -25,7 +25,7 @@ export class ProductoService {
 
         )
 
-        const productoGuardado = await this.ProductoRepository.crear(nuevoProducto)
+        const productoGuardado = await this.ProductoRepository.guardar(nuevoProducto)
 
         return productoGuardado
     }

@@ -1,5 +1,5 @@
 import { Producto } from "../entities/Producto/Producto.js";
-import { ProductoModel } from "../schemas/ProductoSchema.js";
+import { ProductoModel} from "../schemas/ProductoSchema.js";
 
 export class ProductoRepository{
     
@@ -9,11 +9,12 @@ export class ProductoRepository{
 
     // async crear(producto){
     //     producto.id = this.nextId++;
-    //     this.productos.push(producto)
+    //    this.productos.push(producto)
     //     return producto
     // }
     
     async guardar(producto) {
+        
         const nuevoproducto = new this.model(producto);
         return await nuevoproducto.save();
         //este metodo puede guardar y actualizar, pero hay que poner una cosa mas
@@ -24,7 +25,15 @@ export class ProductoRepository{
        return await this.model.findById(id);
     }
 
-
+/*
+  async save(alojamiento) {
+        const nuevoAlojamiento = new this.model(alojamiento);
+        return await nuevoAlojamiento.save();
+    }
+    async update(id, alojamientoModificado) {
+        return await this.model.findByIdAndUpdate(id, alojamientoModificado, { new: true });
+    }
+*/
     async buscarTodos(filtros){
 //        return this.productos //ver lo de los filtros
       return await this.model.findById(id);
