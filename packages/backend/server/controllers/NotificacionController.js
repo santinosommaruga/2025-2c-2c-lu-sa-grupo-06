@@ -13,7 +13,7 @@ export class NotificacionController{
             return res.status(400).json({ errores: boolLeidas.error.errors })
         }
 
-        const notificaciones = await this.NotificacionService.obtenerNotificacionesLeidasDeUsuario(idUsuario, boolLeidas.data.leidas)
+        const notificaciones = await this.NotificacionService.obtenerNotificacionesDeUsuario(idUsuario, boolLeidas.data.leidas)
         if (notificaciones === null) {
             return res.status(204).send()
         }

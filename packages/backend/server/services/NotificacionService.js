@@ -14,9 +14,14 @@ export class NotificacionService {
 
     }
 
-    async obtenerNotificacionesLeidasDeUsuario(idUsuario, leidas){
-       const notificaciones = await this.NotificacionRepository.filtrarNotificacionesLeidas(idUsuario, leidas)
-       return notificaciones 
+    async obtenerNotificacionesDeUsuario(idUsuario, leidas){
+        if(leidas!= null){
+            const notificaciones = await this.NotificacionRepository.filtrarNotificacionesLeidas(idUsuario, leidas)
+            return notificaciones  
+        } else{
+            const notificaciones = await this.NotificacionRepository.obtenerPorUsuarioID(idUsuario, leidas)
+            return notificaciones
+        } 
     }
 
     async marcarComoLeida(idNotificacion){

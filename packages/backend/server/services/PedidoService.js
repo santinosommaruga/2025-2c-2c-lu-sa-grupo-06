@@ -51,7 +51,7 @@ export class PedidoService{
 
         } //verificar stock por item. Si no hay stock, tirar error. Si hay, agregar item.
 
-        const pedidoGuardado = await this.PedidoRepository.crear(nuevoPedido)
+        const pedidoGuardado = await this.PedidoRepository.guardar(nuevoPedido)
 
         // ENVIAR NOTIFICACION AL VENDEDOR
 

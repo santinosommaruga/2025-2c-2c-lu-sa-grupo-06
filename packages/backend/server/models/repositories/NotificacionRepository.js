@@ -46,7 +46,20 @@ export class NotificacionRepository {
         } else{
           return todas.filter(n=> n.leida === false);  
         }
-       
+        
+    /*    app.get("/api/v1/alojamientos", (req, res) => {
+    const max_price = req.query.max_price
+
+    if (!max_price) {
+        res.json(alojamientosADTOs(alojamientos))
+        return
+    }
+
+    res.json(alojamientosADTOs(precioMenorQue(alojamientos, max_price)))
+}) */
+
+
+
     }
 
     /*  filtrarNoLeidas(idUsuario){

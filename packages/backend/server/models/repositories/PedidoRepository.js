@@ -1,16 +1,24 @@
 import { Pedido } from "../entities/Pedido/Pedido.js";
+import {PedidoModel} from "../schemas/PedidoSchema.js"
 
 export class PedidoRepository{
     constructor(){
-        this.pedidos = [];
-        this.nextId = 1;
+        this.model = PedidoModel
     }
 
-    async crear(pedido) {
+   /* async crear(pedido) {
         pedido.id = this.nextId++;
         this.pedidos.push(pedido);
         return pedido;
+    }*/
+
+    async guardar(producto) {
+        
+        const nuevoproducto = new this.model(producto);
+        return await nuevoproducto.save();
+        //este metodo puede guardar y actualizar, pero hay que poner una cosa mas
     }
+
 
     async actualizar(id, pedidoModificado){
         const indice = this.pedidos.findIndex(p => p.id === id);
