@@ -78,8 +78,11 @@ export class PedidoService{
         return pedidoActualizado
     }
 
-    async listarPedidos(){
-        const pedidos = await this.PedidoRepository.listarTodos()
+    async listarPedidos(page, limit, idUsuario){
+        const numeroPagina = Math.max(Number(page), 1);
+        const elementosXPagina = Math.min(Math.max(Number(limit), 1), 100);
+
+        const pedidos = await this.PedidoRepository.listarTodosPorPagina(numeroPagina, elementosXPagina, idUsuario)
         return pedidos
     }
 

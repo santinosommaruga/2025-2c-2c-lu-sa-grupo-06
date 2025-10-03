@@ -37,9 +37,20 @@ export class PedidoRepository{
         return this.pedidos.filter( (p) => p.id === id)[0]
     }
 
-    async listarTodos(){
+  /*  async listarTodos(){
         return this.model.find();
-    }
+    } */
+
+    async listarTodosPorPagina(page, limit, idUsuario) {
+         const skip = (page - 1) * limit;
+
+    return await PedidoModel.find({ comprador: idUsuario }) // filtra por usuario
+    .skip(skip)
+    .limit(limit)
+    .populate("comprador")            
+    .populate("items.producto");       
+}
+
 
 }
 
