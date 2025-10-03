@@ -35,7 +35,7 @@ export class PedidoService{
         )
         
         for (const item of nuevoPedidoJSON.items) {
-            const producto = await this.ProductoRepository.obtenerPorId(item.producto); //Buscar producto en BD por id
+            const producto = await this.ProductoRepository.buscarPorId(item.producto); //Buscar producto en BD por id
 
             if (!producto) {
                 throw new Error(`El producto con id ${item.idProducto} no existe`);
@@ -70,8 +70,6 @@ export class PedidoService{
         const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido)
 
         // ENVIAR NOTIFICACION AL VENDEDOR
-        //const notificacion = FactoryNotificacion.crearSegunPedido(pedido) //después habría que ver con tema de idiomas
-        //await NotificacionRepository.save(notificacion)
 
         this.NotificacionService.enviarNotificacion(pedidoActualizado)
 

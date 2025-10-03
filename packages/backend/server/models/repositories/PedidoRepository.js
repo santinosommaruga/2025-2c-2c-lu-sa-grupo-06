@@ -6,22 +6,20 @@ export class PedidoRepository{
         this.model = PedidoModel
     }
 
-
     async guardar(pedido) {
-        
         const nuevoPedido = new this.model(pedido);
         await nuevoPedido.save();
-        return await nuevoPedido.populate('comprador').populate('items.producto'); //no sé si acá va el populate
+        return await nuevoPedido.populate('comprador'); //no sé si acá va el populate
     }
 
     async actualizar(id, pedidoModificado) {
         return await this.model.findByIdAndUpdate(id, pedidoModificado, { new: true })
-        .populate('comprador').populate('items.producto');
+        .populate('comprador');
     } 
 
     async obtenerPorId(id){
         return this.model.findById(id)
-        .populate('comprador').populate('items.producto')
+        .populate('comprador');
     }
 
   /*  async listarTodos(){
@@ -31,16 +29,15 @@ export class PedidoRepository{
     async listarTodosPorPagina(page, limit, idUsuario) {
          const skip = (page - 1) * limit;
 
-    return await this.model.find({ comprador: idUsuario }) // filtra por usuario
-    .skip(skip)
-    .limit(limit)
-    .populate('comprador')            
-    .populate('items.producto');       
+        return await this.model.find({ comprador: idUsuario }) // filtra por usuario
+        .skip(skip)
+        .limit(limit)
+        .populate('comprador');       
     }
 
     async eliminar(id) {
     return await this.model.findByIdAndDelete(id)
-    .populate('comprador').populate('items.producto');
+    .populate('comprador');
     }
 
 }

@@ -10,10 +10,10 @@ export const usuarioSchema = new mongoose.Schema({
 });
 
 
-usuarioSchema.index(
-  { email: 1 },
-  { unique: true, partialFilterExpression: { email: { $exists: true } } }
-);
+//usuarioSchema.index(
+//  { email: 1 },
+//  { unique: true, partialFilterExpression: { email: { $exists: true } } }
+//);
 
 usuarioSchema.loadClass(Usuario)
 export const UsuarioModel = mongoose.model('Usuario', usuarioSchema);

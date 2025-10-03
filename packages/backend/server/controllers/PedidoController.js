@@ -43,25 +43,12 @@ export class PedidoController {
     }
 
     async listarPedidos(req, res){
-        const idUsuario = req.params
+        const idUsuario = req.params.idUsuario;
         const { page = 1, limit = 10} = req.query
         const pedidos = await this.PedidoService.listarPedidos(page, limit, idUsuario);
         res.status(200).json(pedidos);
     }
-/*
- async obtenerMasCaros(req, res){
-        const { page = 1, limit = 10 } = req.query;
-        const filtros = req.query;
-        
-        const productosPaginados = await this.ProductoService.buscarMasCaros(page, limit, filtros);
 
-        if (productosPaginados === null) {
-            return res.status(204).send();
-        }
-
-        res.status(200).json(productosPaginados);
-    }
-*/
     async enviarPedido(req, res) {
         const id = parseInt(req.params.id, 10);
         const resultado = await this.PedidoService.enviarPedido(id);

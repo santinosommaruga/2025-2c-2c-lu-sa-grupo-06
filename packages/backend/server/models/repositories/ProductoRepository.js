@@ -14,11 +14,9 @@ export class ProductoRepository{
     // }
     
     async guardar(producto) {
-        
         const nuevoproducto = new this.model(producto);
         await nuevoproducto.save();
         return await nuevoproducto.populate('vendedor');
-        //este metodo puede guardar y actualizar, pero hay que poner una cosa mas
     }
 
     async buscarPorId(id){
