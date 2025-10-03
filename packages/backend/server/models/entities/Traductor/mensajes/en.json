@@ -1,5 +1,8 @@
 {
-  "Pendiente": "El pedido está pendiente. Comprador: ${COMPRADOR}, Productos: ${PRODUCTOS}, Precio: ${PRECIO}, Dirección: ${DIRECCION}.",
-  "Enviado": "El pedido ha sido enviado a ${DIRECCION}. Comprador: ${COMPRADOR}.",
-  "Cancelado": "El pedido fue cancelado por ${COMPRADOR}."
+  "Pendiente": "The order is pending. Buyer: ${COMPRADOR}, Products: ${PRODUCTOS}, Price: ${PRECIO}, Address: ${DIRECCION}.",
+  "Confirmado": "${COMPRADOR}, your order with ${PRODUCTOS} has been confirmed",
+  "En_Preparacion": "${COMPRADOR}, your order with ${PRODUCTOS} is being prepared",
+  "Enviado": "The order has been shipped to ${DIRECCION}. Buyer: ${COMPRADOR}.",
+  "Entregado": "${COMPRADOR}, your order with ${PRODUCTOS} has been delivered",
+  "Cancelado": "The order was canceled by ${COMPRADOR}."
 }

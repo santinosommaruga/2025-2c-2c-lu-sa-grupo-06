@@ -1,8 +1,0 @@
-{
-  "Pendiente": "COMPRADOR realizó una compra de PRODUCTOS por un total de $PRECIO, con entrega en DIRECCION",
-  "Confirmado": "COMPRADOR, tu pedido con PRODUCTOS ha sido confirmado",
-  "En_Preparacion": "COMPRADOR, tu pedido con PRODUCTOS está siendo preparado",
-  "Enviado": "COMPRADOR, tu pedido con PRODUCTOS está en camino",
-  "Entregado": "COMPRADOR, tu pedido con PRODUCTOS ha sido entregado",
-  "Cancelado": "COMPRADOR, tu pedido ha sido cancelado"
-}

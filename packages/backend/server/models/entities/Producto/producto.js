@@ -18,7 +18,7 @@ export class Producto {
 		this.cantidadVentas = 0;
 	}
     
-    //obtenerPrecio(){ return this.precio }
+    obtenerPrecio(){ return this.precio }
 
     estaDisponible(cantidad) { return this.stock >= cantidad }
 

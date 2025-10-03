@@ -1,8 +1,0 @@
-{
-  "Pendiente": "COMPRADOR placed an order for PRODUCTOS with a total price of $PRECIO, to be delivered at DIRECCION",
-  "Confirmado": "COMPRADOR, your order with PRODUCTOS has been confirmed",
-  "En_Preparacion": "COMPRADOR, your order with PRODUCTOS is being prepared",
-  "Enviado": "COMPRADOR, your order with PRODUCTOS is on its way",
-  "Entregado": "COMPRADOR, your order with PRODUCTOS has been delivered",
-  "Cancelado": "COMPRADOR, your order has been cancelled"
-}

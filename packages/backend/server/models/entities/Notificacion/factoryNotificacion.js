@@ -3,7 +3,7 @@
 import { Usuario } from "../Usuario.js";
 import { Notificacion } from "./notificacion.js";
 import { TipoUsuario, EstadoPedido } from "../enum.js";
-import { Pedido } from "../Pedido/Pedido.js";
+import { Pedido } from "../Pedido/pedido.js";
 import { Traductor } from '../Traductor/traductor.js';
 import mensajesES from "../Traductor/mensajes/es.json" with { type: "json" };
 import mensajesEN from "../Traductor/mensajes/en.json" with { type: "json" };

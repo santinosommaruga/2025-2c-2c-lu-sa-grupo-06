@@ -1,7 +1,7 @@
 export class Usuario {
-    constructor(id,nombre,tipo) {
+    constructor(/*id,*/nombre,tipo) {
 
-        this.id = id;
+        this.id = null;/*id;*/
         this.nombre = nombre;
         this.email = null;
         this.telefono = null;

@@ -38,17 +38,3 @@ const factory = new FactoryNotificacion();
 const mensajePersonalizado = factory.crearSegunPedido(pedido1);
 console.log(`Mensaje Personalizado: ${mensajePersonalizado.mensaje}`);
 
-const notificacion1 = new Notificacion(lucas, mensajePersonalizado);
-const fechaDeAlta = notificacion1.fechaAlta;
-console.log(`Notificacion para: ${notificacion1.usuarioDestino.nombre}, mensaje: ${mensajePersonalizado.mensaje}, fecha de alta: ${fechaDeAlta}`)
-
-/*
-const notificacion2 = factory.crearSegunPedido(pedido1);
-console.log(`Notificacion para: ${notificacion2.usuarioDestino.nombre}, mensaje: ${notificacion2.mensaje}, fecha de alta: ${notificacion2.fechaAlta}`)
-
-console.log(`Estado actual del pedido: ${pedido1.estado}`);
-pedido1.actualizarEstado(EstadoPedido.Confirmado, lucas, "Todo bien")
-console.log(`Estado actual del pedido: ${pedido1.estado}`);
-pedido1.actualizarEstado(EstadoPedido.En_Preparacion, lucas, "Todo bien")
-console.log(`Estado actual del pedido: ${pedido1.estado}`);
-*/
