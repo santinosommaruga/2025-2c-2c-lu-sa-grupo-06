@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
 import { Usuario } from '../entities/Usuario.js';
 
-const UsuarioSchema = new mongoose.Schema({
+const usuarioSchema = new mongoose.Schema({
     nombre: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     telefono: { type: String },
-    tipo: { type: String, enum: ['VENDEDOR', 'COMPRADOR'], required: true },
+    tipo: { type: String, enum: ['ADMIN', 'VENDEDOR', 'COMPRADOR'], required: true },
     fechaAlta: { type: Date, default: Date.now }
 });
 
-UsuarioSchema.loadClass(Usuario)
-export const UsuarioModel = mongoose.model('Usuario', UsuarioSchema);
+usuarioSchema.loadClass(Usuario)
+export const UsuarioModel = mongoose.model('Usuario', usuarioSchema);
 
