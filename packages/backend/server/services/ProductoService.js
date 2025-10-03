@@ -10,10 +10,10 @@ export class ProductoService {
     }
 
     async crearProducto(nuevoProductoJSON){
-        const vendedor = await this.UsuarioRepository.buscarPorId(nuevoProductoJSON.vendedorId);
+        const vendedor = await this.UsuarioRepository.buscarPorId(nuevoProductoJSON.vendedor);
 
         if (!vendedor || vendedor.tipo !== "VENDEDOR") {
-            throw new Error(`El vendedor con id ${nuevoProductoJSON.vendedorId} no existe o no es un vendedor`);
+            throw new Error(`El vendedor con id ${nuevoProductoJSON.vendedor} no existe o no es un vendedor`);
         }
 
         const nuevoProducto = new Producto(
