@@ -25,14 +25,15 @@ export class PedidoController {
     }
 
     async cancelarPedido(req, res){
-        const idPedido = req.body;
-        const resultBody = idPedidoSchema.safeParse(idPedido);
+        const idPedido = req.params.id;
+        const motivo = req.body.motivo;
+        const resultBody = motivoPedidoSchema.safeParse(req.body);
         if(resultBody.error){
             res.status(400).json({ error: resultBody.error.issues });
             return;
         }
 
-        const pedidoCancelado = await this.PedidoService.cancelarPedido(resultBody.data);
+        const pedidoCancelado = await this.PedidoService.cancelarPedido(idPedido, motivo);
 
         if (pedidoCancelado === null) {
             return res.status(400).send({ error: "No se pudo cancelar el pedido" });
@@ -85,7 +86,6 @@ const pedidoSchema = z.object({
   )
 });
 
-const idPedidoSchema = z.object({
-    id: z.number().min(1),
+const motivoPedidoSchema = z.object({
     motivo: z.string().min(2).max(100)
 });

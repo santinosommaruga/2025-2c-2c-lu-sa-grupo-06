@@ -60,13 +60,13 @@ export class PedidoService{
         return pedidoGuardado
     }
 
-    async cancelarPedido(pedidoJSON){
-        const pedido = await this.PedidoRepository.obtenerPorId(pedidoJSON.id)
+    async cancelarPedido(idPedido, motivo){
+        const pedido = await this.PedidoRepository.obtenerPorId(idPedido)
         if(!pedido){
-            throw new Error(`El pedido con id ${pedidoJSON.id} no existe`)
+            throw new Error(`El pedido con id ${idPedido} no existe`)
         }
 
-        pedido.actualizarEstado(EstadoPedido.Cancelado, pedido.usuario, pedidoJSON.motivo)
+        pedido.actualizarEstado(EstadoPedido.Cancelado, pedido.usuario, motivo)
         const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido)
 
         // ENVIAR NOTIFICACION AL VENDEDOR
