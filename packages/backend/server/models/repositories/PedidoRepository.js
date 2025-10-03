@@ -38,7 +38,7 @@ export class PedidoRepository{
     }
 
     async listarTodos(){
-        return this.pedidos;
+        return this.model.find();
     }
 
 }
