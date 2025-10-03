@@ -3,16 +3,15 @@ import { DireccionEntrega } from '../entities/Pedido/DireccionEntrega.js';
 
 export const direccionEntregaSchema = new mongoose.Schema({
     calle: { type: String, required: true },
-    altura: { type: String, required: true },
-    codigoPostal: { type: String, required: true },
+    altura: { type: Number, required: true },
+    codigoPostal: { type: Number, required: true },
     ciudad: { type: String, required: true },
     provincia: { type: String, required: true },
     pais: { type: String, required: true },
     coordenadas: {
-        lat: { type: String, required: true },
-        long: { type: String, required: true }
+        lat: { type: Number, required: true },
+        long: { type: Number, required: true }
     }
 });
 
 direccionEntregaSchema.loadClass(DireccionEntrega)
-export const DireccionEntregaModel = mongoose.model('DireccionEntrega', direccionEntregaSchema);

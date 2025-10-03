@@ -1,7 +1,7 @@
 import { PedidoRepository } from "../models/repositories/PedidoRepository.js"
 import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
 import { Pedido } from "../models/entities/Pedido/Pedido.js"
-import { ItemPedido } from "../models/entities/Pedido/itemPedido.js"
+import { ItemPedido } from "../models/entities/Pedido/ItemPedido.js"
 import { Producto } from "../models/entities/Producto/Producto.js"
 import { NotificacionRepository } from "../models/repositories/NotificacionRepository.js"
 import { FactoryNotificacion } from "../models/entities/Notificacion/factoryNotificacion.js"
@@ -20,13 +20,13 @@ export class PedidoService{
     }
 
     async crearPedido(nuevoPedidoJSON){
-        const comprador = await this.UsuarioRepository.buscarPorId(nuevoPedidoJSON.compradorId);
+        const comprador = await this.UsuarioRepository.buscarPorId(nuevoPedidoJSON.comprador);
 
         if (!comprador || comprador.tipo !== "COMPRADOR") {
-            throw new Error(`El comprador con id ${nuevoPedidoJSON.compradorId} no existe o no es un comprador`);
+            throw new Error(`El comprador con id ${nuevoPedidoJSON.comprador} no existe o no es un comprador`);
         }
 
-        const direccionEntrega = new DireccionEntrega(nuevoPedidoJSON.direccionEntrega.calle, nuevoPedidoJSON.direccionEntrega.altura, nuevoPedidoJSON.direccionEntrega.codigoPostal);
+        const direccionEntrega = new DireccionEntrega(nuevoPedidoJSON.direccionEntrega.calle, nuevoPedidoJSON.direccionEntrega.altura, nuevoPedidoJSON.direccionEntrega.codigoPostal, nuevoPedidoJSON.direccionEntrega.ciudad, nuevoPedidoJSON.direccionEntrega.provincia, nuevoPedidoJSON.direccionEntrega.pais, nuevoPedidoJSON.direccionEntrega.coordenadas);
         
         const nuevoPedido = new Pedido(
             comprador,
@@ -35,7 +35,7 @@ export class PedidoService{
         )
         
         for (const item of nuevoPedidoJSON.items) {
-            const producto = await this.ProductoRepository.buscarPorId(item.idProducto); //Buscar producto en BD por id
+            const producto = await this.ProductoRepository.buscarPorId(item.producto); //Buscar producto en BD por id
 
             if (!producto) {
                 throw new Error(`El producto con id ${item.idProducto} no existe`);

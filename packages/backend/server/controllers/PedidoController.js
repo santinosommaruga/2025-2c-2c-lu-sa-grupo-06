@@ -61,7 +61,7 @@ export class PedidoController {
 
 
 const pedidoSchema = z.object({
-    compradorId: z.number().min(1),
+    comprador: z.string().min(1),
     moneda: z.string(),
     direccionEntrega: z.object({
     calle: z.string(),
@@ -72,12 +72,12 @@ const pedidoSchema = z.object({
     pais: z.string(),
     coordenadas: z.object({
       lat: z.number(),
-      lon: z.number()
+      long: z.number()
     })
   }),
   items: z.array(
     z.object({
-        idProducto: z.number(),
+        producto: z.string(),
         cantidad: z.number()
       })
   )

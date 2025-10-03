@@ -6,12 +6,6 @@ export class UsuarioRepository{
         this.model = UsuarioModel
     }
 
-    //async crear(usuario){
-   //     const nuevoUsuario = new Usuario(this.nextId++, usuario.nombre, usuario.tipo);
-    //    this.usuarios.push(nuevoUsuario);
-    //    return nuevoUsuario;
-    //}
-
     async buscarPorId(id){
         return this.model.findById(id);
     }
