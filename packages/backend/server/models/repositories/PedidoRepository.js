@@ -6,35 +6,22 @@ export class PedidoRepository{
         this.model = PedidoModel
     }
 
-   /* async crear(pedido) {
-        pedido.id = this.nextId++;
-        this.pedidos.push(pedido);
-        return pedido;
-    }*/
 
-    async guardar(producto) {
+    async guardar(pedido) {
         
-        const nuevoproducto = new this.model(producto);
-        return await nuevoproducto.save();
-        //este metodo puede guardar y actualizar, pero hay que poner una cosa mas
+        const nuevoPedido = new this.model(pedido);
+        await nuevoPedido.save();
+        return await nuevoPedido.populate('comprador').populate('items.producto'); //no sé si acá va el populate
     }
 
-
-    async actualizar(id, pedidoModificado){
-        const indice = this.pedidos.findIndex(p => p.id === id);
-        if(indice === -1){
-            return null
-        }
-        const pedidoModificadoConId = {
-            ...this.pedidos[indice],
-            ...pedidoModificado
-        }
-        this.pedidos[indice] = pedidoModificadoConId;
-        return pedidoModificadoConId;
-    }
+    async actualizar(id, pedidoModificado) {
+        return await this.model.findByIdAndUpdate(id, pedidoModificado, { new: true })
+        .populate('comprador').populate('items.producto');
+    } 
 
     async obtenerPorId(id){
-        return this.pedidos.filter( (p) => p.id === id)[0]
+        return this.model.findById(id)
+        .populate('comprador').populate('items.producto')
     }
 
   /*  async listarTodos(){
@@ -44,13 +31,17 @@ export class PedidoRepository{
     async listarTodosPorPagina(page, limit, idUsuario) {
          const skip = (page - 1) * limit;
 
-    return await PedidoModel.find({ comprador: idUsuario }) // filtra por usuario
+    return await this.model.find({ comprador: idUsuario }) // filtra por usuario
     .skip(skip)
     .limit(limit)
-    .populate("comprador")            
-    .populate("items.producto");       
-}
+    .populate('comprador')            
+    .populate('items.producto');       
+    }
 
+    async eliminar(id) {
+    return await this.model.findByIdAndDelete(id)
+    .populate('comprador').populate('items.producto');
+    }
 
 }
 

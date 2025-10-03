@@ -1,41 +1,37 @@
+import { Notificacion } from "../entities/Notificacion/notificacion.js"
+import { NotificacionModel } from "../schemas/NotificacionSchema.js"
+
 export class NotificacionRepository {
     constructor() {
-        this.notificaciones = []; // Simulando una base de datos en memoria
-        this.nextId = 1;
+       this.model = NotificacionModel
     }
 
-    save(notificacion) {
-        notificacion.id = this.nextId++;
-        this.notificaciones.push(notificacion);
+    async save(notificacion) {
+        const nuevaNotificacion = new this.model(notificacion);
+        await nuevaNotificacion.save();
+        return await nuevaNotificacion.populate('usuarioDestino');
     }
 
     async actualizar(id, notificacionModificada){
-        const indice = this.notificaciones.findIndex(n => n.id === id);
-        if(indice === -1){
-            return null
-        }
-        const notificacionModificadaConId = {
-            ...this.notificaciones[indice],
-            ...notificacionModificada
-        }
-        this.notificaciones[indice] = notificacionModificadaConId;
-        return notificacionModificadaConId;
+         return await this.model.findByIdAndUpdate(id, notificacionModificada, { new: true })
+         .populate('usuarioDestino')
     }
 
-    obtenerPorId(id) {
-        return this.notificaciones.find(n => n.id === id);
+    async obtenerPorId(id) {
+        return await this.model.findById(id).populate('usuarioDestino');
     }
 
-    obtenerTodos() {
-        return this.notificaciones;
+    async obtenerTodos() {
+        return await this.model.find().populate('usuarioDestino');
     }
 
-    eliminar(id) {
-        this.notificaciones = this.notificaciones.filter(n => n.id !== id);
+    async eliminar(id) {
+        return await this.model.findByIdAndDelete(id).populate('usuarioDestino');
     }
+    
 
-    obtenerPorUsuarioID(idUsuario){
-        return this.notificaciones.filter(n=> n.usuarioDestino.id === idUsuario)
+    async obtenerPorUsuarioID(idUsuario){
+        return await this.model.find({ usuarioDestino: idUsuario }).populate('usuarioDestino')
     }
 
     filtrarNotificacionesLeidas(idUsuario, leidas){
@@ -45,21 +41,8 @@ export class NotificacionRepository {
             return todas.filter(n=> n.leida === true);
         } else{
           return todas.filter(n=> n.leida === false);  
-        }
+        } //esto no sé bien cómo quedaría 🙃
         
-    /*    app.get("/api/v1/alojamientos", (req, res) => {
-    const max_price = req.query.max_price
-
-    if (!max_price) {
-        res.json(alojamientosADTOs(alojamientos))
-        return
-    }
-
-    res.json(alojamientosADTOs(precioMenorQue(alojamientos, max_price)))
-}) */
-
-
-
     }
 
     /*  filtrarNoLeidas(idUsuario){

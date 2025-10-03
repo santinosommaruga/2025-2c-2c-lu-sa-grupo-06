@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { Notificacion } from '../entities/Notificacion/notificacion';
+import { Notificacion } from '../entities/Notificacion/notificacion.js';
 
 const notificacionSchema = new mongoose.Schema({
     usuarioDestino:{ type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true},
