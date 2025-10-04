@@ -41,7 +41,11 @@ export class Pedido {
             throw new Error(`No se puede cambiar el estado ${this.estado}`); }
             
         if((this.obtenerNumeroEstado(this.estado) /*+1 !=*/ > this.obtenerNumeroEstado(nuevoEstado)) && (nuevoEstado != EstadoPedido.Cancelado)){
-             throw new Error(`No se puede cambiar del estado ${this.estado} al estado ${nuevoEstado}`); }
+            throw new Error(`No se puede cambiar del estado ${this.estado} al estado ${nuevoEstado}`); }
+        
+        if(this.estado == EstadoPedido.Enviado && nuevoEstado == EstadoPedido.Cancelado){
+            throw new Error(`No se puede cancelar un pedido ya enviado`)
+        }   
         
         const estadoNuevo = new CambioEstadoPedido(new Date(), nuevoEstado, this.id, usuario, motivo)
 

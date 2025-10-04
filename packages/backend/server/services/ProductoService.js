@@ -2,6 +2,7 @@ import { Producto } from "../models/entities/Producto/Producto.js";
 import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
 import { UsuarioRepository } from "../models/repositories/UsuarioRepository.js"
 
+
 export class ProductoService {
 
     constructor(ProductoRepository, UsuarioRepository){
@@ -28,6 +29,16 @@ export class ProductoService {
         const productoGuardado = await this.ProductoRepository.guardar(nuevoProducto)
 
         return productoGuardado
+    }
+
+    async reducirStock(idProducto, cantidad){
+        const producto = await this.ProductoRepository.buscarPorId(idProducto);
+        const productoModificado = producto.reducirStock(cantidad);
+        this.ProductoRepository.update(producto.id, productoModificado);
+    }
+
+    async buscarPorID(idProducto){
+        return await this.ProductoRepository.buscarPorID(idProducto);
     }
 
 

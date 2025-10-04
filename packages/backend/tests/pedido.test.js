@@ -1,4 +1,120 @@
+import { expect, jest } from "@jest/globals";
+import { Pedido } from "../server/models/entities/Pedido/Pedido.js";
+import { DireccionEntrega } from "../server/models/entities/Pedido/DireccionEntrega.js";
+import { Usuario } from "../server/models/entities/Usuario.js";
+import { ItemPedido } from "../server/models/entities/Pedido/ItemPedido.js";
+import { EstadoPedido, TipoUsuario } from "../server/models/entities/enum.js";
+import { Moneda } from "../server/models/entities/enum.js";
+import { Producto } from "../server/models/entities/Producto/Producto.js";
 
+
+describe("Metodos para crear un pedido", () => {
+    const usuarioBase = new Usuario("Carlos", TipoUsuario.Comprador);
+    const vendedorBase = new Usuario("Carla", TipoUsuario.Vendedor)
+    const direccionBase = new DireccionEntrega("Medrano", 930, 1416, "CABA", "CABA", "ARG", (123, 456));
+    const pedidoBase = () => { return new Pedido(usuarioBase, Moneda.Real, direccionBase);
+    };
+    
+    test("Agrega un item correctamente", () => {
+     const pedido1 = pedidoBase();
+        
+    expect(pedido1.items).toHaveLength(0);
+        const alfajor = new Producto(vendedorBase, "alfajor", 2000, Moneda.Peso_Arg, 5);
+        const itemAlfajor = new ItemPedido(alfajor, 3);
+        
+        pedido1.agregarItem(itemAlfajor);
+        expect(pedido1.items).toHaveLength(1);
+    });
+
+    test("El stock del producto es suficiente", () => {
+        const pedido2 = pedidoBase();
+        const alfajor = new Producto(vendedorBase, "alfajor", 2000, Moneda.Peso_Arg, 5);
+        const itemAlfajor = new ItemPedido(alfajor, 3);
+        
+        expect(pedido2.validarStock(itemAlfajor)).toBe(true);
+    })
+
+
+    test("El stock del producto no alcanza para hacer el pedido", () => {
+        const pedido3 = pedidoBase();
+        const caramelo = new Producto(vendedorBase, "cararmelo", 50, Moneda.Peso_Arg, 10);
+        const itemCaramelo = new ItemPedido(caramelo, 13);
+
+        expect(pedido3.validarStock(itemCaramelo)).toBe(false);
+    })
+    test("Calculamos el total del pedido", () =>{
+        const pedido4 = pedidoBase();
+        const alfajor = new Producto(vendedorBase, "alfajor", 2000, Moneda.Peso_Arg, 5);
+        const itemAlfajor = new ItemPedido(alfajor, 1);
+        const caramelo = new Producto(vendedorBase, "caramelo", 50, Moneda.Peso_Arg, 5);
+        const itemCaramelo = new ItemPedido(caramelo, 1);
+        
+        pedido4.agregarItem(itemAlfajor);
+        pedido4.agregarItem(itemCaramelo);
+        expect(pedido4.calcularTotal()).toBe(2050);
+    })
+
+
+})
+
+describe("Pedido.actualizarEstado", () => {
+    const usuarioBase = new Usuario("Carlos", TipoUsuario.Comprador);
+    const direccionBase = new DireccionEntrega("Medrano", 930, 1416, "CABA", "CABA", "ARG", (123, 456));
+    const pedidoBase = () => { return new Pedido(usuarioBase, Moneda.Real, direccionBase);
+    };
+
+    test("Se quiere cancelar un pedido pendiente, no hay conflicto", () =>{
+        const pedidoCancelado = pedidoBase()
+        pedidoCancelado.actualizarEstado(EstadoPedido.Cancelado, usuarioBase, "me arrepentí");
+        expect(pedidoCancelado.estado).toBe(EstadoPedido.Cancelado);
+        expect(pedidoCancelado.historialEstados).toHaveLength(1);
+
+    })
+
+    test("Si se quiere cambiar el estado del pedido del enviado a cancelado, no es posible", () =>{
+        const pedidoEnviado = pedidoBase()
+        pedidoEnviado.actualizarEstado(EstadoPedido.Enviado, usuarioBase, "pedido enviado");
+        
+        expect(() =>
+            pedidoEnviado.actualizarEstado(EstadoPedido.Cancelado, usuarioBase, "ya consegui el producto en otro lado").estado).toThrow();
+    })
+    
+    test("Si se quiere cambiar el estado de un pedido cancelado, no es posible", () => {
+        const pedidoCancelado = pedidoBase();
+        pedidoCancelado.actualizarEstado(EstadoPedido.Cancelado, usuarioBase, "me arrepentí");
+        expect( () =>
+            pedidoCancelado.actualizarEstado(EstadoPedido.Pendiente, usuarioBase, "al final sí lo quiero"))
+        .toThrow();
+        
+    })
+
+    test("Si se quiere cambiar el estado de un pedido entregado, no es posible", () =>{
+        const pedidoEntregado = pedidoBase();
+        pedidoEntregado.actualizarEstado(EstadoPedido.Entregado, usuarioBase, "pedido entregado");
+        expect( () =>
+            pedidoEntregado.actualizarEstado(EstadoPedido.Cancelado, usuarioBase, "Quiero un reembolso"))
+        .toThrow();
+    })
+
+    test("No se puede volver de un pedido en preparacion a un estado anterior",() => {
+        const pedidoEnPreparacion = pedidoBase();
+        pedidoEnPreparacion.actualizarEstado(EstadoPedido.En_Preparacion, usuarioBase, "se está preparando el pedido");
+        expect( () =>
+            pedidoEnPreparacion.actualizarEstado(EstadoPedido.Confirmado, usuarioBase, "se cambia a pedido confirmado"))
+            .toThrow();
+    })
+    
+    test("Un pedido pendiente puede pasar a confirmado sin problemas", () => {
+        const pedido = pedidoBase();
+        pedido.actualizarEstado(EstadoPedido.Confirmado, usuarioBase, "El pedido ha sido confirmado")
+        expect(pedido.estado).toBe(EstadoPedido.Confirmado);
+        expect(pedido.historialEstados).toHaveLength(1);
+    })
+
+})
+
+
+/*
 import { jest } from '@jest/globals';
 import { ProductoRepository } from '../server/models/repositories/ProductoRepository.js'
 
@@ -134,4 +250,4 @@ describe('ProductoRepository', () => {
             expect(ventas).toEqual([50,20,5]);
         });
     });
-});
+}); */

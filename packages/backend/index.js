@@ -42,7 +42,7 @@ const factoryNotificacion = new FactoryNotificacion()
 
 const productoService = new ProductoService(productoRepository, usuarioRepository)
 const notificacionService = new NotificacionService(notificacionRepository, factoryNotificacion)
-const pedidoService = new PedidoService(pedidoRepository, productoRepository, notificacionService, usuarioRepository)
+const pedidoService = new PedidoService(pedidoRepository, notificacionService, usuarioRepository, productoService)
 
 
 const productoController = new ProductoController(productoService)

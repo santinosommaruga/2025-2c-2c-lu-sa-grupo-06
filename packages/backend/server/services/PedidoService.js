@@ -1,10 +1,8 @@
 import { PedidoRepository } from "../models/repositories/PedidoRepository.js"
-import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
+import { ProductoService } from "../models/services/ProductoService.js"
 import { Pedido } from "../models/entities/Pedido/Pedido.js"
 import { ItemPedido } from "../models/entities/Pedido/ItemPedido.js"
 import { Producto } from "../models/entities/Producto/Producto.js"
-import { NotificacionRepository } from "../models/repositories/NotificacionRepository.js"
-import { FactoryNotificacion } from "../models/entities/Notificacion/factoryNotificacion.js"
 import { EstadoPedido } from "../models/entities/enum.js"
 import { NotificacionService } from "./NotificacionService.js"
 import { UsuarioRepository } from "../models/repositories/UsuarioRepository.js"
@@ -12,11 +10,11 @@ import { DireccionEntrega } from "../models/entities/Pedido/DireccionEntrega.js"
 
 export class PedidoService{
 
-    constructor(PedidoRepository, ProductoRepository, NotificacionService, UsuarioRepository){
+    constructor(PedidoRepository, NotificacionService, UsuarioRepository, ProductoService){
         this.PedidoRepository = PedidoRepository;
-        this.ProductoRepository = ProductoRepository;
-        this.NotificacionService = NotificacionService; //duda
+        this.NotificacionService = NotificacionService; 
         this.UsuarioRepository = UsuarioRepository;
+        this.ProductoService = ProductoService;
     }
 
     async crearPedido(nuevoPedidoJSON){
@@ -35,7 +33,7 @@ export class PedidoService{
         )
         
         for (const item of nuevoPedidoJSON.items) {
-            const producto = await this.ProductoRepository.buscarPorId(item.producto); //Buscar producto en BD por id
+            const producto = await this.ProductoService.buscarPorId(item.producto); //Buscar producto en BD por id
 
             if (!producto) {
                 throw new Error(`El producto con id ${item.idProducto} no existe`);
@@ -48,6 +46,8 @@ export class PedidoService{
             }
 
             nuevoPedido.agregarItem(itemPedido);
+
+           this.ProductoService.reducirStock(producto.id, item.cantidad);
 
         } //verificar stock por item. Si no hay stock, tirar error. Si hay, agregar item.
 
