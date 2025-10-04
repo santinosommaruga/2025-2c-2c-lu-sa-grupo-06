@@ -94,8 +94,6 @@ export class PedidoService{
         const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido);
 
         // ENVIAR NOTIFICACION AL VENDEDOR
-        //const notificacion = FactoryNotificacion.crearSegunPedido(pedido) //después habría que ver con tema de idiomas
-        //await NotificacionRepository.save(notificacion)
 
         this.NotificacionService.enviarNotificacion(pedidoActualizado)
 

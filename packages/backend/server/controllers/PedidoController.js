@@ -51,7 +51,7 @@ export class PedidoController {
     }
 
     async enviarPedido(req, res) {
-        const id = parseInt(req.params.id, 10);
+        const id = req.params.id;
         const resultado = await this.PedidoService.enviarPedido(id);
         if (resultado) {
             res.status(200).json(resultado);
