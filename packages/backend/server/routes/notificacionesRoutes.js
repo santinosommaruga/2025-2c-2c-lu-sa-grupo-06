@@ -6,14 +6,14 @@ const pathNotificacion = '/notificaciones'
 
 export default function pedidosRoutes(getController) {
     const router = express.Router();
-    
-    router.get(pathNotificacion + "/:id", (req,res) => {
+
+    router.get("/usuario" + pathNotificacion + "/:id", (req,res) => {  // /usuario/notificaciones/:id?leidas=true o false
         getController(NotificacionController).obtenerNotificaciones(req,res);
     });
 
-    router.patch(pathNotificacion + "/:id", (req, res) => {
+    router.patch("/leida" + pathNotificacion + "/:id", (req, res) => {
         getController(NotificacionController).marcarComoLeida(req,res);
-    })
+    });
 
     return router;
 }

@@ -34,22 +34,9 @@ export class NotificacionRepository {
         return await this.model.find({ usuarioDestino: idUsuario }).populate('usuarioDestino')
     }
 
-    filtrarNotificacionesLeidas(idUsuario, leidas){
-
-        const todas = this.obtenerPorUsuarioID(idUsuario)
-        if (leidas === true){ 
-            return todas.filter(n=> n.leida === true);
-        } else{
-          return todas.filter(n=> n.leida === false);  
-        } //esto no sé bien cómo quedaría 🙃
-        
+    async filtrarNotificacionesLeidas(idUsuario, leidas){
+        return await this.model.find({ usuarioDestino: idUsuario, leida: leidas }).populate('usuarioDestino'); 
     }
-
-    /*  filtrarNoLeidas(idUsuario){
-        this.obtenerPorUsuario(idUsuario)
-        const NoLeidas = todas.filter(n=> n.leida === false)
         
-        return NoLeidas;
-    }
-        */
 }
+

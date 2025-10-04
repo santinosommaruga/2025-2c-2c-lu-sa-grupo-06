@@ -27,7 +27,7 @@ export class NotificacionService {
     async marcarComoLeida(idNotificacion){
         const notificacion = await this.NotificacionRepository.obtenerPorId(idNotificacion)
         notificacion.marcarComoLeida()
-        this.NotificacionRepository.actualizar(notificacion)
-
+        this.NotificacionRepository.actualizar(idNotificacion, notificacion)
+        return notificacion
     }
 }
