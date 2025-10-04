@@ -14,12 +14,14 @@ export class PedidoRepository{
 
     async actualizar(id, pedidoModificado) {
         return await this.model.findByIdAndUpdate(id, pedidoModificado, { new: true })
-        .populate('comprador');
+        .populate('comprador')
+        .populate('items.producto');
     } 
 
     async obtenerPorId(id){
         return this.model.findById(id)
-        .populate('comprador');
+        .populate('comprador')
+        .populate('items.producto');
     }
 
   /*  async listarTodos(){
@@ -32,7 +34,8 @@ export class PedidoRepository{
         return await this.model.find({ comprador: idUsuario }) // filtra por usuario
         .skip(skip)
         .limit(limit)
-        .populate('comprador');       
+        .populate('comprador')
+        .populate('items.producto');
     }
 
     async eliminar(id) {
