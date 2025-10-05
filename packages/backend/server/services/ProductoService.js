@@ -37,8 +37,8 @@ export class ProductoService {
         this.ProductoRepository.update(producto.id, productoModificado);
     }
 
-    async buscarPorID(idProducto){
-        return await this.ProductoRepository.buscarPorID(idProducto);
+    async buscarPorId(idProducto){
+        return await this.ProductoRepository.buscarPorId(idProducto);
     }
 
 
