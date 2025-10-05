@@ -1,5 +1,5 @@
 import { PedidoRepository } from "../models/repositories/PedidoRepository.js"
-import { ProductoService } from "../models/services/ProductoService.js"
+import { ProductoService } from "./ProductoService.js"
 import { Pedido } from "../models/entities/Pedido/Pedido.js"
 import { ItemPedido } from "../models/entities/Pedido/ItemPedido.js"
 import { Producto } from "../models/entities/Producto/Producto.js"
@@ -81,7 +81,18 @@ export class PedidoService{
         const elementosXPagina = Math.min(Math.max(Number(limit), 1), 100);
 
         const pedidos = await this.PedidoRepository.listarTodosPorPagina(numeroPagina, elementosXPagina, idUsuario)
-        return pedidos
+
+        const total = await this.PedidoRepository.contarTodos(idUsuario);
+        const totalPaginas = Math.ceil(total / elementosXPagina);
+
+        return{
+            pagina: numeroPagina,
+            porPagina: elementosXPagina,
+            total: total,
+            totalPaginas: totalPaginas,
+            data: pedidos,
+        };
+        
     }
  
     async enviarPedido(id) {

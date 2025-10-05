@@ -43,6 +43,12 @@ export class PedidoRepository{
     .populate('comprador');
     }
 
+    async contarTodos(idUsuario){
+        return await this.model.countDocuments({ comprador: idUsuario }); //para la paginacion, cuenta total de pedidos para ese usuario
+    }
+
+
+
 }
 
 
