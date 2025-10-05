@@ -11,7 +11,7 @@ export default function pedidosRoutes(getController) {
         getController(PedidoController).crearPedido(req,res);
     });
 
-    router.get("/usuario" + pathPedido + "/:idUsuario", (req,res)=>{
+    router.get(pathPedido + "/usuario/:idUsuario", (req,res)=>{
         getController(PedidoController).listarPedidos(req,res);
     });
 

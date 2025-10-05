@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { Producto } from '../entities/Producto/Producto.js';
+import { Producto } from '../entities/Producto/producto.js';
 
 const productoSchema = new mongoose.Schema({
     vendedor:{ type: mongoose.Schema.Types.ObjectId, ref: 'Usuario' },

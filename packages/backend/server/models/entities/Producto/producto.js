@@ -24,11 +24,11 @@ export class Producto {
 
 	aumentarStock(cantidad) { this.stock += cantidad }
 
-	//agregarFoto(foto){ this.fotos.push(foto) }
+	agregarFoto(foto){ this.fotos.push(foto) }
 
-	//agregarCategoria(categoria){ this.categorias.push(categoria) }
+	agregarCategoria(categoria){ this.categorias.push(categoria) }
 
-	//agregarDescripcion(descripcion){ this.descripcion = descripcion }
+	agregarDescripcion(descripcion){ this.descripcion = descripcion }
 
 	aumentarVentas(cantidad){ this.cantidadVentas += cantidad }
 
@@ -40,10 +40,6 @@ export class Producto {
 		}
 	}
 
-
-	// asignarId(id){
-	// 	this.id = id
-	// }
 }
 
 

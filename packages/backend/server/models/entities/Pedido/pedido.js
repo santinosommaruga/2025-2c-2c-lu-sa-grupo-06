@@ -2,7 +2,7 @@ import{ EstadoPedido, estados } from "../enum.js";
 import { Usuario } from "../Usuario.js";
 import { CambioEstadoPedido } from "./cambioEstadoPedido.js";
 import { DireccionEntrega } from "./DireccionEntrega.js";
-import { Producto } from "../Producto/Producto.js";
+import { Producto } from "../Producto/producto.js";
 
 
 export class Pedido {
