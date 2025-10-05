@@ -5,7 +5,7 @@ import { Usuario } from "../server/models/entities/Usuario.js";
 import { ItemPedido } from "../server/models/entities/Pedido/ItemPedido.js";
 import { EstadoPedido, TipoUsuario } from "../server/models/entities/enum.js";
 import { Moneda } from "../server/models/entities/enum.js";
-import { Producto } from "../server/models/entities/Producto/Producto.js";
+import { Producto } from "../server/models/entities/Producto/producto.js";
 
 
 describe("Metodos para crear un pedido", () => {

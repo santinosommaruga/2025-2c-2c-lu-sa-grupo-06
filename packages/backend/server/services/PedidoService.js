@@ -1,6 +1,6 @@
 import { PedidoRepository } from "../models/repositories/PedidoRepository.js"
 import { ProductoService } from "./ProductoService.js"
-import { Pedido } from "../models/entities/Pedido/pedido.js"
+import { Pedido } from "../models/entities/Pedido/Pedido.js"
 import { ItemPedido } from "../models/entities/Pedido/ItemPedido.js"
 import { Producto } from "../models/entities/Producto/producto.js"
 import { EstadoPedido } from "../models/entities/enum.js"
