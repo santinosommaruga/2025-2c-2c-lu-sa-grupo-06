@@ -73,12 +73,18 @@ describe("Cancelacion de un pedidoService", () => {
     test("El pedido se cancela exitosamente", async () => {
         
         // const usuarioId = "68e2ac92ca304178cdbb60c9";
-        const idPedido = "68e2ac58ca304178cdbb60c7"
+        
         const pedidoACancelar = new Pedido(usuarioEjemplo, Moneda.Peso_Arg, direccionEjemplo)
+        const idPedido = pedidoACancelar.id = "68e2ac58ca304178cdbb60c7"
 
-        const idPedidoEncontrado = mockRepoPedido.obtenerPorId.mockResolvedValue("68e2ac58ca304178cdbb60c7");
-        mockPedido.actualizarEstado.mockResolvedValue(EstadoPedido.Cancelado, usuarioEjemplo, "me arrepentí");
-        mockRepoPedido.actualizar.mockResolvedValue(idEncontrado, pedidoACancelar);
+        const idPedidoEncontrado = mockRepoPedido.obtenerPorId.mockResolvedValue(idPedido);
+        mockPedido.actualizarEstado.mockResolvedValue(
+        {
+        estado: EstadoPedido.Cancelado,
+        usuario: usuarioEjemplo,
+        motivo: "me arrepentí"
+    });
+        mockRepoPedido.actualizar.mockResolvedValue({id: idPedidoEncontrado, pedido: pedidoACancelar});
         mockNotificacionService.enviarNotificacion.mockResolvedValue(pedidoACancelar);
         
         const resultado = await pedidoService.cancelarPedido(idPedidoEncontrado, "me arrepentí");
@@ -87,6 +93,12 @@ describe("Cancelacion de un pedidoService", () => {
         expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(EstadoPedido.Cancelado, usuarioEjemplo, "me arrepentí")
         expect(mockRepoPedido.actualizar).toHaveBeenCalledWith(idEncontrado, pedidoACancelar);
 
+    })
+
+    
+
+});
+
 
     test("Si no encuentra el pedido, no se puede cancelar", async () => {
         const idPedido = mockRepoPedido.obtenerPorId.mockResolvedValue(null)
@@ -94,8 +106,74 @@ describe("Cancelacion de un pedidoService", () => {
         expect(async () => await pedidoService.cancelarPedido(idPedido, "ya encontré el producto en otro lado").toThrow());
                     
     })
+    
+})
+
+describe("Envio de un pedido", () => {
+    const mockRepoPedido = {
+        obtenerPorId: jest.fn(),
+        actualizar: jest.fn()
+    };
+    
+    const mockPedido = {
+        actualizarEstado: jest.fn()
+    };
+
+    const mockNotificacionService = {
+        enviarNotificacion: jest.fn()
+    }
+    
+    const mockRepoUsuario = {}
+    const mockProductoService = {}
+
+    const pedidoService = new PedidoService(mockRepoPedido, mockNotificacionService, mockRepoUsuario, mockProductoService);
+    const usuarioEjemplo = new Usuario("Gustavo", TipoUsuario.Comprador);
+    const direccionEjemplo = new DireccionEntrega("Av Santa Fe", 4300, 1425, "CABA", "CABA", "ARG", (132, 465));
+
+    test("Envio de un pedido correctamente", async () => {
+        const pedidoAEnviar = new Pedido(usuarioEjemplo, Moneda.Real, direccionEjemplo)
+
+        const idPedido = pedidoAEnviar.id = "68e2da9dca304178cdbb60cb"
+
+        
+        mockRepoPedido.obtenerPorId(idPedido)
+        const pedidoActualizado = 
+        mockPedido.actualizarEstado.mockResolvedValue({EstadoPedido: Enviado, Usuario: usuarioEjemplo})
+        mockRepoPedido.actualizar.mockResolvedValue(idPedido)
+
+        const resultado = await pedidoService.enviarPedido(idPedido);
+
+        mockNotificacionService.enviarNotificacion.mockResolvedValue(resultado);
+
+        expect(mockRepoPedido.obtenerPorId).toHaveBeenCalledWith(idPedido);
+        expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(pedidoActualizado);
+        expect(mockRepoPedido.actualizar).toHaveBeenCalledWith(idPedido);
+        expect(mockNotificacionService.enviarNotificacion).toHaveBeenCalledWith(1);
+
     })
 })
+
+
+
+
+
+
+/* async enviarPedido(id) {
+        const pedido = await this.PedidoRepository.obtenerPorId(id);
+        if (!pedido) {
+            throw new Error(`El pedido con id ${id} no existe`);
+        }
+
+        pedido.actualizarEstado(EstadoPedido.Enviado, pedido.usuario);
+        const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido);
+
+        // ENVIAR NOTIFICACION AL VENDEDOR
+
+        this.NotificacionService.enviarNotificacion(pedidoActualizado)
+
+        return pedidoActualizado;
+    } */
+
 
 
 /*async cancelarPedido(idPedido, motivo){
