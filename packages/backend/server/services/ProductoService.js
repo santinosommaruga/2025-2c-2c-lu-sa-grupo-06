@@ -67,7 +67,7 @@ export class ProductoService {
     async reducirStock(idProducto, cantidad){
         const producto = await this.ProductoRepository.buscarPorId(idProducto);
         producto.reducirStock(cantidad);
-        this.ProductoRepository.actualizar(producto);
+        this.ProductoRepository.actualizar(producto, idProducto);
     }
 
     async jsonADevolver(productos, numeroPagina, elementosXPagina, filtros){
