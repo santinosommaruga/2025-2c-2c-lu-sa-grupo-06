@@ -7,7 +7,7 @@ import { cambioEstadoPedidoSchema} from './CambioEstadoPedidoSchema.js';
 const pedidoSchema = new mongoose.Schema({
     comprador: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true },
     items: [itemPedidoSchema], //Lista de ItemPedido, Embebido. Siempre que consulte un pedido voy a querer saber sus items
-    moneda: { type: String, enum: ['Peso_Arg', 'Dolar_Usa', 'REAL'], required: true },
+    moneda: { type: String, enum: ['PESO_ARG', 'DOLAR_USA', 'REAL'], required: true },
     direccionEntrega: direccionEntregaSchema, //Embebido
     estado: { type: String, enum: ['Pendiente', 'Confirmado', 'En_Preparacion', 'Enviado', 'Entregado', 'Cancelado'] },
     fechaCreacion: { type: Date, default: Date.now },

@@ -9,7 +9,7 @@ export class PedidoRepository{
     async guardar(pedido) {
         const nuevoPedido = new this.model(pedido);
         await nuevoPedido.save();
-        return await nuevoPedido.populate('comprador'); //no sé si acá va el populate
+        return await nuevoPedido.populate('comprador'); 
     }
 
     async actualizar(id, pedidoModificado) {
@@ -24,12 +24,8 @@ export class PedidoRepository{
         .populate('items.producto');
     }
 
-  /*  async listarTodos(){
-        return this.model.find();
-    } */
-
     async listarTodosPorPagina(page, limit, idUsuario) {
-         const skip = (page - 1) * limit;
+        const skip = (page - 1) * limit;
 
         return await this.model.find({ comprador: idUsuario }) // filtra por usuario
         .skip(skip)

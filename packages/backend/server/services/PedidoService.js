@@ -6,14 +6,12 @@ import { Producto } from "../models/entities/Producto/producto.js"
 import { EstadoPedido } from "../models/entities/enum.js"
 import { NotificacionService } from "./NotificacionService.js"
 import { UsuarioRepository } from "../models/repositories/UsuarioRepository.js"
-import { ItemPedidoRepository } from "../models/repositories/ItemPedidoRepository.js"
 import { DireccionEntrega } from "../models/entities/Pedido/DireccionEntrega.js"
 
 export class PedidoService{
 
-    constructor(PedidoRepository, ItemPedidoRepository, NotificacionService, UsuarioRepository, ProductoService){
+    constructor(PedidoRepository,NotificacionService, UsuarioRepository, ProductoService){
         this.PedidoRepository = PedidoRepository;
-        this.ItemPedidoRepository = ItemPedidoRepository;
         this.NotificacionService = NotificacionService; 
         this.UsuarioRepository = UsuarioRepository;
         this.ProductoService = ProductoService;
@@ -46,8 +44,6 @@ export class PedidoService{
             if (!nuevoPedido.validarStock(itemPedido)) {
                 throw new Error(`El stock es insuficiente para el producto ${itemPedido.producto.titulo}`);
             }
-
-            const itemPedidoGuardado = await this.ItemPedidoRepository.guardar(itemPedido);
 
             nuevoPedido.agregarItem(itemPedido);
 

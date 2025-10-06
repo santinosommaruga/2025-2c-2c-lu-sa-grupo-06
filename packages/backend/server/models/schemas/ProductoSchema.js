@@ -7,7 +7,7 @@ const productoSchema = new mongoose.Schema({
     descripcion:{ type: String},
     categorias:{ type: [mongoose.Schema.Types.ObjectId], ref: 'Categoria' },
     precio:{ type: Number, required: true, min: 0 },
-    moneda:{ type: String, enum: ['Peso_Arg', 'Dolar_Usa', 'REAL'], required: true },
+    moneda:{ type: String, enum: ['PESO_ARG', 'DOLAR_USA', 'REAL'], required: true },
     stock:{type: Number, min: 0},
     fotos:[{type: String, trim: true}],
     activo:{type: Boolean},

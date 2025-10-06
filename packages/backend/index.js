@@ -18,7 +18,6 @@ import { NotificacionService } from "./server/services/NotificacionService.js";
 import { FactoryNotificacion } from "./server/models/entities/Notificacion/factoryNotificacion.js";
 import { UsuarioRepository } from "./server/models/repositories/UsuarioRepository.js";
 import { CategoriaRepository } from "./server/models/repositories/CategoriaRepository.js";
-import { ItemPedidoRepository } from "./server/models/repositories/ItemPedidoRepository.js";
 import { ZodMiniCustomStringFormat } from "zod/mini";
 import { MongoDBClient } from "./server/config/database.js";
 
@@ -38,7 +37,6 @@ app.get("/health", (req,res) => {
 const usuarioRepository = new UsuarioRepository()
 const categoriaRepository = new CategoriaRepository()
 const productoRepository = new ProductoRepository()
-const itemPedidoRepository = new ItemPedidoRepository()
 const pedidoRepository = new PedidoRepository()
 const notificacionRepository = new NotificacionRepository()
 
@@ -46,7 +44,7 @@ const factoryNotificacion = new FactoryNotificacion()
 
 const productoService = new ProductoService(productoRepository, usuarioRepository)
 const notificacionService = new NotificacionService(notificacionRepository, factoryNotificacion)
-const pedidoService = new PedidoService(pedidoRepository, itemPedidoRepository, notificacionService, usuarioRepository, productoService)
+const pedidoService = new PedidoService(pedidoRepository, notificacionService, usuarioRepository, productoService)
 
 
 const productoController = new ProductoController(productoService)
