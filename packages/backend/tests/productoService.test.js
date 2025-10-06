@@ -221,6 +221,6 @@ describe("ProductoService.reducirStock", () => {
 
         expect(mockProductoRepository.buscarPorId).toHaveBeenCalledWith(idProducto);
         expect(mockProducto.reducirStock).toHaveBeenCalledWith(2);
-        expect(mockProductoRepository.actualizar).toHaveBeenCalledWith(mockProducto);
+        expect(mockProductoRepository.actualizar).toHaveBeenCalledWith(mockProducto, idProducto);
     });
 });
