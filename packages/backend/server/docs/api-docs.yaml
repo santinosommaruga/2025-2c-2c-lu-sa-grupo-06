@@ -6,6 +6,8 @@ info:
 paths:
   /pedidos/usuario/{id}:
     get:
+      tags:
+        - Pedidos
       summary: Obtener todos los pedidos de un usuario
       description: Obtiene una lista de todos los pedidos realizados por un usuario específico.
       parameters:
@@ -28,6 +30,8 @@ paths:
           description: El usuario no tiene pedidos realizados
   /pedidos:
     post:
+      tags:
+        - Pedidos
       summary: Crear un nuevo pedido
       description: Crea un nuevo pedido en el sistema.
       requestBody:
@@ -121,6 +125,8 @@ paths:
 
   /pedidos/{id}/cancelacion:
     put:
+      tags:
+        - Pedidos
       summary: Cancelar un pedido
       description: Cambia el estado de un pedido a "Cancelado".
       requestBody:
@@ -156,6 +162,8 @@ paths:
 
   /pedidos/{id}/envio:
     put:
+      tags:
+        - Pedidos
       summary: Marcar un pedido como enviado
       description: Cambia el estado de un pedido a "Enviado".
       parameters:
@@ -178,6 +186,8 @@ paths:
 
   /notificaciones/leida/{id}:
     patch:
+      tags:
+        - Notificaciones
       summary: Marcar una notificación como leída
       description: Cambia el estado de una notificación a "leída".
       parameters:
@@ -200,6 +210,10 @@ paths:
 
   /notificaciones/usuario/{id}:
     get:
+      tags:
+        - Notificaciones
+      summary: Obtener todas las notificaciones de un usuario
+      description: Obtiene una lista de todas las notificaciones de un usuario específico y permite filtrar por estado de lectura.
       parameters:
         - name: id
           in: path
@@ -213,6 +227,7 @@ paths:
           description: Filtrar notificaciones leídas/no leídas
           schema:
             type: boolean
+          example: true
       responses:
         '200':
           description: Lista de notificaciones obtenida exitosamente
@@ -224,6 +239,219 @@ paths:
                   $ref: '#/components/schemas/Pedido'
         '204':
           description: El usuario no tiene notificaciones
+
+  /productos:
+    post:
+      tags:
+        - Productos
+      summary: Crear un nuevo producto
+      description: Crea un nuevo producto en el sistema.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                vendedor:
+                  type: string
+                  description: ID del usuario que vende el producto
+                  example: 66f0998a4c3e3c0012a12345
+                titulo:
+                  type: string
+                  description: Título del producto
+                  example: Camiseta Deportiva
+                precio:
+                  type: number
+                  description: Precio del producto
+                  example: 1500.75
+                moneda:
+                  type: string
+                  enum: ['PESO_ARG', 'DOLAR_USA', 'REAL']
+                  example: REAL
+                stock:
+                  type: number
+                  description: Cantidad disponible en stock
+                  example: 50
+              required:
+                - vendedor
+                - titulo
+                - precio
+                - moneda
+                - stock
+      responses:
+        '201':
+          description: Producto creado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Producto'
+        '400':
+          description: Error en la solicitud (datos inválidos)
+          
+    get:
+      tags:
+        - Productos
+      summary: Obtener todos los productos
+      description: Obtiene una lista de todos los productos disponibles en el sistema.
+      parameters:
+        - name: titulo
+          in: query
+          required: false
+          description: Título del producto a buscar.
+          schema:
+            type: string
+            example: Camiseta
+        - name: categoria
+          in: query
+          required: false
+          description: ID de la categoría para filtrar productos.
+          schema:
+            type: string
+            example: 66f0b67b1b8f9c001234efgh
+        - name: descripcion
+          in: query
+          required: false
+          description: Descripción del producto a buscar.
+          schema:
+            type: string
+            example: deportiva
+        - name: min_price
+          in: query
+          required: false
+          description: Filtra por precio mínimo.
+          schema:
+            type: number
+            example: 1000
+        - name: max_price
+          in: query
+          required: false
+          description: Filtra por precio máximo.
+          schema:
+            type: number
+            example: 2000
+        - name: vendedor
+          in: query
+          required: false
+          description: ID del vendedor para filtrar productos.
+          schema:
+            type: string
+            example: 66f0998a4c3e3c0012a12345
+        - name: orden
+          in: query
+          required: false
+          description: Criterio de ordenamiento de los productos. Puede ser por precio ascendente, descendente o por ventas.
+          schema:
+            type: string
+            enum: [precio_asc, precio_desc, ventas_desc]
+            example: precio_asc
+      responses:
+        '200':
+          description: Lista de productos obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+        '204':
+          description: No hay productos disponibles
+    
+
+  /productos/{id}:
+    put:
+      tags:
+        - Productos
+      summary: Actualizar un producto
+      description: Actualiza los detalles de un producto existente.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del producto a actualizar.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                vendedor:
+                  type: string
+                  description: ID del usuario que vende el producto
+                  example: 66f0998a4c3e3c0012a12345
+                titulo:
+                  type: string
+                  description: Título del producto
+                  example: Camiseta Deportiva Actualizada
+                descripcion:
+                  type: string
+                  description: Descripción del producto
+                  example: Camiseta deportiva de alta calidad, ideal para actividades físicas.
+                precio:
+                  type: number
+                  description: Precio del producto
+                  example: 1600.00
+                moneda:
+                  type: string
+                  enum: ['PESO_ARG', 'DOLAR_USA', 'REAL']
+                  example: REAL
+                stock:
+                  type: number
+                  description: Cantidad disponible en stock
+                  example: 45
+                categorias:
+                  type: array
+                  description: Categorías a las que pertenece el producto
+                  items:
+                    type: string
+                    example: 66f0b67b1b8f9c001234efgh
+                fotos:
+                  type: array
+                  description: URLs de las fotos del producto
+                  items:
+                    type: string
+                    format: uri
+                    example: 'https://example.com/foto1.jpg'
+                activo:
+                  type: boolean
+                  description: Indica si el producto está activo o inactivo
+                  example: true
+      responses:
+        '202':
+          description: Producto actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/ProductoActualizado'
+        '400':
+          description: Error en la solicitud (datos inválidos)
+
+    delete:
+      tags:
+        - Productos
+      summary: Eliminar un producto
+      description: Elimina un producto del sistema.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del producto a eliminar.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ok
+        '400':
+          description: Error en la solicitud (datos invalidos)
+
+    
+  
+
 
 
 components:
@@ -429,3 +657,49 @@ components:
           type: string
           description: Nombre de la categoría
           example: Ropa Deportiva
+
+    ProductoActualizado:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID del producto
+          example: 66f0a67b1b8f9c001234abcd
+        vendedor:
+          $ref: '#/components/schemas/Usuario'
+        titulo:
+          type: string
+          description: Título del producto
+          example: Camiseta Deportiva Actualizada
+        descripcion:
+          type: string
+          description: Descripción del producto
+          example: Camiseta deportiva de alta calidad, ideal para actividades físicas.
+        precio:
+          type: number
+          description: Precio del producto
+          example: 1600.00
+        moneda:
+          type: string
+          enum: ['Peso_Arg', 'Dolar_Usa', 'REAL']
+          example: REAL
+        stock:
+          type: number
+          description: Cantidad disponible en stock
+          example: 45
+        categorias:
+          type: array
+          description: Categorías a las que pertenece el producto
+          items:
+            $ref: '#/components/schemas/Categoria'
+        fotos:
+          type: array
+          description: URLs de las fotos del producto
+          items:
+            type: string
+            format: uri
+            example: 'https://example.com/foto1.jpg'
+        activo:
+          type: boolean
+          description: Indica si el producto está activo o inactivo
+          example: true
