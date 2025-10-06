@@ -24,9 +24,21 @@ export class ProductoController {
         res.status(201).json(productoCreado);
     }
 
+    async borrarProducto(req, res){
+        const id = req.params.id;
+
+            if (mongoose.Types.ObjectId.isValid(id)){
+                await this.ProductoService.borrarProducto(id);
+                return res.status(200).json({ message: "ok" })
+            } else{
+                return res.status(400).json({ error: error.message });
+        }
+
+    }
+
     /*
     async obtenerPorVendedor(req, res){
-        const { page = 1, limit = 10 } = req.query;
+        const { page = 1, limit = 10 } = req.query; 
         const filtros = req.query;
         
         const productosPaginados = await this.ProductoService.buscarTodos(page, limit, filtros);

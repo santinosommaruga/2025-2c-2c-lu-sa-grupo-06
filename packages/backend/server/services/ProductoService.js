@@ -36,7 +36,7 @@ export class ProductoService {
         if(!producto){
             throw new Error (`No existe un producto con id: ${id}`)
         } else{
-            ProductoRepository.eliminar(id);
+            this.ProductoRepository.eliminar(id);
         }   
     }
 
@@ -46,7 +46,7 @@ export class ProductoService {
         if(!producto){
             throw new Error (`No existe un producto con id: ${productoModificadoJSON.id}`)
         } else{
-            ProductoRepository.actualizar(productoModificadoJSON);
+            this.ProductoRepository.actualizar(productoModificadoJSON);
         } 
     }
 
