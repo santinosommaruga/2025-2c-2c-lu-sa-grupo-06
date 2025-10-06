@@ -1,4 +1,5 @@
 import { z } from "zod";
+import mongoose from 'mongoose';
 
 export class ProductoController {
 
@@ -40,16 +41,16 @@ export class ProductoController {
 
     async buscarProductos(req, res) {
         try {
-            const { nombre, categoria, descripcion, vendedor, min_price, max_price, orden, page = 1, limit = 10 } = req.query;
+            const { titulo, categoria, descripcion, vendedor, min_price, max_price, orden, page = 1, limit = 10 } = req.query;
             
             //FILTROS
 
             const filtros = {};
             
-            //Filtro por nombre
-            if (nombre) {
-                filtros.nombre = { 
-                    $regex: nombre, 
+            //Filtro por titulo
+            if (titulo) {
+                filtros.titulo = { 
+                    $regex: titulo, 
                     $options: 'i'       //con el $options: 'i' no distingue entre mayucular y minusculas 
                 };
             }
@@ -106,7 +107,7 @@ export class ProductoController {
             }
             
 
-            const productos = await productService.buscarTodos(page, limit, filtros, ordenamiento);
+            const productos = await this.ProductoService.buscarTodos(page, limit, filtros, ordenamiento);
 
             if (productos === null) {
                 return res.status(204).send();

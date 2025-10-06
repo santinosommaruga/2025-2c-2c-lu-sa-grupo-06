@@ -32,13 +32,18 @@ export class ProductoRepository{
 
     async buscarPorPagina(numeroPagina, elementosXPagina, filtros, ordenamiento){
         const offset = (numeroPagina - 1) * elementosXPagina;
-        return await this.buscarTodos(filtros)
+        return await this.model
+        .find(filtros)
         .skip(offset)
-        .limit(limit)
+        .limit(elementosXPagina)
         .populate('vendedor')
         .sort(ordenamiento);
         
     }  
+
+    async contarTodos(filtros){
+        return await this.model.countDocuments(filtros);
+    }
 
 
     /*

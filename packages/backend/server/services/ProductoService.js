@@ -23,7 +23,6 @@ export class ProductoService {
             nuevoProductoJSON.precio,
             nuevoProductoJSON.moneda,
             nuevoProductoJSON.stock
-
         )
 
         const productoGuardado = await this.ProductoRepository.guardar(nuevoProducto)
@@ -61,7 +60,7 @@ export class ProductoService {
 
         const productos = await this.ProductoRepository.buscarPorPagina(numeroPagina, elementosXPagina, filtros, ordenamiento);
 
-        return jsonADevolver(productos, numeroPagina, elementosXPagina);
+        return this.jsonADevolver(productos, numeroPagina, elementosXPagina, filtros);
     }
 
     async reducirStock(idProducto, cantidad){
@@ -70,9 +69,9 @@ export class ProductoService {
         this.ProductoRepository.update(producto.id, productoModificado);
     }
 
-    async jsonADevolver(productos, numeroPagina, elementosXPagina){
+    async jsonADevolver(productos, numeroPagina, elementosXPagina, filtros){
         
-        const total = await this.ProductoRepository.contarTodos();
+        const total = await this.ProductoRepository.contarTodos(filtros);
         const totalPaginas = Math.ceil(total / elementosXPagina);
 
         return {
