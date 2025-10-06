@@ -118,10 +118,6 @@ describe("Envio de un pedido", () => {
         obtenerPorId: jest.fn(),
         actualizar: jest.fn()
     };
-    
-    const mockPedido = {
-        actualizarEstado: jest.fn()
-    };
 
     const mockNotificacionService = {
         enviarNotificacion: jest.fn()
@@ -132,27 +128,33 @@ describe("Envio de un pedido", () => {
 
     const pedidoService = new PedidoService(mockRepoPedido, mockNotificacionService, mockRepoUsuario, mockProductoService);
     const usuarioEjemplo = new Usuario("Gustavo", TipoUsuario.Comprador);
-    const direccionEjemplo = new DireccionEntrega("Av Santa Fe", 4300, 1425, "CABA", "CABA", "ARG", (132, 465));
+    //const direccionEjemplo = new DireccionEntrega("Av Santa Fe", 4300, 1425, "CABA", "CABA", "ARG", (132, 465));
 
     test("Envio de un pedido correctamente", async () => {
-        const pedidoAEnviar = new Pedido(usuarioEjemplo, Moneda.Real, direccionEjemplo)
 
-        const idPedido = pedidoAEnviar.id = "68e2da9dca304178cdbb60cb"
+        const idPedido = "68e2ac92ca304178cdbb60c9";
 
-        
-        mockRepoPedido.obtenerPorId(idPedido)
-        const pedidoActualizado = 
-        mockPedido.actualizarEstado.mockResolvedValue({EstadoPedido: Enviado, Usuario: usuarioEjemplo})
-        mockRepoPedido.actualizar.mockResolvedValue(idPedido)
+        const mockPedido = {
+            id: idPedido,
+            comprador: usuarioEjemplo,
+            actualizarEstado: jest.fn().mockImplementation(function (nuevoEstado) {
+                 this.estado = nuevoEstado; 
+        }),         
+    };
+       // const pedidoAEnviar = new Pedido(usuarioEjemplo, Moneda.Real, direccionEjemplo)
+
+        mockRepoPedido.obtenerPorId.mockResolvedValue(mockPedido);
+        mockRepoPedido.actualizar.mockResolvedValue(mockPedido);
+        mockNotificacionService.enviarNotificacion.mockResolvedValue();
 
         const resultado = await pedidoService.enviarPedido(idPedido);
 
-        mockNotificacionService.enviarNotificacion.mockResolvedValue(resultado);
 
         expect(mockRepoPedido.obtenerPorId).toHaveBeenCalledWith(idPedido);
-        expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(pedidoActualizado);
-        expect(mockRepoPedido.actualizar).toHaveBeenCalledWith(idPedido);
-        expect(mockNotificacionService.enviarNotificacion).toHaveBeenCalledWith(1);
+        expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(EstadoPedido.Enviado, usuarioEjemplo, "Pedido enviado");
+        expect(mockRepoPedido.actualizar).toHaveBeenCalledWith(idPedido, mockPedido);
+        expect(mockNotificacionService.enviarNotificacion).toHaveBeenCalledWith(mockPedido);
+        expect(resultado.estado).toBe(EstadoPedido.Enviado);
 
     })
 })

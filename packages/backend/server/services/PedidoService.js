@@ -104,7 +104,7 @@ export class PedidoService{
             throw new Error(`El pedido con id ${id} no existe`);
         }
 
-        pedido.actualizarEstado(EstadoPedido.Enviado, pedido.usuario);
+        pedido.actualizarEstado(EstadoPedido.Enviado, pedido.comprador, "Pedido enviado");
         const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido);
 
         // ENVIAR NOTIFICACION AL VENDEDOR
