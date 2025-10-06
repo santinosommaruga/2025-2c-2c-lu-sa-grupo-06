@@ -3,7 +3,7 @@ import { ProductoService } from "./ProductoService.js"
 import { Pedido } from "../models/entities/Pedido/Pedido.js"
 import { ItemPedido } from "../models/entities/Pedido/ItemPedido.js"
 import { Producto } from "../models/entities/Producto/producto.js"
-import { EstadoPedido } from "../models/entities/enum.js"
+import { EstadoPedido, TipoUsuario } from "../models/entities/enum.js"
 import { NotificacionService } from "./NotificacionService.js"
 import { UsuarioRepository } from "../models/repositories/UsuarioRepository.js"
 import { DireccionEntrega } from "../models/entities/Pedido/DireccionEntrega.js"
@@ -20,7 +20,7 @@ export class PedidoService{
     async crearPedido(nuevoPedidoJSON){
         const comprador = await this.UsuarioRepository.buscarPorId(nuevoPedidoJSON.comprador);
 
-        if (!comprador || comprador.tipo !== "COMPRADOR") {
+        if (!comprador || comprador.tipo !== TipoUsuario.Comprador) {
             throw new Error(`El comprador con id ${nuevoPedidoJSON.comprador} no existe o no es un comprador`);
         }
 
@@ -47,7 +47,7 @@ export class PedidoService{
 
             nuevoPedido.agregarItem(itemPedido);
 
-           this.ProductoService.reducirStock(producto.id, item.cantidad);
+           await this.ProductoService.reducirStock(producto.id, item.cantidad);
 
         } //verificar stock por item. Si no hay stock, tirar error. Si hay, agregar item.
 
@@ -55,7 +55,7 @@ export class PedidoService{
 
         // ENVIAR NOTIFICACION AL VENDEDOR
 
-        this.NotificacionService.enviarNotificacion(pedidoGuardado)
+        await this.NotificacionService.enviarNotificacion(pedidoGuardado)
         
         return pedidoGuardado
     }
