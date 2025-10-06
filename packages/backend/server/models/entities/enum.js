@@ -1,22 +1,22 @@
 export const TipoUsuario = Object.freeze({
-  Comprador: "Comprador",
-  Vendedor: "Vendedor",
-  Admin: "Admin"
+  Comprador: "COMPRADOR",
+  Vendedor: "VENDEDOR",
+  Admin: "ADMIN"
 });
 
 export const Moneda = Object.freeze({
-  Peso_Arg: "Peso_Arg",
-  Dolar_Usa: "Dolar_Usa",
-  Real: "Real"
+  Peso_Arg: "PESO_ARG",
+  Dolar_Usa: "DOLAR_USA",
+  Real: "REAL"
 });
 
 export const EstadoPedido = Object.freeze({
-  Pendiente: "Pendiente",
-  Confirmado: "Confirmado",
-  En_Preparacion: "En_Preparacion",
-  Enviado: "Enviado", 
-  Entregado: "Entregado", 
-  Cancelado: "Cancelado"
+  Pendiente: "PENDIENTE",
+  Confirmado: "CONFIRMADO",
+  En_Preparacion: "EN_PREPARACION",
+  Enviado: "ENVIADO", 
+  Entregado: "ENTREGADO", 
+  Cancelado: "CANCELADO"
 });
 
 

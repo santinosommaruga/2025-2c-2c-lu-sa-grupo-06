@@ -1,9 +1,9 @@
 {
-  "Pendiente": "El pedido está pendiente. Comprador: ${COMPRADOR}, Productos: ${PRODUCTOS}, Precio: ${PRECIO}, Dirección: ${DIRECCION}.",
-  "Confirmado": "${COMPRADOR}, tu pedido con ${PRODUCTOS} ha sido confirmado",
-  "En_Preparacion": "${COMPRADOR}, tu pedido con ${PRODUCTOS} está siendo preparado",
-  "Enviado": "El pedido ha sido enviado a ${DIRECCION}. Comprador: ${COMPRADOR}.",
-  "Entregado": "${COMPRADOR}, tu pedido con ${PRODUCTOS} ha sido entregado",
-  "Cancelado": "El pedido fue cancelado por ${COMPRADOR}."
+  "PENDIENTE": "El pedido está pendiente. Comprador: ${COMPRADOR}, Productos: ${PRODUCTOS}, Precio: ${PRECIO}, Dirección: ${DIRECCION}.",
+  "CONFIRMADO": "${COMPRADOR}, tu pedido con ${PRODUCTOS} ha sido confirmado",
+  "EN_PREPARACION": "${COMPRADOR}, tu pedido con ${PRODUCTOS} está siendo preparado",
+  "ENVIADO": "El pedido ha sido enviado a ${DIRECCION}. Comprador: ${COMPRADOR}.",
+  "ENTREGADO": "${COMPRADOR}, tu pedido con ${PRODUCTOS} ha sido entregado",
+  "CANCELADO": "El pedido fue cancelado por ${COMPRADOR}."
 }
 

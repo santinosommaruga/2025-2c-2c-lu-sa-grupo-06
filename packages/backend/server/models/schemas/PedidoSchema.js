@@ -9,7 +9,7 @@ const pedidoSchema = new mongoose.Schema({
     items: [itemPedidoSchema], //Lista de ItemPedido, Embebido. Siempre que consulte un pedido voy a querer saber sus items
     moneda: { type: String, enum: ['PESO_ARG', 'DOLAR_USA', 'REAL'], required: true },
     direccionEntrega: direccionEntregaSchema, //Embebido
-    estado: { type: String, enum: ['Pendiente', 'Confirmado', 'En_Preparacion', 'Enviado', 'Entregado', 'Cancelado'] },
+    estado: { type: String, enum: ['PENDIENTE', 'CONFIRMADO', 'EN_PREPARACION', 'ENVIADO', 'ENTREGADO', 'CANCELADO'] },
     fechaCreacion: { type: Date, default: Date.now },
     historialEstados : [ cambioEstadoPedidoSchema ] //Embebido, ENTIDAD DEPENDIENTE DE PEDIDO ( NO TIENE SENTIDO QUE EXISTA SIN PEDIDO)
 })
