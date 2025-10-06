@@ -1,0 +1,382 @@
+openapi: 3.0.1
+info:
+  title: API de TiendaSol
+  description: Documentación de la API para el servidor backend de TiendaSol.
+  version: 1.0.0
+paths:
+  /pedidos/usuario/{id}:
+    get:
+      summary: Obtener todos los pedidos de un usuario
+      description: Obtiene una lista de todos los pedidos realizados por un usuario específico.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del usuario cuyos pedidos se desean obtener.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de pedidos obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pedido'
+        '204':
+          description: El usuario no tiene pedidos realizados
+  /pedidos:
+    post:
+      summary: Crear un nuevo pedido
+      description: Crea un nuevo pedido en el sistema.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                comprador:
+                  type: string
+                  description: ID del usuario que realiza el pedido
+                  example: 66f0998a4c3e3c0012a12345
+                items:
+                  type: array
+                  description: Lista de productos incluidos en el pedido
+                  items:
+                    type: object
+                    properties:
+                      producto:
+                        type: string
+                        description: ID del producto
+                        example: 66f0a67b1b8f9c001234abcd
+                      cantidad:
+                        type: number
+                        description: Cantidad del producto en el pedido
+                        example: 2
+                      precioUnitario:
+                        type: number
+                        description: Precio unitario del producto en el pedido
+                        example: 100.50
+                moneda:
+                  type: string
+                  enum: [Peso_Arg, Dolar_Usa, REAL]
+                  example: Peso_Arg
+                direccionEntrega:
+                  type: object
+                  properties:
+                    calle:
+                      type: string
+                      description: Nombre de la calle
+                      example: Av. Siempre Viva
+                    altura:
+                      type: number
+                      description: Altura de la dirección
+                      example: 742
+                    codigoPostal:
+                      type: string
+                      description: Código postal de la dirección
+                      example: 12345
+                    ciudad:
+                      type: string
+                      description: Ciudad de la dirección
+                      example: Springfield
+                    provincia:
+                      type: string
+                      description: Provincia de la dirección
+                      example: Buenos Aires
+                    pais:
+                      type: string
+                      description: País de la dirección
+                      example: Argentina
+                    coordenadas:
+                      type: object
+                      properties:
+                        lat:
+                          type: number
+                          description: Latitud de la dirección
+                          example: -34.6037
+                        long:
+                          type: number
+                          description: Longitud de la dirección
+                          example: -58.3816
+
+              required:
+                - comprador
+                - items
+                - moneda
+                - direccionEntrega
+
+      responses:
+        '201':
+          description: Pedido creado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Pedido'
+        '400':
+          description: Error en la solicitud (datos inválidos)
+
+  /pedidos/{id}/cancelacion:
+    put:
+      summary: Cancelar un pedido
+      description: Cambia el estado de un pedido a "Cancelado".
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motivo:
+                  type: string
+                  description: Motivo de la cancelación del pedido
+                  example: No le gusto el pedido al usuario
+              required:
+                  - motivo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del pedido a cancelar.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Pedido cancelado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Pedido'
+        '400':
+          description: Error en la solicitud (datos inválidos)
+
+  /pedidos/{id}/envio:
+    put:
+      summary: Marcar un pedido como enviado
+      description: Cambia el estado de un pedido a "Enviado".
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del pedido a marcar como enviado.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Pedido marcado como enviado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Pedido'
+        '400':
+          description: Error en la solicitud (datos inválidos)
+
+
+components:
+  schemas:
+    Pedido:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID del pedido
+          example: 66f0a67b1b8f9c001234abcd
+
+        comprador:
+          type: string
+          description: ID del usuario que realizó el pedido
+          example: 66f0998a4c3e3c0012a12345
+
+        items:
+          type: array
+          description: Lista de productos incluidos en el pedido
+          items:
+            $ref: '#/components/schemas/ItemPedido'
+
+        moneda:
+          type: string
+          enum: [Peso_Arg, Dolar_Usa, REAL]
+          example: Peso_Arg
+
+        direccionEntrega:
+          $ref: '#/components/schemas/DireccionEntrega'
+
+        estado:
+          type: string
+          enum: [Pendiente, Confirmado, En_Preparacion, Enviado, Entregado, Cancelado]
+          example: Pendiente
+
+        fechaCreacion:
+          type: string
+          format: date-time
+          example: '2025-10-05T14:30:00Z'
+
+        historialEstados:
+          type: array
+          description: Historial de cambios de estado del pedido
+          items:
+            $ref: '#/components/schemas/CambioEstadoPedido'
+    ItemPedido:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID del ItemPedido
+          example: 66f0a67b1b8f9c001234abcd
+        producto:
+          type: string
+          description: ID del producto
+          example: 66f0a67b1b8f9c001234abcd
+        cantidad:
+          type: number
+          description: Cantidad del producto en el pedido
+          example: 2
+        precioUnitario:
+          type: number
+          description: Precio unitario del producto en el pedido
+          example: 100.50
+    DireccionEntrega:
+      type: object
+      properties:
+        calle:
+          type: string
+          description: Nombre de la calle
+          example: Av. Siempre Viva
+        altura:
+          type: number
+          description: Altura de la dirección
+          example: 742
+        codigoPostal:
+          type: string
+          description: Código postal de la dirección
+          example: 12345
+        ciudad:
+          type: string
+          description: Ciudad de la dirección
+          example: Springfield
+        provincia:
+          type: string
+          description: Provincia de la dirección
+          example: Buenos Aires
+        pais:
+          type: string
+          description: País de la dirección
+          example: Argentina
+        coordenadas:
+          type: object
+          properties:
+            lat:
+              type: number
+              description: Latitud de la dirección
+              example: -34.6037
+            long:
+              type: number
+              description: Longitud de la dirección
+              example: -58.3816
+    CambioEstadoPedido:
+      type: object
+      properties:
+        fecha:
+          type: string
+          format: date
+          description: Fecha y hora del cambio de estado
+          example: '2025-10-05'
+        estado:
+          type: string
+          enum: [Pendiente, Confirmado, En_Preparacion, Enviado, Entregado, Cancelado]
+          example: Pendiente
+        usuario:
+          $ref: '#/components/schemas/Usuario'
+        motivo:
+          type: string
+          description: Motivo del cambio de estado (opcional)
+          example: Cambio solicitado por el usuario
+    Usuario:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID del usuario
+          example: 66f0998a4c3e3c0012a12345
+        nombre:
+          type: string
+          description: Nombre del usuario
+          example: Juan Pérez
+        email:
+          type: string
+          description: Correo electrónico del usuario
+          example: juan.perez@example.com
+        tipo:
+          type: string
+          enum: [ADMIN, COMPRADOR, VENDEDOR]
+          example: COMPRADOR
+        fechaAlta:
+          type: string
+          format: date
+          description: Fecha de alta del usuario
+          example: '2023-01-15'
+    Producto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID del producto
+          example: 66f0a67b1b8f9c001234abcd
+        vendedor:
+          $ref: '#/components/schemas/Usuario'
+        titulo:
+          type: string
+          description: Título del producto
+          example: Camiseta Deportiva
+        descripcion:
+          type: string
+          description: Descripción del producto
+          example: Camiseta deportiva de alta calidad, ideal para actividades físicas.
+        precio:
+          type: number
+          description: Precio del producto
+          example: 1500.75
+        moneda:
+          type: string
+          enum: ['Peso_Arg', 'Dolar_Usa', 'REAL']
+          example: REAL
+        stock:
+          type: number
+          description: Cantidad disponible en stock
+          example: 50
+        categorias:
+          type: array
+          description: Categorías a las que pertenece el producto
+          items:
+            $ref: '#/components/schemas/Categoria'
+        fotos:
+          type: array
+          description: URLs de las fotos del producto
+          items:
+            type: string
+            format: uri
+            example: 'https://example.com/foto1.jpg'
+        activo:
+          type: boolean
+          description: Indica si el producto está activo o inactivo
+          example: true
+        cantidadVentas:
+          type: number
+          description: Cantidad total vendida del producto
+          example: 200
+    Categoria:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID de la categoría
+          example: 66f0b67b1b8f9c001234efgh
+        nombre:
+          type: string
+          description: Nombre de la categoría
+          example: Ropa Deportiva

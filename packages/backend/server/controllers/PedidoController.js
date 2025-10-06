@@ -47,7 +47,11 @@ export class PedidoController {
         const idUsuario = req.params.idUsuario;
         const { page = 1, limit = 10} = req.query
         const pedidos = await this.PedidoService.listarPedidos(page, limit, idUsuario);
+        if (pedidos === null) {
+            return res.status(204).send({ error: "Ese usuario no tiene pedidos realizados" });
+        }
         res.status(200).json(pedidos);
+
     }
 
     async enviarPedido(req, res) {
