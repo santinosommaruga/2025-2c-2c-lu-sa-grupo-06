@@ -176,6 +176,55 @@ paths:
         '400':
           description: Error en la solicitud (datos inválidos)
 
+  /notificaciones/leida/{id}:
+    patch:
+      summary: Marcar una notificación como leída
+      description: Cambia el estado de una notificación a "leída".
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la notificación a marcar como leída.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Notificación marcada como leída exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Pedido'
+        '400':
+          description: Error en la solicitud (datos inválidos)
+
+  /notificaciones/usuario/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del usuario cuyas notificaciones se desean obtener.
+          schema:
+            type: string
+        - name: leida
+          in: query
+          required: false
+          description: Filtrar notificaciones leídas/no leídas
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Lista de notificaciones obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pedido'
+        '204':
+          description: El usuario no tiene notificaciones
+
 
 components:
   schemas:
