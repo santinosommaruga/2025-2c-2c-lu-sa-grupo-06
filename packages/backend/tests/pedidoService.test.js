@@ -55,10 +55,6 @@ describe("Cancelacion de un pedidoService", () => {
         actualizar: jest.fn()
     };
 
-    const mockPedido = {
-        actualizarEstado: jest.fn()
-    };
-
     const mockNotificacionService = {
         enviarNotificacion: jest.fn()
     };
@@ -68,37 +64,44 @@ describe("Cancelacion de un pedidoService", () => {
 
     const pedidoService = new PedidoService(mockRepoPedido, mockNotificacionService, mockRepoUsuario, mockProductoService);
     const usuarioEjemplo = new Usuario("Gustavo", TipoUsuario.Comprador);
-    const direccionEjemplo = new DireccionEntrega("Av Santa Fe", 4300, 1425, "CABA", "CABA", "ARG", (132, 465));
+    //const direccionEjemplo = new DireccionEntrega("Av Santa Fe", 4300, 1425, "CABA", "CABA", "ARG", (132, 465));
 
     test("El pedido se cancela exitosamente", async () => {
         
-        // const usuarioId = "68e2ac92ca304178cdbb60c9";
-        
-        const pedidoACancelar = new Pedido(usuarioEjemplo, Moneda.Peso_Arg, direccionEjemplo)
-        const idPedido = pedidoACancelar.id = "68e2ac58ca304178cdbb60c7"
+         const idPedido = "68e2ac92ca304178cdbb60c9";
 
-        const idPedidoEncontrado = mockRepoPedido.obtenerPorId.mockResolvedValue(idPedido);
-        mockPedido.actualizarEstado.mockResolvedValue(
+        const mockPedido = {
+            id: idPedido,
+            comprador: usuarioEjemplo,
+            estado: EstadoPedido.Pendiente,
+            actualizarEstado: jest.fn().mockImplementation(function (nuevoEstado) {
+                 this.estado = nuevoEstado; // Simula el cambio de estado
+            }),
+         };
+
+        //const pedidoACancelar = new Pedido(usuarioEjemplo, Moneda.Peso_Arg, direccionEjemplo)
+       // const idPedido = pedidoACancelar.id = "68e2ac58ca304178cdbb60c7"
+
+        mockRepoPedido.obtenerPorId.mockResolvedValue(mockPedido);
+       /* mockPedido.actualizarEstado.mockResolvedValue(
         {
         estado: EstadoPedido.Cancelado,
         usuario: usuarioEjemplo,
         motivo: "me arrepentí"
-    });
-        mockRepoPedido.actualizar.mockResolvedValue({id: idPedidoEncontrado, pedido: pedidoACancelar});
-        mockNotificacionService.enviarNotificacion.mockResolvedValue(pedidoACancelar);
+    });*/ //Este no sé si va porque actualizar es un void
+      //  mockPedido.actualizarEstado
+        mockRepoPedido.actualizar.mockResolvedValue(mockPedido);
+        mockNotificacionService.enviarNotificacion.mockResolvedValue();
         
-        const resultado = await pedidoService.cancelarPedido(idPedidoEncontrado, "me arrepentí");
+        const resultado = await pedidoService.cancelarPedido(idPedido, "me arrepentí");
 
-        expect(mockRepoPedido.obtenerPorId).toHaveBeenCalledWith(idPedido)
+        expect(mockRepoPedido.obtenerPorId).toHaveBeenCalledWith(idPedido);
         expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(EstadoPedido.Cancelado, usuarioEjemplo, "me arrepentí")
-        expect(mockRepoPedido.actualizar).toHaveBeenCalledWith(idEncontrado, pedidoACancelar);
+        expect(mockRepoPedido.actualizar).toHaveBeenCalledWith(idPedido, mockPedido);
+        expect(mockNotificacionService.enviarNotificacion).toHaveBeenCalledWith(mockPedido);
+        expect(resultado.estado).toBe(EstadoPedido.Cancelado);
 
     })
-
-    
-
-});
-
 
     test("Si no encuentra el pedido, no se puede cancelar", async () => {
         const idPedido = mockRepoPedido.obtenerPorId.mockResolvedValue(null)
@@ -106,8 +109,9 @@ describe("Cancelacion de un pedidoService", () => {
         expect(async () => await pedidoService.cancelarPedido(idPedido, "ya encontré el producto en otro lado").toThrow());
                     
     })
-    
-})
+
+});
+
 
 describe("Envio de un pedido", () => {
     const mockRepoPedido = {
