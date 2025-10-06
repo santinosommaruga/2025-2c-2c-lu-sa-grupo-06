@@ -1,4 +1,4 @@
-import { Producto } from "../entities/Producto/Producto.js";
+import { Producto } from "../entities/Producto/producto.js";
 import { ProductoModel} from "../schemas/ProductoSchema.js";
 
 export class ProductoRepository{
@@ -7,12 +7,6 @@ export class ProductoRepository{
         this.model = ProductoModel
     }
 
-    // async crear(producto){
-    //     producto.id = this.nextId++;
-    //    this.productos.push(producto)
-    //     return producto
-    // }
-    
     async guardar(producto) {
         const nuevoproducto = new this.model(producto);
         await nuevoproducto.save();
@@ -23,11 +17,11 @@ export class ProductoRepository{
        return await this.model.findById(id).populate('vendedor');
     }
 
-    async update(id, productoModificado) {
-        return await this.model.findByIdAndUpdate(id, productoModificado, { new: true }).populate('vendedor');
+    async actualizar(productoModificado) {
+        return await this.model.findByIdAndUpdate(productoModificado.id, productoModificado, { new: true }).populate('vendedor');
     }
 
-    async buscarTodos(filtros){
+    async buscarTodos(filtros = {}){
 //        return this.productos //ver lo de los filtros
       return await this.model.find(filtros).populate('vendedor');
     }
@@ -36,16 +30,18 @@ export class ProductoRepository{
         return await this.model.findByIdAndDelete(id).populate('vendedor');
     }
 
-
-
-    //no se bien como funciona pero creo que ahorraria la logica de abajo
-
-    async buscarPorPagina(numeroPagina, elementosXPagina, filtros){
+    async buscarPorPagina(numeroPagina, elementosXPagina, filtros, ordenamiento){
         const offset = (numeroPagina - 1) * elementosXPagina;
-        const productos = await this.buscarTodos(filtros);
-        return productos.slice(offset, offset + elementosXPagina);
-    } // ver si se puede dejar así 
+        return await this.buscarTodos(filtros)
+        .skip(offset)
+        .limit(limit)
+        .populate('vendedor')
+        .sort(ordenamiento);
+        
+    }  
 
+
+    /*
     //creo que estos de acá abajo ya no hacen falta??
     async buscarMasCarosPorPagina(numeroPagina, elementosXPagina, filtros){
         const productos = this.buscarTodos()
@@ -70,5 +66,6 @@ export class ProductoRepository{
         const offset = (numeroPagina - 1) * elementosXPagina;
         return productosOrdenados.slice(offset, offset + elementosXPagina);
     }    
+    */
     
 }   

@@ -16,15 +16,17 @@ export default function productosRoutes(getController) {
 
     
 
-    //Buscar productos segun vendedor
-    router.get(pathProductos + "/:idVendedor", async (req, res, next) => {
+    //Buscar productos puede ser por vendedor o no
+    router.get(pathProductos, async (req, res, next) => {
         try {
-            await getController(ProductoController).obtenerPorVendedor(req, res);
+            await getController(ProductoController).buscarProductos(req, res);
         } catch (err) {
             next(err);
         }
     });
 
+
+    /*
     //Buscar productos mas caros
     router.get(pathProductos + "/:idVendedor/mayor_precio", async (req, res, next) => {
         try {
@@ -51,6 +53,7 @@ export default function productosRoutes(getController) {
             next(err);
         }
     });
+    */
 
 
     //router.use(productosErrorHandler);

@@ -1,4 +1,4 @@
-import { Producto } from "../models/entities/Producto/Producto.js"; 
+import { Producto } from "../models/entities/Producto/producto.js"; 
 import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
 import { UsuarioRepository } from "../models/repositories/UsuarioRepository.js"
 
@@ -31,28 +31,61 @@ export class ProductoService {
         return productoGuardado
     }
 
-    async reducirStock(idProducto, cantidad){
-        const producto = await this.ProductoRepository.buscarPorId(idProducto);
-        const productoModificado = producto.reducirStock(cantidad);
-        this.ProductoRepository.update(producto.id, productoModificado);
+    async borrarProducto(id){
+        const producto = await this.ProductoRepository.buscarPorId(id);
+
+        if(!producto){
+            throw new Error (`No existe un producto con id: ${id}`)
+        } else{
+            ProductoRepository.eliminar(id);
+        }   
+    }
+
+    async actualizarProducto(productoModificadoJSON){
+        const producto = await this.ProductoRepository.buscarPorId(productoModificadoJSON.id);
+
+        if(!producto){
+            throw new Error (`No existe un producto con id: ${productoModificadoJSON.id}`)
+        } else{
+            ProductoRepository.actualizar(productoModificadoJSON);
+        } 
     }
 
     async buscarPorId(idProducto){
         return await this.ProductoRepository.buscarPorId(idProducto);
     }
 
-
-
-    async buscarTodos(page, limit, filtros){
+    async buscarTodos(page, limit, filtros = {}, ordenamiento){
         const numeroPagina = Math.max(Number(page), 1);
         const elementosXPagina = Math.min(Math.max(Number(limit), 1), 100);
 
-        const productos = await this.ProductoRepository.buscarPorPagina(numeroPagina, elementosXPagina, filtros);
+        const productos = await this.ProductoRepository.buscarPorPagina(numeroPagina, elementosXPagina, filtros, ordenamiento);
 
         return jsonADevolver(productos, numeroPagina, elementosXPagina);
-
     }
 
+    async reducirStock(idProducto, cantidad){
+        const producto = await this.ProductoRepository.buscarPorId(idProducto);
+        const productoModificado = producto.reducirStock(cantidad);
+        this.ProductoRepository.update(producto.id, productoModificado);
+    }
+
+    async jsonADevolver(productos, numeroPagina, elementosXPagina){
+        
+        const total = await this.ProductoRepository.contarTodos();
+        const totalPaginas = Math.ceil(total / elementosXPagina);
+
+        return {
+            pagina: numeroPagina,
+            perPage: elementosXPagina,
+            total: total,
+            totalPaginas: totalPaginas,
+            data: productos,
+        };
+    }
+    
+
+    /*
     async buscarMasCaros(page, limit, filtros){
         const numeroPagina = Math.max(Number(page), 1);
         const elementosXPagina = Math.min(Math.max(Number(limit), 1), 100);
@@ -82,20 +115,7 @@ export class ProductoService {
         return jsonADevolver(productos, numeroPagina, elementosXPagina);
 
     }
-
+    */
     
-    async jsonADevolver(productos, numeroPagina, elementosXPagina){
-        
-        const total = await this.ProductoRepository.contarTodos();
-        const totalPaginas = Math.ceil(total / elementosXPagina);
-
-        return {
-            pagina: numeroPagina,
-            perPage: elementosXPagina,
-            total: total,
-            totalPaginas: totalPaginas,
-            data: productos,
-        };
-    }
 
 }

@@ -23,6 +23,7 @@ export class ProductoController {
         res.status(201).json(productoCreado);
     }
 
+    /*
     async obtenerPorVendedor(req, res){
         const { page = 1, limit = 10 } = req.query;
         const filtros = req.query;
@@ -35,8 +36,91 @@ export class ProductoController {
 
         res.status(200).json(productosPaginados);
     }
+    */
 
+    async buscarProductos(req, res) {
+        try {
+            const { nombre, categoria, descripcion, vendedor, min_price, max_price, orden, page = 1, limit = 10 } = req.query;
+            
+            //FILTROS
 
+            const filtros = {};
+            
+            //Filtro por nombre
+            if (nombre) {
+                filtros.nombre = { 
+                    $regex: nombre, 
+                    $options: 'i'       //con el $options: 'i' no distingue entre mayucular y minusculas 
+                };
+            }
+            
+            //Filtro por categoría
+            if (categoria) {
+                filtros.categoria = {
+                    $regex: categoria,
+                    $options: 'i'
+                };
+            }
+            
+            //Filtro por descripción
+            if (descripcion) {
+                filtros.descripcion = {
+                    $regex: descripcion,
+                    $options: 'i'
+                };
+            }
+
+            if (min_price !== undefined || max_price !== undefined) {
+                filtros.precio = {};
+
+                if (min_price !== undefined) {
+                    filtros.precio.$gte = Number(min_price);
+                }
+
+                if (max_price !== undefined) {
+                    filtros.precio.$lte = Number(max_price);
+                }
+                
+            }
+
+            //Filtro por vendedor
+            if (vendedor) {
+                if (mongoose.Types.ObjectId.isValid(vendedor)) {
+                    filtros.vendedor = new mongoose.Types.ObjectId(vendedor);
+                } else {
+                    return res.status(400).json({ 
+                        error: 'ID de vendedor no válido' 
+                    });
+                }
+            }
+            
+            //ORDEN
+            const ordenamiento = {};
+
+            if (orden === 'precio_asc') {
+                ordenamiento.precio = 1;           //Precio ascendente
+            } else if (orden === 'precio_desc') {
+                ordenamiento.precio = -1;          //Precio descendente
+            } else if (orden === 'ventas_desc') {
+                ordenamiento.cantidadVentas = -1;  //Ventas descendente
+            }
+            
+
+            const productos = await productService.buscarTodos(page, limit, filtros, ordenamiento);
+
+            if (productos === null) {
+                return res.status(204).send();
+            }
+
+            res.status(200).json(productos);
+            
+        } catch (error) {
+            res.status(500).json({ error: error.message });
+        }
+    }
+    
+
+    /*
     async obtenerMasCaros(req, res){
         const { page = 1, limit = 10 } = req.query;
         const filtros = req.query;
@@ -76,6 +160,7 @@ export class ProductoController {
 
         res.status(200).json(productosPaginados);
     }
+    */
 
 }
 
