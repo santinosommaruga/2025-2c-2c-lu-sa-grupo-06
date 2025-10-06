@@ -36,6 +36,23 @@ export class ProductoController {
 
     }
 
+    async actualizarProducto(req, res){
+        const nuevoProducto = req.body;
+        const id = req.params.id;
+        const resultBody = productoSchema.safeParse(nuevoProducto);
+        if(resultBody.error){
+            res.status(400).json({ error: resultBody.error.issues });
+            return;
+        }
+
+        const productoModificado = await this.ProductoService.actualizarProducto(nuevoProducto, id)
+
+        if(!productoModificado){
+            return res.status(400).json({ error: error.message }); 
+        }
+        return res.status(202).json(productoModificado)
+    }
+
     /*
     async obtenerPorVendedor(req, res){
         const { page = 1, limit = 10 } = req.query; 

@@ -33,6 +33,14 @@ export default function productosRoutes(getController) {
         }
     });
 
+    router.put(pathProductos + "/:id", async (req, res, next) => {
+       try {
+            await getController(ProductoController).actualizarProducto(req,res);
+        } catch (err){
+            next(err);
+        }
+    })
+
 
     /*
     //Buscar productos mas caros

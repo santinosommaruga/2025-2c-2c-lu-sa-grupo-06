@@ -40,13 +40,14 @@ export class ProductoService {
         }   
     }
 
-    async actualizarProducto(productoModificadoJSON){
-        const producto = await this.ProductoRepository.buscarPorId(productoModificadoJSON.id);
+    async actualizarProducto(productoModificadoJSON, id){
+        const producto = await this.ProductoRepository.buscarPorId(id);
 
         if(!producto){
-            throw new Error (`No existe un producto con id: ${productoModificadoJSON.id}`)
+            throw new Error (`No existe un producto con id: ${id}`)
         } else{
-            this.ProductoRepository.actualizar(productoModificadoJSON);
+            const productoModificado = this.ProductoRepository.actualizar(productoModificadoJSON, id);
+            return productoModificado
         } 
     }
 
