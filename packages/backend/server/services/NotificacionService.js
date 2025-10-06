@@ -19,7 +19,7 @@ export class NotificacionService {
             const notificaciones = await this.NotificacionRepository.filtrarNotificacionesLeidas(idUsuario, leidas)
             return notificaciones  
         } else{
-            const notificaciones = await this.NotificacionRepository.obtenerPorUsuarioID(idUsuario, leidas)
+            const notificaciones = await this.NotificacionRepository.obtenerPorUsuarioID(idUsuario);
             return notificaciones
         } 
     }
