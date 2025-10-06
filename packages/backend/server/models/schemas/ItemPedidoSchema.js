@@ -8,4 +8,3 @@ export const itemPedidoSchema = new mongoose.Schema({
 });
 
 itemPedidoSchema.loadClass(ItemPedido)
-export const ItemPedidoModel = mongoose.model('ItemPedido', itemPedidoSchema);
