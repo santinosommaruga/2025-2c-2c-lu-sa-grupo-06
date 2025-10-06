@@ -73,6 +73,8 @@ const pedidoSchema = z.object({
     direccionEntrega: z.object({
     calle: z.string(),
     altura: z.number(),
+    piso: z.string().optional(),
+    departamento: z.string().optional(),
     codigoPostal: z.number(),
     ciudad: z.string(),
     provincia: z.string(),
