@@ -1,5 +1,7 @@
 import { Producto } from "../entities/Producto/producto.js";
 import { ProductoModel} from "../schemas/ProductoSchema.js";
+import mongoose from 'mongoose';
+
 
 export class ProductoRepository{
     
@@ -23,7 +25,8 @@ export class ProductoRepository{
 
     async buscarTodos(filtros = {}){
 //        return this.productos //ver lo de los filtros
-      return await this.model.find(filtros).populate('vendedor').populate('categorias');
+        const filtrosArmados = this.construirFiltros(filtros)
+        return await this.model.find(filtrosArmados).populate('vendedor').populate('categorias');
     }
 
     async eliminar(id){
@@ -32,18 +35,94 @@ export class ProductoRepository{
 
     async buscarPorPagina(numeroPagina, elementosXPagina, filtros, ordenamiento){
         const offset = (numeroPagina - 1) * elementosXPagina;
+        const filtrosArmados = this.construirFiltros(filtros)
+        const ordenArmado = this.construirOrden(ordenamiento)
         return await this.model
-        .find(filtros)
+        .find(filtrosArmados)
         .skip(offset)
         .limit(elementosXPagina)
         .populate('vendedor')
         .populate('categorias')
-        .sort(ordenamiento);
+        .sort(ordenArmado);
         
     }  
 
     async contarTodos(filtros){
-        return await this.model.countDocuments(filtros);
+        const filtrosArmados = this.construirFiltros(filtros)
+        return await this.model.countDocuments(filtrosArmados);
+    }
+
+    construirFiltros(filtros){
+
+        const filtrosArmados = {};
+        //Filtro por titulo
+        if (filtros.titulo) {
+            filtrosArmados.titulo = { 
+                $regex: filtros.titulo, 
+                $options: 'i'       //con el $options: 'i' no distingue entre mayucular y minusculas 
+            };
+        }
+            
+        //Filtro por categoría
+        if (filtros.categoria) {
+            if (mongoose.Types.ObjectId.isValid(filtros.categoria)) {
+            filtrosArmados.categorias = { 
+                    $in: [new mongoose.Types.ObjectId(filtros.categoria)] 
+                };
+            } else {
+                return res.status(400).json({ 
+                error: 'ID de categoria no válido' 
+                });
+            }
+        }
+            
+        //Filtro por descripción
+        if (filtros.descripcion) {
+            filtrosArmados.descripcion = {
+                $regex: filtros.descripcion,
+                 $options: 'i'
+            };
+        }
+
+        if (filtros.min_price !== undefined || filtros.max_price !== undefined) {
+            filtrosArmados.precio = {};
+
+            if (filtros.min_price !== undefined) {
+                filtrosArmados.precio.$gte = Number(filtros.min_price);
+            }
+
+            if (filtros.max_price !== undefined) {
+                filtrosArmados.precio.$lte = Number(filtros.max_price);
+            }
+            
+        }
+
+        //Filtro por vendedor
+        if (filtros.vendedor) {
+            if (mongoose.Types.ObjectId.isValid(filtros.vendedor)) {
+                filtrosArmados.vendedor = new mongoose.Types.ObjectId(filtros.vendedor);
+            } else {
+                return res.status(400).json({ 
+                    error: 'ID de vendedor no válido' 
+                });
+            }
+        } 
+        
+        return filtrosArmados
+    }
+
+    construirOrden(orden){
+        //ORDEN
+        const ordenArmado = {};
+
+        if (orden === 'precio_asc') {
+            ordenArmado.precio = 1;           //Precio ascendente
+        } else if (orden === 'precio_desc') {
+            ordenArmado.precio = -1;          //Precio descendente
+        } else if (orden === 'ventas_desc') {
+            ordenArmado.cantidadVentas = -1;  //Ventas descendente
+        }   
+        return ordenArmado 
     }
 
 

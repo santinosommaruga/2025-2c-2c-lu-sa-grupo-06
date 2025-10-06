@@ -55,11 +55,11 @@ export class ProductoService {
         return await this.ProductoRepository.buscarPorId(idProducto);
     }
 
-    async buscarTodos(page, limit, filtros = {}, ordenamiento){
+    async buscarTodos(page, limit, filtros = {}, orden){
         const numeroPagina = Math.max(Number(page), 1);
         const elementosXPagina = Math.min(Math.max(Number(limit), 1), 100);
 
-        const productos = await this.ProductoRepository.buscarPorPagina(numeroPagina, elementosXPagina, filtros, ordenamiento);
+        const productos = await this.ProductoRepository.buscarPorPagina(numeroPagina, elementosXPagina, filtros, orden);
 
         return this.jsonADevolver(productos, numeroPagina, elementosXPagina, filtros);
     }
