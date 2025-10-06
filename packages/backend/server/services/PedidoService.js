@@ -11,9 +11,8 @@ import { DireccionEntrega } from "../models/entities/Pedido/DireccionEntrega.js"
 
 export class PedidoService{
 
-    constructor(PedidoRepository, ItemPedidoRepository, NotificacionService, UsuarioRepository, ProductoService){
+    constructor(PedidoRepository, NotificacionService, UsuarioRepository, ProductoService){
         this.PedidoRepository = PedidoRepository;
-        this.ItemPedidoRepository = ItemPedidoRepository;
         this.NotificacionService = NotificacionService; 
         this.UsuarioRepository = UsuarioRepository;
         this.ProductoService = ProductoService;
@@ -47,7 +46,7 @@ export class PedidoService{
                 throw new Error(`El stock es insuficiente para el producto ${itemPedido.producto.titulo}`);
             }
 
-            const itemPedidoGuardado = await this.ItemPedidoRepository.guardar(itemPedido);
+            //const itemPedidoGuardado = await this.ItemPedidoRepository.guardar(itemPedido);
 
             nuevoPedido.agregarItem(itemPedido);
 
@@ -70,7 +69,7 @@ export class PedidoService{
             throw new Error(`El pedido con id ${idPedido} no existe`)
         }
 
-        pedido.actualizarEstado(EstadoPedido.Cancelado, pedido.usuario, motivo);
+        pedido.actualizarEstado(EstadoPedido.Cancelado, pedido.comprador, motivo);
         const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido)
 
         // ENVIAR NOTIFICACION AL VENDEDOR
