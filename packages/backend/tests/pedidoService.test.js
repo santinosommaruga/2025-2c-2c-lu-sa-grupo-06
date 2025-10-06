@@ -1,4 +1,4 @@
-import { jest } from "@jest/globals";
+import { expect, jest } from "@jest/globals";
 import { Pedido } from "../server/models/entities/Pedido/Pedido.js";
 import { EstadoPedido, TipoUsuario } from "../server/models/entities/enum.js";
 import { Usuario } from "../server/models/entities/Usuario.js";
@@ -157,4 +157,142 @@ describe("Envio de un pedido", () => {
         expect(resultado.estado).toBe(EstadoPedido.Enviado);
 
     })
+})
+
+describe("PedidoService.crearPedido", () => {
+
+     const mockRepoPedido = {
+        guardar: jest.fn(),
+    };
+    const mockNotificacionService = {
+        enviarNotificacion: jest.fn(),
+    };
+    const mockRepoUsuario = {
+        buscarPorId: jest.fn(),
+    };
+    const mockProductoService = {
+        buscarPorId: jest.fn(),
+        reducirStock: jest.fn(),
+    };
+
+    const pedidoService = new PedidoService(mockRepoPedido, mockNotificacionService, mockRepoUsuario, mockProductoService);
+    const idComprador = "68e2ac92ca304178cdbb60c9";
+    const idProducto = "65e2ac92ca584178cdbb30c4";
+    const idPedido = "69e2ac22ca7941234cdba32d6"
+
+    test("Crea un pedido correctamente", async () => {
+
+        const comprador = new Usuario("Carlos", TipoUsuario.Comprador);
+        comprador.id = idComprador;
+
+        const mockProducto = {
+            id: idProducto,
+            titulo: "alfajor",
+            estaDisponible: () => true,
+            obtenerPrecio: () => 234,
+        };
+
+        const nuevoPedidoJSON = {
+            comprador:  comprador.id,
+            moneda: Moneda.Dolar_Usa,
+            direccionEntrega: {
+                calle: "Medrano",
+                altura: 123,
+                codigoPostal: 1234,
+                ciudad: "CABA",
+                provincia: "Buenos Aires",
+                pais: "ARG",
+                coordenadas: {
+                    lat: 123,
+                    long: 142,
+                }
+            },
+            items: [
+                {
+                    producto: idProducto,
+                    cantidad: 2
+                }
+            ]
+        };
+
+        mockRepoUsuario.buscarPorId.mockResolvedValue(comprador);
+        mockProductoService.buscarPorId.mockResolvedValue(mockProducto);
+        mockProductoService.reducirStock.mockResolvedValue();
+        mockRepoPedido.guardar.mockResolvedValue({ id: idPedido });
+        mockNotificacionService.enviarNotificacion.mockResolvedValue();
+
+        const resultado = await pedidoService.crearPedido(nuevoPedidoJSON);
+
+        expect(mockRepoUsuario.buscarPorId).toHaveBeenCalledWith(comprador.id);
+        expect(mockProductoService.buscarPorId).toHaveBeenCalledWith(idProducto);
+        expect(mockProductoService.reducirStock).toHaveBeenCalledWith(idProducto, 2);
+        expect(mockRepoPedido.guardar).toHaveBeenCalled();
+        expect(mockNotificacionService.enviarNotificacion).toHaveBeenCalled();
+        expect(resultado.id).toBe(idPedido);
+    })
+
+    test("Error por comprador invalido", async () => {
+        
+        const nuevoPedidoJSON = { comprador: "123" };
+
+        mockRepoUsuario.buscarPorId.mockResolvedValue(null);
+
+        expect(async () => await pedidoService.crearPedido(nuevoPedidoJSON)).rejects.toThrow();
+    })
+
+    test("Error por producto inexistente", async () => {
+
+        const mockComprador = { 
+            id: idComprador,
+            tipo: TipoUsuario.Comprador
+        };
+
+        const nuevoPedidoJSON = {
+            comprador: idComprador,
+            items: [
+                {
+                    producto: "123",
+                    cantidad: 1,
+                }
+            ]
+        };
+
+        mockRepoUsuario.buscarPorId.mockResolvedValue(mockComprador);
+        mockProductoService.buscarPorId.mockResolvedValue(null);
+
+        expect(async () => await pedidoService.crearPedido(nuevoPedidoJSON)).rejects.toThrow();
+    })
+
+    test("Error por falta de stock", async () => {
+
+        const mockComprador = {
+            id: idComprador,
+            tipo: TipoUsuario.Comprador,
+        }
+        const mockProducto = {
+            id: idProducto,
+            titulo: "alfajor",
+            estaDisponible: () => false,
+        }; // el producto sí existe en la bd pero el stock no va a ser suficiente
+
+        const nuevoPedidoJSON = {
+            comprador: idComprador,
+            moneda: Moneda.Dolar_Usa,
+            direccionEntrega: {},
+            items: [
+                {
+                    producto: idProducto,
+                    cantidad: 10
+                }
+            ]
+        };
+
+        mockRepoUsuario.buscarPorId.mockResolvedValue(mockComprador);
+        mockProductoService.buscarPorId.mockResolvedValue(mockProducto);
+
+        expect(async () => await pedidoService.crearPedido(nuevoPedidoJSON)).rejects.toThrow()
+
+    })
+
+
 })
