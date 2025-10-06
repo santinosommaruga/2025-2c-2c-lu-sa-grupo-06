@@ -57,10 +57,15 @@ export class ProductoController {
             
             //Filtro por categoría
             if (categoria) {
-                filtros.categoria = {
-                    $regex: categoria,
-                    $options: 'i'
-                };
+                if (mongoose.Types.ObjectId.isValid(categoria)) {
+                    filtros.categorias = { 
+                        $in: [new mongoose.Types.ObjectId(categoria)] 
+                    };
+                } else {
+                    return res.status(400).json({ 
+                        error: 'ID de categoria no válido' 
+                    });
+                }
             }
             
             //Filtro por descripción

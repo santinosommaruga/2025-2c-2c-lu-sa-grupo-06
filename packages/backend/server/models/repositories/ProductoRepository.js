@@ -23,7 +23,7 @@ export class ProductoRepository{
 
     async buscarTodos(filtros = {}){
 //        return this.productos //ver lo de los filtros
-      return await this.model.find(filtros).populate('vendedor');
+      return await this.model.find(filtros).populate('vendedor').populate('categorias');
     }
 
     async eliminar(id){
@@ -37,6 +37,7 @@ export class ProductoRepository{
         .skip(offset)
         .limit(elementosXPagina)
         .populate('vendedor')
+        .populate('categorias')
         .sort(ordenamiento);
         
     }  
