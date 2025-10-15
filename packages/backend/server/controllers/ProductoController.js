@@ -17,11 +17,20 @@ export class ProductoController {
 
         const productoCreado = await this.ProductoService.crearProducto(resultBody.data);
 
-        if (productoCreado === null) {
+        if(productoCreado){
+            res.status(201).json({
+                id: productoCreado.id,
+                vendedor: productoCreado.vendedor.id,
+                nombreVendedor: productoCreado.vendedor.nombre,
+                titulo: productoCreado.titulo,
+                precio: productoCreado.precio,
+                moneda: productoCreado.moneda,
+                stock: productoCreado.stock
+            });
+        } else{
             return res.status(400).send({ error: "No se pudo crear el producto" });
         }
 
-        res.status(201).json(productoCreado);
     }
 
     async borrarProducto(req, res){
@@ -47,26 +56,25 @@ export class ProductoController {
 
         const productoModificado = await this.ProductoService.actualizarProducto(nuevoProducto, id)
 
-        if(!productoModificado){
-            return res.status(400).json({ error: error.message }); 
+        if(productoModificado){
+            res.status(202).json({
+                id: productoModificado.id,
+                vendedor: productoModificado.vendedor.id,
+                nombreVendedor: productoModificado.vendedor.nombre,
+                titulo: productoModificado.titulo,
+                descripcion: productoModificado.descripcion,
+                categorias: productoModificado.categorias,
+                precio: productoModificado.precio,
+                moneda: productoModificado.moneda,
+                stock: productoModificado.stock,
+                fotos: productoModificado.fotos,
+                activo: productoModificado.activo
+            });
+        } else{
+            return res.status(400).json({ error: "No se pudo actualizar el producto" });
         }
-        return res.status(202).json(productoModificado)
+
     }
-
-    /*
-    async obtenerPorVendedor(req, res){
-        const { page = 1, limit = 10 } = req.query; 
-        const filtros = req.query;
-        
-        const productosPaginados = await this.ProductoService.buscarTodos(page, limit, filtros);
-
-        if (productosPaginados === null) {
-            return res.status(204).send();
-        }
-
-        res.status(200).json(productosPaginados);
-    }
-    */
 
     async buscarProductos(req, res) {
         try {
@@ -75,128 +83,38 @@ export class ProductoController {
             //FILTROS
 
             const filtros = {titulo, categoria, descripcion, vendedor, min_price, max_price};
-            const ordenamiento = {orden};
-            
-            // //Filtro por titulo
-            // if (titulo) {
-            //     filtros.titulo = { 
-            //         $regex: titulo, 
-            //         $options: 'i'       //con el $options: 'i' no distingue entre mayucular y minusculas 
-            //     };
-            // }
-            
-            // //Filtro por categoría
-            // if (categoria) {
-            //     if (mongoose.Types.ObjectId.isValid(categoria)) {
-            //         filtros.categorias = { 
-            //             $in: [new mongoose.Types.ObjectId(categoria)] 
-            //         };
-            //     } else {
-            //         return res.status(400).json({ 
-            //             error: 'ID de categoria no válido' 
-            //         });
-            //     }
-            // }
-            
-            // //Filtro por descripción
-            // if (descripcion) {
-            //     filtros.descripcion = {
-            //         $regex: descripcion,
-            //         $options: 'i'
-            //     };
-            // }
-
-            // if (min_price !== undefined || max_price !== undefined) {
-            //     filtros.precio = {};
-
-            //     if (min_price !== undefined) {
-            //         filtros.precio.$gte = Number(min_price);
-            //     }
-
-            //     if (max_price !== undefined) {
-            //         filtros.precio.$lte = Number(max_price);
-            //     }
-                
-            // }
-
-            // //Filtro por vendedor
-            // if (vendedor) {
-            //     if (mongoose.Types.ObjectId.isValid(vendedor)) {
-            //         filtros.vendedor = new mongoose.Types.ObjectId(vendedor);
-            //     } else {
-            //         return res.status(400).json({ 
-            //             error: 'ID de vendedor no válido' 
-            //         });
-            //     }
-            // }
-            
-            // //ORDEN
-            // const ordenamiento = {};
-
-            // if (orden === 'precio_asc') {
-            //     ordenamiento.precio = 1;           //Precio ascendente
-            // } else if (orden === 'precio_desc') {
-            //     ordenamiento.precio = -1;          //Precio descendente
-            // } else if (orden === 'ventas_desc') {
-            //     ordenamiento.cantidadVentas = -1;  //Ventas descendente
-            // }
-            
+            //const ordenamiento = {orden};
 
             const productos = await this.ProductoService.buscarTodos(page, limit, filtros, orden);
 
-            if (productos === null) {
+            if(productos){
+                res.status(200).json({
+                    pagina: productos.pagina,
+                    porPagina: productos.perPage,
+                    total: productos.total,
+                    totalPaginas: productos.totalPaginas,
+                    data: productos.data.map(producto => ({
+                        id: producto.id,
+                        vendedor: producto.vendedor.id,
+                        nombreVendedor: producto.vendedor.nombre,
+                        titulo: producto.titulo,
+                        descripcion: producto.descripcion,
+                        categorias: producto.categorias,
+                        precio: producto.precio,
+                        moneda: producto.moneda,
+                        stock: producto.stock,
+                        fotos: producto.fotos,
+                        activo: producto.activo
+                    }))});
+            }else{
                 return res.status(204).send();
             }
-
-            res.status(200).json(productos);
             
         } catch (error) {
             res.status(400).json({ error: error.message });
         }
     }
     
-
-    /*
-    async obtenerMasCaros(req, res){
-        const { page = 1, limit = 10 } = req.query;
-        const filtros = req.query;
-        
-        const productosPaginados = await this.ProductoService.buscarMasCaros(page, limit, filtros);
-
-        if (productosPaginados === null) {
-            return res.status(204).send();
-        }
-
-        res.status(200).json(productosPaginados);
-    }
-
-    async obtenerMasBaratos(req, res){
-        const { page = 1, limit = 10 } = req.query;
-        const filtros = req.query;
-        
-        const productosPaginados = await this.ProductoService.buscarMasBaratos(page, limit, filtros);
-
-        if (productosPaginados === null) {
-            return res.status(204).send();
-        }
-
-        res.status(200).json(productosPaginados);
-    }
-    
-
-    async obtenerMasVendidos(req, res){
-        const { page = 1, limit = 10 } = req.query;
-        const filtros = req.query;
-        
-        const productosPaginados = await this.ProductoService.buscarMasVendidos(page, limit, filtros);
-
-        if (productosPaginados === null) {
-            return res.status(204).send();
-        }
-
-        res.status(200).json(productosPaginados);
-    }
-    */
 
 }
 

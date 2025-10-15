@@ -6,4 +6,3 @@
   "ENTREGADO": "${COMPRADOR}, tu pedido con ${PRODUCTOS} ha sido entregado",
   "CANCELADO": "El pedido fue cancelado por ${COMPRADOR}."
 }
-

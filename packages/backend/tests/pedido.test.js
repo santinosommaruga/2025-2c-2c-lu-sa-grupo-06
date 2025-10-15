@@ -1,8 +1,8 @@
 import { expect, jest } from "@jest/globals";
-import { Pedido } from "../server/models/entities/Pedido/Pedido.js";
+import { Pedido } from "../server/models/entities/Pedido/pedido.js";
 import { DireccionEntrega } from "../server/models/entities/Pedido/DireccionEntrega.js";
 import { Usuario } from "../server/models/entities/Usuario.js";
-import { ItemPedido } from "../server/models/entities/Pedido/ItemPedido.js";
+import { ItemPedido } from "../server/models/entities/Pedido/itemPedido.js";
 import { EstadoPedido, TipoUsuario } from "../server/models/entities/enum.js";
 import { Moneda } from "../server/models/entities/enum.js";
 import { Producto } from "../server/models/entities/Producto/producto.js";
@@ -11,7 +11,7 @@ import { Producto } from "../server/models/entities/Producto/producto.js";
 describe("Metodos para crear un pedido", () => {
     const usuarioBase = new Usuario("Carlos", TipoUsuario.Comprador);
     const vendedorBase = new Usuario("Carla", TipoUsuario.Vendedor)
-    const direccionBase = new DireccionEntrega("Medrano", 930, 1416, "CABA", "CABA", "ARG", (123, 456));
+    const direccionBase = new DireccionEntrega(("Arg", "CABA", "CABA"), ("Medrano", 930), "1416");
     const pedidoBase = () => { return new Pedido(usuarioBase, Moneda.Real, direccionBase);
     };
     
@@ -59,7 +59,7 @@ describe("Metodos para crear un pedido", () => {
 
 describe("Pedido.actualizarEstado", () => {
     const usuarioBase = new Usuario("Carlos", TipoUsuario.Comprador);
-    const direccionBase = new DireccionEntrega("Medrano", 930, 1416, "CABA", "CABA", "ARG", (123, 456));
+    const direccionBase = new DireccionEntrega(("Arg", "CABA", "CABA"), ("Medrano", 930), "1416");
     const pedidoBase = () => { return new Pedido(usuarioBase, Moneda.Real, direccionBase);
     };
 

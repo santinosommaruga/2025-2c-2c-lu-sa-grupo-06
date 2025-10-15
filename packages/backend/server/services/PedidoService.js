@@ -1,30 +1,30 @@
 import { PedidoRepository } from "../models/repositories/PedidoRepository.js"
 import { ProductoService } from "./ProductoService.js"
-import { Pedido } from "../models/entities/Pedido/Pedido.js"
-import { ItemPedido } from "../models/entities/Pedido/ItemPedido.js"
+import { Pedido } from "../models/entities/Pedido/pedido.js"
+import { ItemPedido } from "../models/entities/Pedido/itemPedido.js"
 import { Producto } from "../models/entities/Producto/producto.js"
 import { EstadoPedido, TipoUsuario } from "../models/entities/enum.js"
 import { NotificacionService } from "./NotificacionService.js"
-import { UsuarioRepository } from "../models/repositories/UsuarioRepository.js"
+import { UsuarioService } from "./UsuarioService.js"
 import { DireccionEntrega } from "../models/entities/Pedido/DireccionEntrega.js"
 
 export class PedidoService{
 
-    constructor(PedidoRepository,NotificacionService, UsuarioRepository, ProductoService){
+    constructor(PedidoRepository,NotificacionService, UsuarioService, ProductoService){
         this.PedidoRepository = PedidoRepository;
         this.NotificacionService = NotificacionService; 
-        this.UsuarioRepository = UsuarioRepository;
+        this.UsuarioService = UsuarioService;
         this.ProductoService = ProductoService;
     }
 
     async crearPedido(nuevoPedidoJSON){
-        const comprador = await this.UsuarioRepository.buscarPorId(nuevoPedidoJSON.comprador);
+        const comprador = await this.UsuarioService.buscarPorId(nuevoPedidoJSON.comprador);
 
         if (!comprador || comprador.tipo !== TipoUsuario.Comprador) {
             throw new Error(`El comprador con id ${nuevoPedidoJSON.comprador} no existe o no es un comprador`);
         }
-
-        const direccionEntrega = new DireccionEntrega(nuevoPedidoJSON.direccionEntrega.calle, nuevoPedidoJSON.direccionEntrega.altura, nuevoPedidoJSON.direccionEntrega.codigoPostal, nuevoPedidoJSON.direccionEntrega.ciudad, nuevoPedidoJSON.direccionEntrega.provincia, nuevoPedidoJSON.direccionEntrega.pais, nuevoPedidoJSON.direccionEntrega.coordenadas);
+        
+        const direccionEntrega = new DireccionEntrega(nuevoPedidoJSON.direccionEntrega.ubicacion, nuevoPedidoJSON.direccionEntrega.calle, nuevoPedidoJSON.direccionEntrega.codigoPostal);
         
         const nuevoPedido = new Pedido(
             comprador,
@@ -60,21 +60,6 @@ export class PedidoService{
         return pedidoGuardado
     }
 
-    async cancelarPedido(idPedido, motivo){
-        const pedido = await this.PedidoRepository.obtenerPorId(idPedido)
-        if(!pedido){
-            throw new Error(`El pedido con id ${idPedido} no existe`)
-        }
-
-        pedido.actualizarEstado(EstadoPedido.Cancelado, pedido.comprador, motivo);
-        const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido)
-
-        // ENVIAR NOTIFICACION AL VENDEDOR
-
-        this.NotificacionService.enviarNotificacion(pedidoActualizado)
-
-        return pedidoActualizado
-    }
 
     async listarPedidos(page, limit, idUsuario){
         const numeroPagina = Math.max(Number(page), 1);
@@ -95,19 +80,19 @@ export class PedidoService{
         
     }
  
-    async enviarPedido(id) {
+
+    async cambiarEstadoPedido(id, nuevoEstado, motivo) {
         const pedido = await this.PedidoRepository.obtenerPorId(id);
         if (!pedido) {
             throw new Error(`El pedido con id ${id} no existe`);
-        }
-
-        pedido.actualizarEstado(EstadoPedido.Enviado, pedido.comprador, "Pedido enviado");
+        } 
+        pedido.actualizarEstado(nuevoEstado, pedido.comprador, motivo);
         const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido);
 
-        // ENVIAR NOTIFICACION AL VENDEDOR
-
-        this.NotificacionService.enviarNotificacion(pedidoActualizado)
-
+        // ENVIAR NOTIFICACION SI EL ESTADO ES ENTREGADO O CANCELADO
+        if(nuevoEstado === EstadoPedido.Entregado || nuevoEstado === EstadoPedido.Cancelado){
+            this.NotificacionService.enviarNotificacion(pedidoActualizado)
+        }
         return pedidoActualizado;
     }
 

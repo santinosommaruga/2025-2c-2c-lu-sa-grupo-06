@@ -1,7 +1,7 @@
 import { Usuario } from "./server/models/entities/Usuario.js";
 import { Pedido } from "./server/models/entities/Pedido/pedido.js";
 import { EstadoPedido, TipoUsuario, Moneda } from "./server/models/entities/enum.js";
-import { Producto} from "./server/models/entities/Producto/Producto.js";
+import { Producto} from "./server/models/entities/Producto/producto.js";
 import { Notificacion } from "./server/models/entities/Notificacion/notificacion.js";
 import { FactoryNotificacion } from "./server/models/entities/Notificacion/factoryNotificacion.js";
 import { DireccionEntrega } from "./server/models/entities/Pedido/DireccionEntrega.js";
@@ -13,6 +13,8 @@ import { ItemPedido } from "./server/models/entities/Pedido/itemPedido.js";
 
 
 /* PRUEBAS */ 
+
+/*
 
 const lucas = new Usuario("lucas", TipoUsuario.Vendedor)
 const walter = new Usuario("Walter", TipoUsuario.Comprador)
@@ -38,3 +40,4 @@ const factory = new FactoryNotificacion();
 const mensajePersonalizado = factory.crearSegunPedido(pedido1);
 console.log(`Mensaje Personalizado: ${mensajePersonalizado.mensaje}`);
 
+*/

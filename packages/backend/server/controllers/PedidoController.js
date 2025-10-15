@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { estados } from "../models/entities/enum.js";
 
 
 
@@ -17,51 +18,89 @@ export class PedidoController {
 
         const pedidoCreado = await this.PedidoService.crearPedido(resultBody.data);
 
-        if (pedidoCreado === null) {
+        if(pedidoCreado){
+            res.status(201).json({
+                id: pedidoCreado.id,
+                comprador: pedidoCreado.comprador.id,
+                nombreComprador: pedidoCreado.comprador.nombre,
+                items: pedidoCreado.items.map(item => ({
+                    productoID: item.producto.id,
+                    titulo: item.producto.titulo,
+                    cantidad: item.cantidad,
+                    precioUnitario: item.producto.precio,
+                    monedaProducto: item.producto.moneda,
+                    idItemPedido: item.id,
+                })),
+                monedaPedido: pedidoCreado.moneda,
+                total: pedidoCreado.calcularTotal(),
+            });
+        } else {
             return res.status(400).send({ error: "No se pudo crear el pedido" }); 
         }
 
+
         res.status(201).json(pedidoCreado);
-    }
-
-    async cancelarPedido(req, res){
-        const idPedido = req.params.id;
-        const motivo = req.body.motivo;
-        const resultBody = motivoPedidoSchema.safeParse(req.body);
-        if(resultBody.error){
-            res.status(400).json({ error: resultBody.error.issues });
-            return;
-        }
-
-        const pedidoCancelado = await this.PedidoService.cancelarPedido(idPedido, motivo);
-
-        if (pedidoCancelado === null) {
-            return res.status(400).send({ error: "No se pudo cancelar el pedido" });
-        }
-
-        res.status(200).json(pedidoCancelado);
-    
     }
 
     async listarPedidos(req, res){
         const idUsuario = req.params.idUsuario;
         const { page = 1, limit = 10} = req.query
         const pedidos = await this.PedidoService.listarPedidos(page, limit, idUsuario);
-        if (pedidos === null) {
-            return res.status(204).send({ error: "Ese usuario no tiene pedidos realizados" });
-        }
-        res.status(200).json(pedidos);
 
+        if(pedidos){
+            res.status(200).json({
+                pagina: page,
+                porPagina: limit,
+                totalPaginas: pedidos.totalPaginas,
+                totalPedidos: pedidos.total,
+                
+                pedidos: pedidos.data.map(pedido => ({
+                    id: pedido.id,
+                    comprador: pedido.comprador.id,
+                    nombreComprador: pedido.comprador.nombre,
+                    items: pedido.items.map(item => ({
+                        productoID: item.producto.id,
+                        titulo: item.producto.titulo,
+                        cantidad: item.cantidad,
+                        precioUnitario: item.producto.precio,
+                        monedaProducto: item.producto.moneda,
+                        idItemPedido: item.id,
+                    })),
+                    monedaPedido: pedido.moneda,
+                    estado: pedido.estado,
+                    total: pedido.calcularTotal(),
+                }))
+            });
+        } else {
+            return res.status(400).send({ error: "No se pudieron listar los pedidos" });
+        }
     }
 
-    async enviarPedido(req, res) {
+    async cambiarEstadoPedido(req, res) {
         const id = req.params.id;
-        const resultado = await this.PedidoService.enviarPedido(id);
-        if (resultado) {
-            res.status(200).json(resultado);
-        } else {
-            res.status(404).json({ error: "Pedido no encontrado" });
+        const estado = req.params.estado;
+        const estadosValidos = ["PENDIENTE", "CONFIRMADO", "EN_PREPARACION", "ENVIADO", "ENTREGADO", "CANCELADO"];
+        if (!estadosValidos.includes(estado)) {
+            return res.status(400).json({ error: "Estado inválido" });
         }
+        const motivo = req.body?.motivo || null;
+        if (motivo) {
+            const resultBody = motivoPedidoSchema.safeParse(req.body);
+            if(resultBody.error){
+                res.status(400).json({ error: resultBody.error.issues });
+                return;
+            }
+        }
+        const resultado = await this.PedidoService.cambiarEstadoPedido(id, estado, motivo);
+        if (resultado) { 
+            res.status(200).json({
+                id: resultado.id,
+                estado: resultado.estado
+        });
+        } else {
+            res.status(404).json({ error: "Pedido no encontrado o no se puede modificar el estado" });
+        }
+
     }
 
 }
@@ -71,25 +110,25 @@ const pedidoSchema = z.object({
     comprador: z.string().min(1),
     moneda: z.string(),
     direccionEntrega: z.object({
-    calle: z.string(),
-    altura: z.number(),
-    piso: z.string().optional(),
-    departamento: z.string().optional(),
-    codigoPostal: z.number(),
-    ciudad: z.string(),
-    provincia: z.string(),
-    pais: z.string(),
-    coordenadas: z.object({
-      lat: z.number(),
-      long: z.number()
-    })
-  }),
-  items: z.array(
-    z.object({
-        producto: z.string(),
-        cantidad: z.number()
-      })
-  )
+        calle: z.object({
+            calle: z.string(),
+            altura: z.number(),
+        }),    
+        ubicacion: z.object({
+            pais: z.string(),
+            provincia: z.string(),
+            ciudad: z.string(),            
+        }),
+        codigoPostal: z.string(),
+        piso: z.string().optional(),
+        departamento: z.string().optional()
+    }),
+    items: z.array(
+        z.object({
+            producto: z.string(),
+            cantidad: z.number()
+        })
+    )
 });
 
 const motivoPedidoSchema = z.object({

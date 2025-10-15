@@ -4,7 +4,7 @@ import express from "express";
 import {Server} from "./server/server.js"
 
 import routes from "./server/routes/routes.js"
-
+import { UsuarioService } from "./server/services/UsuarioService.js";
 import { PedidoController } from "./server/controllers/PedidoController.js";
 import { PedidoService } from "./server/services/PedidoService.js";
 import { PedidoRepository } from "./server/models/repositories/PedidoRepository.js";
@@ -42,9 +42,10 @@ const notificacionRepository = new NotificacionRepository()
 
 const factoryNotificacion = new FactoryNotificacion()
 
-const productoService = new ProductoService(productoRepository, usuarioRepository)
+const usuarioService = new UsuarioService(usuarioRepository)
+const productoService = new ProductoService(productoRepository, usuarioService)
 const notificacionService = new NotificacionService(notificacionRepository, factoryNotificacion)
-const pedidoService = new PedidoService(pedidoRepository, notificacionService, usuarioRepository, productoService)
+const pedidoService = new PedidoService(pedidoRepository, notificacionService, usuarioService, productoService)
 
 
 const productoController = new ProductoController(productoService)

@@ -15,12 +15,8 @@ export default function pedidosRoutes(getController) {
         getController(PedidoController).listarPedidos(req,res);
     });
 
-    router.put(`${pathPedido}/:id/cancelacion`, (req, res) => {
-        getController(PedidoController).cancelarPedido(req, res);
-    });
-
-    router.put(`${pathPedido}/:id/envio`, (req, res) => {
-        getController(PedidoController).enviarPedido(req, res);
+    router.put(`${pathPedido}/:id/:estado`, (req, res) => {
+        getController(PedidoController).cambiarEstadoPedido(req, res);
     });
 
     return router;

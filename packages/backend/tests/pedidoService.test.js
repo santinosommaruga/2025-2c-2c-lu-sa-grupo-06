@@ -1,5 +1,5 @@
 import { expect, jest } from "@jest/globals";
-import { Pedido } from "../server/models/entities/Pedido/Pedido.js";
+import { Pedido } from "../server/models/entities/Pedido/pedido.js";
 import { EstadoPedido, TipoUsuario } from "../server/models/entities/enum.js";
 import { Usuario } from "../server/models/entities/Usuario.js";
 import { Moneda } from "../server/models/entities/enum.js";
@@ -19,7 +19,7 @@ describe("PedidoService.listarPedidos", () => {
 
     const pedidoService = new PedidoService(mockRepoPedido, mockNotificacionService, mockRepoUsuario, mockProductoService);
     const usuarioEjemplo = new Usuario("Pepe", TipoUsuario.Comprador);
-    const direccionEjemplo = new DireccionEntrega("Medrano", 930, 1416, "CABA", "CABA", "ARG", (123, 456));
+    const direccionEjemplo = new DireccionEntrega(("Arg", "CABA", "CABA"), ("Medrano", 930), "1416");
 
     test("Estructura de búsqueda de historial de pedidos por paginación", async () => {
 
@@ -196,16 +196,17 @@ describe("PedidoService.crearPedido", () => {
             comprador:  comprador.id,
             moneda: Moneda.Dolar_Usa,
             direccionEntrega: {
-                calle: "Medrano",
-                altura: 123,
-                codigoPostal: 1234,
-                ciudad: "CABA",
-                provincia: "Buenos Aires",
-                pais: "ARG",
-                coordenadas: {
-                    lat: 123,
-                    long: 142,
-                }
+                ubicacion: {
+                    pais: "ARG",
+                    provincia: "Buenos Aires",
+                    ciudad: "CABA",
+                    
+                },
+                calle: {
+                   calle: "Medrano",
+                   altura: 123, 
+                },
+                codigoPostal: "1234",
             },
             items: [
                 {

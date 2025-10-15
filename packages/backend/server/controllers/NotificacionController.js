@@ -14,20 +14,40 @@ export class NotificacionController{
         }
 
         const notificaciones = await this.NotificacionService.obtenerNotificacionesDeUsuario(idUsuario, boolLeidas.data.leidas)
-        if (notificaciones === null) {
-            return res.status(204).send()
+        
+        if(notificaciones){
+            res.status(201).json({
+                data: notificaciones.map(notificacion => ({
+                    id: notificacion.id,
+                    usuario: notificacion.usuarioDestino.id,
+                    nombreUsuario: notificacion.usuarioDestino.nombre,
+                    tipo: notificacion.usuarioDestino.tipo,
+                    mensaje: notificacion.mensaje,
+                    fechaAlta: notificacion.fechaAlta,
+                    leida: notificacion.leida,
+                    fechaLeida: notificacion.fechaLeida,
+                }))
+            })
+        } else{
+            return res.status(204).send({ error: "No se pudieron obtener las notificaciones" });
         }
-        res.status(200).json(notificaciones)
+        
     }
 
     async marcarComoLeida(req, res){
         const idNotificacion = req.params.id
 
         const notificacion = await this.NotificacionService.marcarComoLeida(idNotificacion)
-        if (notificacion === null) {
-            return res.status(204).send()
+        
+        if(notificacion){
+            res.status(200).json({
+                id: notificacion.id,
+                leida: notificacion.leida,
+                fechaLeida: notificacion.fechaLeida
+            })
+        } else{
+            res.status(204).send({ error: "No se pudo marcar como leida la notificacion" });
         }
-        res.status(200).json(notificacion)
     }
 
 
