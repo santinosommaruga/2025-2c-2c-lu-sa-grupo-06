@@ -1,0 +1,181 @@
+
+
+.header{
+  border: 0;
+  color: white;
+  padding: 20px;
+  background-color: var(--primary-color);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ---- 1. BARRA SUPERIOR AZUL ---- */
+.top-bar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 0;
+    font-size: 12px;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-bar-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.top-bar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+}
+
+.top-bar-right a {
+    color: white;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.top-bar-right a:hover {
+  color: #CCCCCC;
+}
+
+.carrito a{
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.carrito a:hover {
+  color: #CCCCCC;
+}
+
+.usuario a{
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.usuario a:hover {
+  color: #CCCCCC;
+}
+
+
+/* ---- 2. BARRA DE NAVEGACIÓN (MODIFICADA) ---- */
+.main-nav {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 0;
+    
+}
+
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    align-items: center;
+    
+
+}
+
+.nav-links > li {
+    /* Posición relativa para anclar el submenú */
+    position: relative;
+}
+
+.nav-links a {
+    padding: 10px 5px;
+    transition: color 0.3s;
+    display: block; /* Asegura que todo el área del li sea sensible */
+}
+
+.nav-links > li > a:hover {
+    color: var(--secondary-color);
+}
+
+/* ---- NUEVOS ESTILOS PARA EL SUBMENÚ DESPLEGABLE ---- */
+
+/* Estilo del contenedor del submenú */
+.submenu {
+    display: none; /* Oculto por defecto */
+    position: absolute; /* Posición absoluta respecto al 'li' padre */
+    top: 100%; /* Se posiciona justo debajo del elemento padre */
+    left: 0;
+    background-color: #444; /* Un fondo ligeramente más claro que el menú principal */
+    list-style: none;
+    padding: 10px 0;
+    min-width: 200px; /* Ancho mínimo del desplegable */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    border-radius: 0 0 5px 5px;
+}
+
+/* Mostrar el submenú cuando se pasa el mouse sobre el 'li' padre */
+.nav-links > li:hover > .submenu {
+    display: block;
+}
+
+/* Estilo de los enlaces dentro del submenú */
+.submenu li a {
+    padding: 12px 20px;
+    color: #f0f0f0;
+    font-size: 12px;
+    white-space: nowrap; /* Evita que el texto se parta en dos líneas */
+}
+
+/* Efecto hover para los enlaces del submenú */
+.submenu li a:hover {
+    background-color: #555;
+    color: var(--secondary-color); /* Mantiene el color de acento */
+}
+
+.user-option{
+  width: 20px;
+  height: 20px;
+}
+
+.main-nav .container .nav-links .has-dropdown{
+  text-align: center;
+}
