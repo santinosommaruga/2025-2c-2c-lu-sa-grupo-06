@@ -6,7 +6,7 @@ const SearchBar = () => {
   return (
     <div className="searchbar">
         <div className='search-container'>
-          <input type="text" className='search-input' placeholder="Busca tus productos aquí" />
+          <input type="text" className='search-input' placeholder="¿Qué estás buscando?" />
           <button className='search-button'>
             <FaSearch className='button-icon'/>
           </button>

@@ -20,12 +20,12 @@ const Header = () => {
 
                     <div className="top-bar-right">
                         <a href="#"><i className="fa-solid fa-store"></i> Sucursales</a>
-                        <a href="#"><i className="fa-regular fa-circle-question"></i> Contactanos</a>
+                        <a href="#"><i className="fa-regular fa-circle-question"></i> Contáctanos</a>
                         <div className="carrito">
-                            <a href="#"><FaShoppingCart style={{ width: '20px', height: '20px' }} /></a>
+                            <a href="#"><FaShoppingCart/></a>
                         </div>
                         <div className="usuario">
-                                <a href="#"><FaUser style={{ width: '20px', height: '20px' }}/></a>
+                                <a href="#"><FaUser/></a>
                         </div>
                     </div>
                 </div>

@@ -7,6 +7,8 @@ code {
 :root {
   --primary-color: #030838;
   --secondary-color: #5D63AE;
+  --third-color: #222942;
+  --fourth-color: #131724; 
 }
 
 body{
