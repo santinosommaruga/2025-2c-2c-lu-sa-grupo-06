@@ -31,12 +31,14 @@ const Home = ({filtro}) => {
 
     return (
       <>
-        {!productos.length ? <div className="spinner">
-          <Spinner/>
-        </div> :
-          <div>
-            <ProductoCarousel productos={productosFiltrados} />
-          </div>
+        {!productos.length ? 
+            <div className="spinner">
+              <Spinner style={{color: 'black'}}/>
+            </div> 
+            :
+            <div>
+              <ProductoCarousel productos={productosFiltrados} />
+            </div>
         }
       </>
     )

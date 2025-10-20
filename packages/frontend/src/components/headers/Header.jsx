@@ -3,6 +3,7 @@ import './Header.css';
 import foto from './fotoPrincipal2.png';
 import { FaUser, FaShoppingCart } from 'react-icons/fa';
 import Searchbar from './Searchbar.jsx';
+import { Link } from "react-router-dom";
 
 const Header = ({ onSearch }) => {
     return (
@@ -11,7 +12,9 @@ const Header = ({ onSearch }) => {
             <div className="top-bar">
                 <div className="container">
                     <div className="top-bar-left">
-                        <a href=""><img src={foto} alt="Imagen Logo Tienda Sol" /></a>
+                        <Link to="/">
+                            <img src={foto} alt="Imagen Logo Tienda Sol" />
+                        </Link>
                     </div>
 
                     <div className="top-bar-center">
