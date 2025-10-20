@@ -1,0 +1,43 @@
+
+.resumen-carrito {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.resumen-item, .resumen-total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.resumen-total {
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.root {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  background-color: #f4f4f4;
+  min-height: 100vh;
+}
+
+.form-container {
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  background-color: black;
+}
+
+.actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
