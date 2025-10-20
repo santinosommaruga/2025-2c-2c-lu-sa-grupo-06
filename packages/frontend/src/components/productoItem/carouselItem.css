@@ -1,0 +1,104 @@
+
+.carousel-card {
+  width: 33.3333%; 
+  padding: 0.5rem;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.producto-card {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%; 
+}
+
+.producto-card:hover {
+  transform: translateY(-4px);
+}
+ 
+
+.producto-image {
+  width: 100%;
+  height: 12rem; 
+  object-fit: cover; 
+  transition: transform 0.3s ease-in-out;
+}
+
+.producto-image:hover {
+  transform: scale(1.02); 
+  cursor: pointer; 
+}
+
+.producto-info {
+  padding: 1rem;
+  flex-grow: 1; 
+  display: flex;
+  flex-direction: column;
+}
+
+.producto-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.producto-categories {
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.producto-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+
+.producto-stock {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+  background-color: #f0f0f0; 
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.producto-price {
+  font-weight: 600;
+  color: #111;
+  font-size: 1rem; 
+}
+
+.ver-detalles-container {
+  display: flex;
+  justify-content: flex-end; 
+  margin-top: auto; 
+  padding-top: 0.75rem; 
+}
+
+
+.link-no-style {
+  display: inline-block; 
+  text-decoration: none;
+  background-color: var(--primary-purple); 
+  color: white;
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.link-no-style:hover {
+  background-color: var(--primary-purple-dark); 
+}

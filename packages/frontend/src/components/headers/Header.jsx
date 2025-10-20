@@ -2,9 +2,9 @@ import React from 'react';
 import './Header.css'; 
 import foto from './fotoPrincipal2.png';
 import { FaUser, FaShoppingCart } from 'react-icons/fa';
-import SearchBar from './Searchbar';
+import Searchbar from './Searchbar.jsx';
 
-const Header = () => {
+const Header = ({ onSearch }) => {
     return (
         <>
         <header className="site-header">
@@ -15,7 +15,7 @@ const Header = () => {
                     </div>
 
                     <div className="top-bar-center">
-                        <SearchBar></SearchBar>
+                        <Searchbar filtrarProductos={onSearch} />
                     </div>
 
                     <div className="top-bar-right">
