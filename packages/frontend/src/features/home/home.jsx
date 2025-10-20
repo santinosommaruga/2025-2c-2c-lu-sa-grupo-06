@@ -1,7 +1,7 @@
 //import SearchBar from "../../components/headers/Searchbar";
 import ProductoCarousel from "../../components/productoCarousel/productoCarousel.jsx";
 import { getProductsSlowly } from "../../services/productosService.js";
-import {Spinner} from "react-bootstrap";
+import { Flex, Skeleton } from 'antd';
 import React, {useState, useEffect} from "react";
 import './home.css'
 
@@ -32,8 +32,12 @@ const Home = ({filtro}) => {
     return (
       <>
         {!productos.length ? 
-            <div className="spinner">
-              <Spinner style={{color: 'black'}}/>
+            <div>
+              <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
+                <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+                <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+                <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+              </Flex>
             </div> 
             :
             <div>
@@ -43,5 +47,7 @@ const Home = ({filtro}) => {
       </>
     )
 };
+
+
 
 export default Home; 

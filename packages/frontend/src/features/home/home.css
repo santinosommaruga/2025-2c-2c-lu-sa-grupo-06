@@ -6,3 +6,18 @@
     align-items: center;
     width: 100%;
 }
+
+
+@media (max-width: 768px) {
+    .skeleton-image {
+        width: 150px !important;
+        height: 150px !important;
+    }
+}
+
+@media (max-width: 500px) {
+    .skeleton-image {
+        width: 125px !important;
+        height: 125px !important;
+    }
+}
