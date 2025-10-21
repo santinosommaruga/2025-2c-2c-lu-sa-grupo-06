@@ -32,24 +32,28 @@ const Home = ({filtro}) => {
 
     return (
       <>
-        {!productos.length ? 
+        {!productos.length ?(
             <div>
               <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
                 <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
                 <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
                 <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
               </Flex>
-            </div> 
-            :
-            <>
-            <div>
-              <ProductoCarousel productos={productosFiltrados} />
             </div>
-            <div>
-              <ProductoCard productos ={productos}/>
-            </div>
-            </>
-        }
+        ): ( productos.length !== productosFiltrados.length && filtro != null ? (
+        <div>
+          <ProductoCard productos={productosFiltrados} />
+        </div>
+      ): (
+        <>
+          <div>
+            <ProductoCarousel productos={productosFiltrados} />
+          </div>
+          <div>
+            <ProductoCard productos={productosFiltrados} />
+          </div>
+        </>
+      ))}
       </>
     )
 };

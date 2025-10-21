@@ -80,7 +80,7 @@ a {
 }
 
 .carrito a:hover {
-  color: #CCCCCC;
+  color: var(--secondary-color);
 }
 
 .usuario a{
@@ -93,7 +93,7 @@ a {
 }
 
 .usuario a:hover {
-  color: #CCCCCC;
+  color: var(--secondary-color);
 }
 
 
