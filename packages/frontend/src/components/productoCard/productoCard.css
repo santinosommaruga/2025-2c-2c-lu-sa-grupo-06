@@ -1,0 +1,17 @@
+.product-title{
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: center; 
+  gap: 1.5rem; 
+}
+
+.product-grid > * { 
+   height: 450px; 
+   width: 500px; 
+}

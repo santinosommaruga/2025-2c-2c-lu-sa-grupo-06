@@ -1,6 +1,6 @@
 import React, { useState, useEffect} from "react";
 import "./productoCarousel.css";
-import CarouselProducto from "../productoItem/carouselItem.jsx";
+import CarouselItem from "../productoItem/carouselItem.jsx";
 
 export default function ProductoCarousel({productos}) {
 
@@ -25,7 +25,7 @@ export default function ProductoCarousel({productos}) {
 
   return (
     <div className="carousel-container">
-      <h2 className="carousel-title">Ofertas para el fin de semana</h2>
+      <h2 className="carousel-title">Descubrí lo nuevo</h2>
 
       <div className="carousel-wrapper">
         <div className="carousel-viewport">
@@ -34,7 +34,7 @@ export default function ProductoCarousel({productos}) {
               transform: `translateX(-${index * (100 / visible)}%)`,
             }}>
             {productos.map((producto) => (
-              <CarouselProducto producto={producto} key={producto.id}/> 
+              <CarouselItem producto={producto} key={producto.id}/> 
             ))}
           </div>
         </div>

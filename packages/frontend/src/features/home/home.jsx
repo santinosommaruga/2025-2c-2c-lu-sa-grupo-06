@@ -3,6 +3,7 @@ import ProductoCarousel from "../../components/productoCarousel/productoCarousel
 import { getProductsSlowly } from "../../services/productosService.js";
 import { Flex, Skeleton } from 'antd';
 import React, {useState, useEffect} from "react";
+import ProductoCard from "../../components/productoCard/productoCard.jsx";
 import './home.css'
 
 
@@ -40,9 +41,14 @@ const Home = ({filtro}) => {
               </Flex>
             </div> 
             :
+            <>
             <div>
               <ProductoCarousel productos={productosFiltrados} />
             </div>
+            <div>
+              <ProductoCard productos ={productos}/>
+            </div>
+            </>
         }
       </>
     )
