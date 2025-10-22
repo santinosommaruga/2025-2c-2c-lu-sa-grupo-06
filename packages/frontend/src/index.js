@@ -11,6 +11,8 @@ root.render(
   <React.StrictMode>
     <BrowserRouter>
       <App />
+      <br/>
+      <br/>
       <Footer></Footer> {/* no se si va acá realmente */}
     </BrowserRouter>
   </React.StrictMode>

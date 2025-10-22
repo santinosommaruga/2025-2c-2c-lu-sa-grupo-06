@@ -35,7 +35,6 @@ const CarouselItem = ({ producto }) => { // Abajo desestructuro el producto para
   const displayCategories = categorias ? categorias.join(', ') : '';
 
   return (
-    // El 'key' debe ir en el elemento que itera (ej: .map), no aquí.
     <div className="carousel-card">
       <div className="producto-card">
           <img
@@ -45,18 +44,13 @@ const CarouselItem = ({ producto }) => { // Abajo desestructuro el producto para
           />
         <div className="producto-info">
           <h3 className="producto-name">{titulo}</h3>
-          
-          {/* Reemplazamos ubicacion por categorías */}
+        
           {displayCategories && (
             <p className="producto-categories">{displayCategories}</p>
           )}
 
           <div className="producto-details">
-            {/* Reemplazamos puntaje por stock */}
             <span className="producto-stock">Stock: {stock}</span>
-            
-            {/* Usamos el precio formateado. Quitamos "desde" y "/noche" 
-                ya que es una tienda de ropa. */}
             <span className="producto-price">{displayPrice}</span>
           </div>
 

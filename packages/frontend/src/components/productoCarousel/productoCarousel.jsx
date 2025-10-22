@@ -20,7 +20,7 @@ export default function ProductoCarousel({productos}) {
   };
 
   if (!Array.isArray(productos) || productos.length === 0) {
-    return <p className="carousel-empty">No hay productos disponibles</p>;
+    return (  <> <br /> <h2 className="carousel-empty">No hay productos disponibles</h2> </> );
   }
 
   return (

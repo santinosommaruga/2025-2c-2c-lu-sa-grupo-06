@@ -1,7 +1,7 @@
 //import SearchBar from "../../components/headers/Searchbar";
 import ProductoCarousel from "../../components/productoCarousel/productoCarousel.jsx";
 import { obtenerProductos } from "../../services/productosService.js";
-import { Flex, Skeleton } from 'antd';
+import { Flex, Skeleton, Pagination } from 'antd';
 import React, {useState, useEffect} from "react";
 import ProductoCard from "../../components/productoCard/productoCard.jsx";
 import './home.css'
@@ -9,16 +9,30 @@ import './home.css'
 
 const Home = ({filtro}) => {
     const [productos, setProductos] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [paginaActual, setPaginaActual] = useState(1);
 
     const cargarProductos = async () => {
-      const productosCargados = await obtenerProductos(1); // Le digo que traiga los productos de la pagina 1
-      setProductos(productosCargados.data)
+      setCargando(true);
+      const productosCargados = await obtenerProductos(paginaActual);
+      setProductos(productosCargados.data);
     }
 
     // Para que cuando se monte el componente los cargue
     useEffect(() => {
-      cargarProductos()
-    }, [])
+      try {
+        cargarProductos(paginaActual);
+      } catch (error) {
+        console.error("Error al cargar productos:", error);
+      }
+      finally {
+        setCargando(false);
+      }
+    }, [paginaActual])
+
+    const handlePageChange = (page) => {
+      setPaginaActual(page);
+    }
 
     let productosFiltrados = productos; // Por defecto son todos
     const filtroLowerCase = filtro ? filtro.toLowerCase().trim() : "";
@@ -30,17 +44,21 @@ const Home = ({filtro}) => {
         );
     }
 
+    if (cargando) {
+      return (
+        <div>
+          <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
+            <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+            <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+            <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+          </Flex>
+        </div>
+      )
+    }
+
     return (
       <>
-        {!productos.length ?(
-            <div>
-              <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
-                <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
-                <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
-                <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
-              </Flex>
-            </div>
-        ): ( productos.length !== productosFiltrados.length && filtro != null ? (
+      {( productos.length !== productosFiltrados.length && filtro != null ? (
         <div>
           <ProductoCard productos={productosFiltrados} />
         </div>
@@ -54,6 +72,16 @@ const Home = ({filtro}) => {
           </div>
         </>
       ))}
+
+      <br/>
+
+      <Pagination
+        align="center"
+        current={paginaActual}
+        total={100}
+        pageSize={10}
+        onChange={handlePageChange}
+      />
       </>
     )
 };
