@@ -6,6 +6,7 @@ import Home from './features/home/home.jsx';
 import ProductDetail from './features/products/productDetailPage.jsx'; 
 import Checkout from './features/checkout/checkout.jsx';
 import Login from "./features/login/login.jsx";
+import SignUp from "./components/formularios/formularioSignUp.jsx";
 
 function App() {
   const [filtroBusqueda, setFiltroBusqueda] = useState('');
@@ -26,6 +27,7 @@ function App() {
         <Route path="/productos/:id" element={<ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito} />} />
         <Route path="/checkout" element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} />} />
         <Route path="/login" element={<Login/>}/>
+        <Route path="/signup" element={<SignUp/>}/>
       </Route>
     </Routes>
   );

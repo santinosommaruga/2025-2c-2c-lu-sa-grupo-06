@@ -200,7 +200,7 @@
     text-decoration: underline;
 }
 
-.input-group [type="email"], [type="password"]{
+.input-group [type="email"], [type="password"], [type= "text"], [type= "tel"]{
     background-color: #EEEEEE;
 }
 

@@ -115,7 +115,7 @@ const Login = () => {
                     </button>
                     
                     <div className="login-links">
-                        <p className="no-account">¿No tienes cuenta?</p> <a href="#">Regístrate</a>
+                        <p className="no-account">¿No tienes cuenta?</p> <a href="/signup">Regístrate</a>
                     </div>
 
                 </form>
