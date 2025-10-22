@@ -28,7 +28,7 @@ const Header = ({ onSearch }) => {
                             <a href="#"><FaShoppingCart/></a>
                         </div>
                         <div className="usuario">
-                            <a href="#"><FaUser/></a>
+                            <Link to ="/login"><FaUser/></Link>
                         </div>
                     </div>
                 </div>

@@ -1,5 +1,220 @@
+.login-page-container {
+    /* Asume que este selector se aplica al componente Flex 
+      o a un contenedor padre si envuelves el Flex.
+      Si usas el estilo inline en Flex, esto no se necesita,
+      pero es buena práctica si mueves el estilo.
+    */
+    box-shadow: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Ajusta la altura si tienes un Header/Footer para evitar que se superpongan */
+    /* min-height: calc(100vh - 100px);  */
+    padding: 20px;
+    background-color: #aac0e1; /* Fondo suave para resaltar la tarjeta */
+} 
+
+/* ---------------------------------- */
+/* Estilos Adicionales para el Componente Card de MUI */
+/* ---------------------------------- */
+
+/* Estilo para darle un efecto visual más 'prolijo' a la tarjeta. */
+/* MUI ya maneja el sombreado (box-shadow) por defecto. */
+.MuiCard-root {
+    /* Puedes sobrescribir el box-shadow si quieres un efecto diferente */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); 
+    border-radius: 12px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.MuiCard-root:hover {
+    /* Efecto sutil al pasar el ratón */
+    transform: translateY(-2px);
+}
+
+
+/* ---------------------------------- */
+/* Estilos para Enlaces Personalizados */
+/* ---------------------------------- */
+
+.crear-cuenta {
+    display: block; /* Ocupa todo el ancho */
+    margin-top: 20px;
+    text-align: center;
+    color: #1890ff; /* Color principal de AntD o un azul atractivo */
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.crear-cuenta:hover {
+    text-decoration: underline;
+    color: #40a9ff;
+}
+
 .crear-cuenta{
     text-align: center;
     font-size: 2rem;
     margin-bottom: 2rem;
+    padding: 2rem;
+}
+
+/* ---------------------------------- */
+/* Media Queries (Responsive) */
+/* ---------------------------------- */
+
+@media (max-width: 600px) {
+    /* En dispositivos móviles, permitimos que la tarjeta ocupe más espacio */
+    /* El maxWidth de 400px en el componente se respetará, 
+       pero este ajuste asegura que el padding no lo comprima demasiado. */
+
+    .login-page-container {
+        padding: 10px;
+    }
+    
+    /* Para el Card: Reducimos el padding interno para móviles */
+    .MuiCardContent-root {
+        padding: 16px !important; /* Usamos !important si el padding inline de MUI lo está sobrescribiendo */
+    }
+
+    /* Ajustamos el tamaño del título en pantallas pequeñas */
+    .MuiTypography-h5 {
+        font-size: 1.3rem !important; 
+    }
+}
+
+/* ---------------------------------- */
+/* Contenedor Principal (Responsive)  */
+/* ---------------------------------- */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 150px); /* Ajusta a la altura de la ventana menos el header/footer */
+    padding: 20px;
+    background-color: #f4f7f6; /* Color de fondo suave */
+}
+
+/* ---------------------------------- */
+/* Caja del Formulario                */
+/* ---------------------------------- */
+
+
+
+
+.login-box {
+    background-color: #EEEEEE;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 400px; /* Limita el ancho en pantallas grandes */
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 30px;
+    color: var(--third-color);
+    font-size: 1.8em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-icon {
+    margin-right: 10px;
+    color: #435971; /* Color principal de la marca, si tienes uno */
+}
+
+/* ---------------------------------- */
+/* Campos de Entrada                  */
+/* ---------------------------------- */
+.input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    transition: border-color 0.3s;
+}
+
+.input-group:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+.input-icon {
+    color: #aaa;
+    margin-right: 10px;
+    font-size: 1.1em;
+}
+
+.input-group input {
+    flex-grow: 1; /* Permite que el input ocupe el espacio restante */
+    border: none;
+    padding: 5px 0;
+    font-size: 1em;
+    outline: none; /* Quita el borde de foco por defecto del navegador */
+}
+
+/* ---------------------------------- */
+/* Botón y Enlaces                    */
+/* ---------------------------------- */
+.login-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--third-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 20px;
+    
+}
+
+.login-button:hover {
+    background-color: var(--secondary-color);
+}
+
+.login-links a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9em;
+    display: block; /* Para que cada enlace ocupe su propia línea */
+    margin-top: 10px;
+}
+
+.login-links span {
+    font-size: 0.9em;
+    color: #666;
+    display: block;
+    margin-top: 15px;
+}
+
+.login-links a:hover {
+    text-decoration: underline;
+}
+
+.input-group [type="email"], [type="password"]{
+    background-color: #EEEEEE;
+}
+
+.no-account{
+    font-size: 0.8rem;
+    color: rgb(84, 92, 133);
+}
+
+/* Media Query opcional para dispositivos muy pequeños */
+@media (max-width: 480px) {
+    .login-box {
+        padding: 30px 20px;
+    }
+    .login-box h2 {
+        font-size: 1.5em;
+    }
 }
