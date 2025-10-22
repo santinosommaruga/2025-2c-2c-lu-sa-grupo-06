@@ -11,11 +11,13 @@ const Home = ({filtro}) => {
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [paginaActual, setPaginaActual] = useState(1);
+    const [productosCantidad, setProductosCantidad] = useState(0);
 
     const cargarProductos = async () => {
       setCargando(true);
       const productosCargados = await obtenerProductos(paginaActual);
       setProductos(productosCargados.data);
+      setProductosCantidad(productosCargados.total); //Obtengo la cantidad de productos que hay en la bdd
     }
 
     // Para que cuando se monte el componente los cargue
@@ -78,7 +80,7 @@ const Home = ({filtro}) => {
       <Pagination
         align="center"
         current={paginaActual}
-        total={100}
+        total={productosCantidad}
         pageSize={10}
         onChange={handlePageChange}
       />
