@@ -10,7 +10,6 @@ const PLACEHOLDER_IMAGE = 'https://via.placeholder.com/300x200.png?text=Sin+Imag
  * Formatea la moneda. Asume "ARS" para "PESO_ARG".
  */
 const formatCurrency = (amount, currencyCode) => {
-  // El estándar ISO 4217 para Peso Argentino es "ARS"
   const isoCurrency = currencyCode === 'PESO_ARG' ? 'ARS' : currencyCode;
   
   try {
@@ -24,18 +23,9 @@ const formatCurrency = (amount, currencyCode) => {
   }
 };
 
-const CarouselItem = ({ producto }) => {
-  // Destructuramos el producto para un acceso más limpio
-  // y para manejar valores por defecto fácilmente.
-  const {
-    id,
-    titulo,
-    precio,
-    moneda,
-    stock,
-    fotos,
-    categorias,
-  } = producto;
+const CarouselItem = ({ producto }) => { // Abajo desestructuro el producto para mayor claridad
+  const { id, vendedor, nombreVendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos, activo} = producto;
+
 
   // Usamos la primera foto del array, o una imagen placeholder si no hay fotos.
   const imageUrl = fotos && fotos.length > 0 ? fotos[0] : PLACEHOLDER_IMAGE;

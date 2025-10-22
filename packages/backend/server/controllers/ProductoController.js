@@ -78,14 +78,17 @@ export class ProductoController {
 
     async buscarProductos(req, res) {
         try {
-            const { titulo, categoria, descripcion, vendedor, min_price, max_price, orden, page = 1, limit = 10 } = req.query;
+            const { titulo, categoria, descripcion, vendedor, min_price, max_price, orden, pagina, limit = 10 } = req.query;
             
             //FILTROS
+            if(pagina == null){
+                pagina = 1;
+            }
 
             const filtros = {titulo, categoria, descripcion, vendedor, min_price, max_price};
             //const ordenamiento = {orden};
 
-            const productos = await this.ProductoService.buscarTodos(page, limit, filtros, orden);
+            const productos = await this.ProductoService.buscarTodos(pagina, limit, filtros, orden);
 
             if(productos){
                 res.status(200).json({

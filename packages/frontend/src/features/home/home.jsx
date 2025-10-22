@@ -1,6 +1,6 @@
 //import SearchBar from "../../components/headers/Searchbar";
 import ProductoCarousel from "../../components/productoCarousel/productoCarousel.jsx";
-import { getProductsSlowly } from "../../services/productosService.js";
+import { obtenerProductos } from "../../services/productosService.js";
 import { Flex, Skeleton } from 'antd';
 import React, {useState, useEffect} from "react";
 import ProductoCard from "../../components/productoCard/productoCard.jsx";
@@ -11,8 +11,8 @@ const Home = ({filtro}) => {
     const [productos, setProductos] = useState([]);
 
     const cargarProductos = async () => {
-      const productosCargados = await getProductsSlowly();
-      setProductos(productosCargados)
+      const productosCargados = await obtenerProductos(1); // Le digo que traiga los productos de la pagina 1
+      setProductos(productosCargados.data)
     }
 
     // Para que cuando se monte el componente los cargue
@@ -20,7 +20,7 @@ const Home = ({filtro}) => {
       cargarProductos()
     }, [])
 
-    let productosFiltrados = productos; // Por defecto, son todos
+    let productosFiltrados = productos; // Por defecto son todos
     const filtroLowerCase = filtro ? filtro.toLowerCase().trim() : "";
 
     if (filtroLowerCase !== "") {

@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config({ path: "./.env" });
 import express from "express";
+import cors from "cors";
 import {Server} from "./server/server.js"
 
 import routes from "./server/routes/routes.js"
@@ -21,10 +22,13 @@ import { CategoriaRepository } from "./server/models/repositories/CategoriaRepos
 import { ZodMiniCustomStringFormat } from "zod/mini";
 import { MongoDBClient } from "./server/config/database.js";
 
+
+
 const app = express();
 app.use(express.json());
+app.use(cors());
 
-const port = process.env.PORT || 3000
+const port = process.env.PORT || 8000;
 dotenv.config()
 
 const server = new Server(app,port)
