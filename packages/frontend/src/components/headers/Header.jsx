@@ -34,45 +34,8 @@ const Header = ({ onSearch }) => {
                 </div>
             </div>
 
-    <nav className="main-nav">
-        <div className="container">
-            <ul className="nav-links">
-                <li className="has-dropdown">
-                    <a href="#">HOMBRE</a>
-                    <ul className="submenu">
-                        <li><a href="#">Remeras</a></li>
-                        <li><a href="#">Camisas</a></li>
-                        <li><a href="#">Pantalones</a></li>
-                        <li><a href="#">Jeans</a></li>
-                        <li><a href="#">Calzado</a></li>
-                    </ul>
-                </li>
-                <li className="has-dropdown">
-                    <a href="#">MUJER</a>
-                    <ul className="submenu">
-                        <li><a href="#">Blusas</a></li>
-                        <li><a href="#">Vestidos</a></li>
-                        <li><a href="#">Faldas</a></li>
-                        <li><a href="#">Pantalones</a></li>
-                        <li><a href="#">Calzado</a></li>
-                    </ul>
-                </li>
-                 <li className="has-dropdown">
-                    <a href="#">NIÑOS</a>
-                    <ul className="submenu">
-                        <li><a href="#">Remeras</a></li>
-                        <li><a href="#">Pantalones</a></li>
-                        <li><a href="#">Buzos</a></li>
-                        <li><a href="#">Calzado</a></li>
-                    </ul>
-                </li>
-                <li><a href="#">ACCESORIOS</a></li>
-                <li><a href="#">SALE</a></li>
-            </ul>
-        </div>
-    </nav>
-</header>
-</>
+        </header>
+        </>
     );
 };
 

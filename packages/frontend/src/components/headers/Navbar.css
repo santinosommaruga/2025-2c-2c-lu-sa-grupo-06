@@ -1,0 +1,218 @@
+/* ----  BARRA DE NAVEGACIÓN  ---- */
+.main-nav {
+    background-color: var(--third-color);
+    color: #fff;
+    padding: 10px 0;
+    position: relative;
+}
+
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    align-items: center;
+
+}
+
+.nav-links > li {
+    position: relative;
+}
+
+.nav-links a {
+    padding: 10px 10px;
+    transition: color 0.3s;
+    display: block; 
+}
+
+.nav-links > li > a:hover {
+    color: var(--secondary-color);
+}
+
+
+
+/* ---- ESTILOS PARA EL SUBMENÚ DESPLEGABLE ---- */
+
+
+.submenu {
+    display: none; 
+    position: absolute; 
+    top: 100%; 
+    left: 0;
+    background-color: var(--third-color); 
+    list-style: none;
+    padding: 10px 0;
+    min-width: 150px; 
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+    z-index: 1000; 
+    border-radius: 0 0 5px 5px;
+    
+}
+
+.nav-links > li:hover > .submenu {
+    display: block;
+    text-align: left;
+
+}
+
+.submenu li a {
+    padding: 12px 20px;
+    color: #f0f0f0;
+    font-size: 12px;
+    white-space: nowrap; 
+    line-height: 1.5rem;
+    
+}
+
+.submenu li a:hover {
+    background-color: var(--fourth-color);
+    color: var(--secondary-color); 
+    
+}
+
+.user-option{
+  width: 20px;
+  height: 20px;
+}
+
+.main-nav .container .nav-links .has-dropdown{
+  text-align: center;
+}
+
+
+/* --- 2. ESTILOS PARA SUBMENÚS ANIDADOS  --- */
+
+
+.submenu li .submenu {
+    position: absolute;
+    top: 0;       
+    left: 100%;   
+    margin-top: -1px;
+    margin-left: 1px;
+    border-radius: 5px; 
+}
+
+
+.submenu li:hover > .submenu {
+    display: block;
+}
+
+.submenu li.has-dropdown > a::after {
+    content: ' \25B8';  
+    float: right;       
+    margin-left: 10px;  
+}
+
+
+/* --- 3. ESTILOS PARA EL BOTÓN DE HAMBURGUESA --- */
+
+.menu-toggle-btn {
+    display: none; 
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001; 
+}
+
+.menu-toggle-btn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    margin: 5px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+.menu-toggle-btn.is-active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.menu-toggle-btn.is-active span:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle-btn.is-active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* --- 4. MEDIA QUERY PARA RESPONSIVE --- */
+
+@media (max-width: 768px) {
+    .main-nav .container {
+        justify-content: flex-start;
+    }
+
+    .menu-toggle-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none; 
+        position: absolute;
+        top: 100%; 
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: var(--third-color);
+        flex-direction: column;
+        align-items: flex-start; 
+        padding: 20px;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+        gap: 0;
+        z-index: 999;
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+    
+    .nav-links > li {
+        width: 100%; 
+    }
+
+    .nav-links a {
+        padding: 15px 10px; 
+    }
+
+    .submenu {
+        display: block; 
+        position: static; 
+        background-color: transparent;
+        box-shadow: none;
+        border-radius: 0;
+        min-width: unset;
+        width: 100%;
+        padding: 0;
+        padding-left: 20px; 
+    }
+
+    .submenu li .submenu {
+        position: static;
+        margin: 0;
+        padding-left: 20px; 
+        border-radius: 0;
+    }
+
+    .submenu li.has-dropdown > a::after {
+        content: none; 
+    }
+
+    .main-nav .container .nav-links .has-dropdown {
+        text-align: left;
+    }
+
+    .nav-links > li:hover > .submenu,
+    .submenu {
+        transform: none;
+        left: 0;
+    }
+}
