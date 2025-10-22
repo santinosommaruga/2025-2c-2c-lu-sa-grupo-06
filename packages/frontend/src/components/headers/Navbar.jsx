@@ -61,6 +61,8 @@ const Navbar = () => {
                                 <ul className="submenu">
                                     <li><a href="#">Gorra</a></li>
                                     <li><a href="#">Pulseras</a></li>
+                                    <li><a href="#">Anteojos</a></li>
+                                    <li><a href="#">Otros</a></li>
                                 </ul>
                             </li>
                         </ul>

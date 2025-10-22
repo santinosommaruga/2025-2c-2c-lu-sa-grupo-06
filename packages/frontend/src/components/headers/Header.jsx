@@ -4,8 +4,14 @@ import foto from './fotoPrincipal2.png';
 import { FaUser, FaShoppingCart } from 'react-icons/fa';
 import Searchbar from './Searchbar.jsx';
 import { Link } from "react-router-dom";
+import { Outlet, useLocation } from "react-router";
+
 
 const Header = ({ onSearch }) => {
+    const location = useLocation(); 
+    const pathsToHide = ['/login', '/signup']; 
+    const hideSearchbar = pathsToHide.includes(location.pathname);
+
     return (
         <>
         <header className="site-header">
@@ -16,10 +22,14 @@ const Header = ({ onSearch }) => {
                             <img src={foto} alt="Imagen Logo Tienda Sol" />
                         </Link>
                     </div>
+                    
 
-                    <div className="top-bar-center">
+                    { !hideSearchbar ? <div className="top-bar-center">
                         <Searchbar filtrarProductos={onSearch} />
-                    </div>
+                    </div> : <></> }
+                    
+
+
 
                     <div className="top-bar-right">
                         <a href="#"><i className="fa-solid fa-store"></i> Sucursales</a>
