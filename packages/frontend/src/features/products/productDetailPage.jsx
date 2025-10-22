@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 import { ButtonGroup, Button } from '@mui/material';
 import { productos } from '../../mockdata/productos.js'; //mock de productos
+import { obtenerProductoPorId } from '../../services/productosService.js';
 import "./productDetailPage.css";
 
 const PLACEHOLDER_IMAGE = "https://via.placeholder.com/400x400?text=Sin+Imagen";
+
 const formatCurrency = (amount, currencyCode) => {
   const isoCurrency = currencyCode === 'PESO_ARG' ? 'ARS' : currencyCode;
   try {
@@ -25,8 +27,16 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const navigate = useNavigate();
   const { id } = useParams();
   
-  // Acá lo busco en el front (mock), pero debería pedirse al back
-  const producto = productos.find(p => p.id === id);
+  const [producto, setProducto] = useState();
+  
+  const obtenerProducto = async() =>{
+    const producto = await obtenerProductoPorId(id);
+    setProducto(producto);
+  }
+
+  useEffect(() => {
+    obtenerProducto()
+  }, [id])
 
   // Estado para la cantidad, por defecto 1
   const [cantidad, setCantidad] = useState(1);
@@ -69,16 +79,9 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
     );
   }
 
-  // Preparamos los datos para mostrar
-  const {
-    titulo,
-    precio,
-    moneda,
-    stock,
-    fotos,
-    categorias,
-    descripcion // Asumo que existe un campo 'descripcion'
-  } = producto;
+  // Preparamos los datos para mostrar, es lo mismo que hacer vendedor = vendedor.producto, etc
+
+  const { vendedor, nombreVendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos, activo } = producto;
 
   const imageUrl = fotos && fotos.length > 0 ? fotos[0] : PLACEHOLDER_IMAGE;
   const displayPrice = formatCurrency(precio, moneda);

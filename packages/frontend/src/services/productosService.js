@@ -14,3 +14,11 @@ export async function obtenerProductos(pagina) {
   }
   return response.json();
 }
+
+export async function obtenerProductoPorId(id) {
+  const response = await fetch(`${BASE_URL}/productos/${id}`);
+  if (!response.ok) {
+    throw new Error('Error al obtener el producto');
+  }
+  return response.json();
+}

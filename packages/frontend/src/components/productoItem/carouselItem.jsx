@@ -6,9 +6,7 @@ import React from 'react';
 // Constante para la imagen por defecto
 const PLACEHOLDER_IMAGE = 'https://via.placeholder.com/300x200.png?text=Sin+Imagen';
 
-/**
- * Formatea la moneda. Asume "ARS" para "PESO_ARG".
- */
+
 const formatCurrency = (amount, currencyCode) => {
   const isoCurrency = currencyCode === 'PESO_ARG' ? 'ARS' : currencyCode;
   

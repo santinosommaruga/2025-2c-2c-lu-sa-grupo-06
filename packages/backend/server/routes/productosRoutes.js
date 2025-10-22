@@ -14,6 +14,11 @@ export default function productosRoutes(getController) {
         getController(ProductoController).crearProducto(req, res);
     });
 
+    router.get(pathProductos + "/:id", (req, res) => {
+        getController(ProductoController).buscarProductoPorId(req, res);
+    });
+
+
     
 
     //Buscar productos puede ser por vendedor o no

@@ -118,6 +118,31 @@ export class ProductoController {
         }
     }
     
+    async buscarProductoPorId(req, res){
+        try {
+            const id = req.params.id;
+            const producto = await this.ProductoService.buscarPorId(id);
+            if(producto){
+                res.status(200).json({
+                    id: producto.id,
+                    vendedor: producto.vendedor.id,
+                    nombreVendedor: producto.vendedor.nombre,
+                    titulo: producto.titulo,
+                    descripcion: producto.descripcion,
+                    categorias: producto.categorias,
+                    precio: producto.precio,
+                    moneda: producto.moneda,
+                    stock: producto.stock,
+                    fotos: producto.fotos,
+                    activo: producto.activo
+                });
+            } else {
+                res.status(404).json({ error: "Producto no encontrado" });
+            }
+        } catch (error) {
+            res.status(400).json({ error: error.message });
+        }
+    }
 
 }
 
