@@ -78,7 +78,7 @@ export class ProductoController {
 
     async buscarProductos(req, res) {
         try {
-            const { titulo, categoria, descripcion, vendedor, min_price, max_price, orden, pagina, limit = 10 } = req.query;
+            let { titulo, categoria, descripcion, vendedor, min_price, max_price, orden, pagina, limit = 10 } = req.query;
             
             //FILTROS
             if(pagina == null){
@@ -114,7 +114,7 @@ export class ProductoController {
             }
             
         } catch (error) {
-            res.status(400).json({ error: error.message });
+            res.status(400).json({ error: error.message + "hola producto controller" });
         }
     }
     
