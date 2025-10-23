@@ -27,7 +27,7 @@ const conCantidad = (cantidad, producto) => ({ ...producto, cantidad });
 
 const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const navigate = useNavigate();
-  const { id } = useParams();
+  const { id } = useParams(); // Obtenemos el id del producto desde la URL, QUEDO VIEJO, deberiamos sacarlo y obtenerlo desde el back
   
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -54,7 +54,7 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   // Estado para la cantidad, por defecto 1
   const [cantidad, setCantidad] = useState(1);
 
-  // Resetea la cantidad a 1 si el producto cambia (ej. navega a otro)
+  // Resetea la cantidad a 1 si el producto cambia
   useEffect(() => {
     setCantidad(1);
   }, [id, carrito]);

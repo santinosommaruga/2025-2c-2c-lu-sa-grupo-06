@@ -1,5 +1,6 @@
 import React from "react";
 import "./carritoDesplegable.css";
+import { useNavigate } from "react-router-dom";
 
 const formatCurrency = (amount) =>
   new Intl.NumberFormat("es-AR", {
@@ -12,6 +13,8 @@ const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito }) => {
     (acc, item) => acc + item.precio * (item.cantidad || 1),
     0
   );
+
+  const navegar = useNavigate();
 
   return (
     <div className={`cart-drawer ${visible ? "open" : ""}`}>
@@ -47,8 +50,8 @@ const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito }) => {
 
             <div className="cart-summary">
               <h3>Total: {formatCurrency(total)}</h3>
-              <button className="btn-confirm">Finalizar compra</button>
-              <button className="btn-clear" onClick={limpiarCarrito}>
+              <button className="btn-confirm" onClick={() => navegar("/checkout")}>Finalizar compra</button>
+              <button className="btn-clear" onClick={() => { limpiarCarrito(); navegar("/"); }}>
                 Vaciar carrito
               </button>
             </div>

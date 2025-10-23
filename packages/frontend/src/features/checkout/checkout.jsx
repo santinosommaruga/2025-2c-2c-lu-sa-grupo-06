@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import './checkout.css';
 
-// Podriamos mover esta función a un archivo 'utils.js' e importarla
+// Podriamos mover esta función a un archivo 'utils.js' e importarla ya que la usamos mucho
 const formatCurrency = (amount, currencyCode) => {
   const isoCurrency = currencyCode === 'PESO_ARG' ? 'ARS' : currencyCode;
   try {
@@ -58,7 +58,7 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
     return formatCurrency(total, carrito[0].moneda || 'PESO_ARG');
   };
 
-  const handleGuardar = () => {
+  const handleComprar = () => {
     alert('¡Compra realizada exitosamente!'); 
     limpiarCarrito();
     navigate("/");
@@ -165,7 +165,7 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
             <Button 
               variant="contained" 
               disabled={!camposCompletos || carrito.length === 0} // Deshabilitado si no hay items
-              onClick={handleGuardar}
+              onClick={handleComprar}
             >
               Confirmar Compra
             </Button>

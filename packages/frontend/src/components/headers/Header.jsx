@@ -31,8 +31,6 @@ const Header = ({ onSearch, onCarritoClick, carrito }) => {
                     </div> : <></> }
                     
 
-
-
                     <div className="top-bar-right">
                         <a href="#"><i className="fa-solid fa-store"></i> Sucursales</a>
                         <a href="#"><i className="fa-regular fa-circle-question"></i> Contáctanos</a>

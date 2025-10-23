@@ -29,8 +29,3 @@ const Layout = ({onSearch, carrito, onCarritoClick}) => {
 }
 
 export default Layout;
-
-
-/*
-
-*/

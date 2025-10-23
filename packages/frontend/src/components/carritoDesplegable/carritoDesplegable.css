@@ -92,12 +92,12 @@
 }
 
 .btn-confirm {
-  background-color: #e0b973;
+  background-color: #070158;
   color: white;
 }
 
 .btn-confirm:hover {
-  background-color: #cfa859;
+  background-color: var(--primary-color);
 }
 
 .btn-clear {
