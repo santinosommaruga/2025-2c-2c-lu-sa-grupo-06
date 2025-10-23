@@ -1,119 +1,63 @@
-import ProductoCarousel from "../../components/productoCarousel/productoCarousel.jsx";
-import { obtenerProductos } from "../../services/productosService.js";
-import { Flex, Skeleton, Pagination } from 'antd';
-import React, {useState, useEffect} from "react";
-import ProductoCard from "../../components/productoCard/productoCard.jsx";
-import './productsPage.css'
+import React, { useState } from 'react';
+import ProductoCard from '../../components/productoCard/productoCard.jsx'; 
+import './productsPage.css';
 
-const FiltroMenu = () => {
-  return (
-    <div className="filter-sidebar">
-      <h3>Filtrar Resultados</h3>
-      <div className="filter-group">
-        <h4>Condición</h4>
-        <label><input type="checkbox" /> Nuevo</label>
-        <label><input type="checkbox" /> Usado</label>
-      </div>
-      <div className="filter-group">
-        <h4>Categorías</h4>
-        <label><input type="checkbox" /> Ropa</label>
-        <label><input type="checkbox" /> Electrónica</label>
-        <label><input type="checkbox" /> Libros</label>
-      </div>
-    </div>
-  );
-};
+const mockProductos = [
+    { id: 1, nombre: "Producto A", precio: 100, categoria: "Electrónica" },
+    { id: 2, nombre: "Producto B", precio: 250, categoria: "Libros" },
+    { id: 3, nombre: "Producto C", precio: 50, categoria: "Ropa" },
+    { id: 4, nombre: "Producto D", precio: 150, categoria: "Electrónica" },
+    { id: 5, nombre: "Producto E", precio: 300, categoria: "Hogar" },
+    { id: 6, nombre: "Producto F", precio: 75, categoria: "Libros" },
+    { id: 7, nombre: "Producto G", precio: 120, categoria: "Ropa" },
+    { id: 8, nombre: "Producto H", precio: 400, categoria: "Electrónica" },
+    { id: 9, nombre: "Producto I", precio: 90, categoria: "Hogar" },
+    { id: 10, nombre: "Producto J", precio: 180, categoria: "Libros" },
+    { id: 11, nombre: "Producto K", precio: 60, categoria: "Ropa" },
+    { id: 12, nombre: "Producto L", precio: 350, categoria: "Electrónica" },
+];
 
+export default function ProductsPage() {
+    const [productos, setProductos] = useState(mockProductos);
+    const [filtroCategoria, setFiltroCategoria] = useState(null);
 
-const ProductsPage = ({filtro}) => {
-    const [productos, setProductos] = useState([]);
-    const [cargando, setCargando] = useState(true);
-    const [paginaActual, setPaginaActual] = useState(1);
-    const [productosCantidad, setProductosCantidad] = useState(0);
+    const productosFiltrados = filtroCategoria
+        ? productos.filter(p => p.categoria === filtroCategoria)
+        : productos;
 
-    const cargarProductos = async () => {
-      setCargando(true);
-      try {
-        const productosCargados = await obtenerProductos(paginaActual);
-        setProductos(productosCargados.data);
-        setProductosCantidad(productosCargados.total); 
-      } catch (error) {
-        console.error("Error al cargar productos:", error);
-        setProductos([]);
-        setProductosCantidad(0);
-      } finally {
-        
-        setCargando(false);
-      }
-    }
-
-    useEffect(() => {
-      cargarProductos();
-    }, [paginaActual]) 
-     
-    let productosFiltrados = productos; 
-    const filtroLowerCase = filtro ? filtro.toLowerCase().trim() : "";
-
-    if (filtroLowerCase !== "") {
-        productosFiltrados = productos.filter(producto =>
-            (producto.categoria && producto.categoria.toLowerCase().includes(filtroLowerCase)) ||
-            (producto.titulo && producto.titulo.toLowerCase().includes(filtroLowerCase))
-        );
-    }
-    
-    const handlePageChange = (page) => {
-      setPaginaActual(page);
-    }
-
-
-    if (cargando) {
-      return (
-        <div>
-          <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
-            <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
-            <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
-            <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
-          </Flex>
-        </div>
-      )
-    }
-
+    const categorias = [...new Set(mockProductos.map(p => p.categoria))];
 
     return (
+        <div className="products-page-container">
+            <h1 className="page-title">Filtrado de Productos</h1>
 
-      <div className="products-layout"> 
-        <FiltroMenu /> 
-        <div className="products-content-area">
-        
-          {/* Caso: No hay resultados de búsqueda */}
-          {productosFiltrados.length === 0 && filtroLowerCase !== "" && (
-              <div className="no-results-message">
-                  <h2>No encontramos resultados para "{filtro}"</h2>
-                  <p>Prueba con otra palabra clave o revisa la ortografía.</p>
-              </div>
-          )}
+            <div className="content-layout">
+                <aside className="filter-sidebar">
+                    <h2>Filtros</h2>
+                    <div className="filter-group">
+                        <h3>Categoría</h3>
+                        <button
+                            onClick={() => setFiltroCategoria(null)}
+                            className={!filtroCategoria ? 'active-filter' : ''}
+                        >
+                            Todas
+                        </button>
+                        {categorias.map(categoria => (
+                            <button
+                                key={categoria}
+                                onClick={() => setFiltroCategoria(categoria)}
+                                className={filtroCategoria === categoria ? 'active-filter' : ''}
+                            >
+                                {categoria}
+                            </button>
+                        ))}
+                    </div>
+                </aside>
 
-          
-          {productosFiltrados.length > 0 && (
-            
-            <ProductoCard productos={productosFiltrados} />
-          )}
-
-          <br/>
-          
-          {filtroLowerCase === "" && productosCantidad > 0 && (
-            <Pagination
-              align="center"
-              current={paginaActual}
-              total={productosCantidad}
-              pageSize={10}
-              onChange={handlePageChange}
-            />
-          )}
+                <main className="products-main-area">
+                    <ProductoCard productos={productosFiltrados} />
+                </main>
+            </div>
         </div>
-      </div>
-    )
-};
-
-
-export default ProductsPage;
+    );
+}
