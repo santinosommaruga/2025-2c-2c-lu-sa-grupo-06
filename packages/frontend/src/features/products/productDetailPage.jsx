@@ -4,6 +4,8 @@ import { ButtonGroup, Button } from '@mui/material';
 import { productos } from '../../mockdata/productos.js'; //mock de productos
 import { obtenerProductoPorId } from '../../services/productosService.js';
 import "./productDetailPage.css";
+import { set } from 'mongoose';
+import { Flex, Skeleton } from 'antd';
 
 const PLACEHOLDER_IMAGE = "https://via.placeholder.com/400x400?text=Sin+Imagen";
 
@@ -27,15 +29,26 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const navigate = useNavigate();
   const { id } = useParams();
   
-  const [producto, setProducto] = useState();
+  const [producto, setProducto] = useState(null);
+  const [cargando, setCargando] = useState(true);
+  const [imagenSeleccionada, setImagenSeleccionada] = useState(0); // Nos sirve para saber que imagen selecciona el usuario
   
   const obtenerProducto = async() =>{
+    setCargando(true);
     const producto = await obtenerProductoPorId(id);
     setProducto(producto);
   }
 
   useEffect(() => {
-    obtenerProducto()
+    try{
+      obtenerProducto(id);
+    }catch(error){
+      console.error("Error al obtener el producto:", error);
+      setProducto(null);
+    } finally{
+      setCargando(false);
+    }
+    setImagenSeleccionada(0);
   }, [id])
 
   // Estado para la cantidad, por defecto 1
@@ -65,6 +78,16 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
     navigate("/"); // Opcional: navegar al home o al carrito
   };
 
+  if (cargando) {
+      return (
+        <div>
+          <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
+            <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+          </Flex>
+        </div>
+      )
+    }
+
   // --- Renderizado ---
 
   // Caso 1: Producto no encontrado
@@ -83,7 +106,7 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
 
   const { vendedor, nombreVendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos, activo } = producto;
 
-  const imageUrl = fotos && fotos.length > 0 ? fotos[0] : PLACEHOLDER_IMAGE;
+  const imageUrl = fotos && fotos.length > 0 ? fotos[imagenSeleccionada] : PLACEHOLDER_IMAGE;
   const displayPrice = formatCurrency(precio, moneda);
   const displayCategories = categorias ? categorias.join(', ') : 'Sin categoría';
   const stockDisponible = stock > 0;
@@ -98,16 +121,18 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
 
       <div className="producto-content">
         <div className="producto-image-section">
-          <img
-            src={imageUrl}
-            alt={titulo}
-            className="producto-imagen-detalle"
-          />
+          <img src={imageUrl} alt={titulo} className="producto-imagen-detalle" /> 
+          {/* Contenedor de las imagenes chicas de abajo */}
+            <div className="producto-thumbnails">
+              {fotos && fotos.length > 1 && fotos.map((fotoUrl, index) => ( // Hay mas de 1 foto para mostrar??
+                <img key={index} src={fotoUrl} alt={`Thumbnail ${index + 1}`}
+                     className={`thumbnail ${index === imagenSeleccionada ? 'active' : ''}`} // Resalta la imagen seleccionada
+                     onClick={() => setImagenSeleccionada(index)} />))} {/*Cuando el usuario clickee la imagen pequeña que quiere ver => esa pasa a ser la nueva imagen "grande"*/}
+            </div>
         </div>
 
         <div className="producto-info-section">
           <div className="producto-description">
-            {/* Es buena idea tener un campo 'descripcion' en tus datos */}
             {descripcion || "Descripción detallada del producto no disponible."}
           </div>
 

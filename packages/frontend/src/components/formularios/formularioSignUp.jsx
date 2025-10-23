@@ -74,7 +74,7 @@ const FormularioSignUp = () => {
                             </div>
 
                             <button type="submit" className="login-button">
-                                Entrar
+                                Crear
                             </button>
                             
         
