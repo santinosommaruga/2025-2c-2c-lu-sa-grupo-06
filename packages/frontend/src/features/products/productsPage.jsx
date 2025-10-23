@@ -1,61 +1,129 @@
-import React, { useState } from 'react';
-import ProductoCard from '../../components/productoCard/productoCard.jsx'; 
-import './productsPage.css';
-
-const mockProductos = [
-    { id: 1, nombre: "Producto A", precio: 100, categoria: "Electrónica" },
-    { id: 2, nombre: "Producto B", precio: 250, categoria: "Libros" },
-    { id: 3, nombre: "Producto C", precio: 50, categoria: "Ropa" },
-    { id: 4, nombre: "Producto D", precio: 150, categoria: "Electrónica" },
-    { id: 5, nombre: "Producto E", precio: 300, categoria: "Hogar" },
-    { id: 6, nombre: "Producto F", precio: 75, categoria: "Libros" },
-    { id: 7, nombre: "Producto G", precio: 120, categoria: "Ropa" },
-    { id: 8, nombre: "Producto H", precio: 400, categoria: "Electrónica" },
-    { id: 9, nombre: "Producto I", precio: 90, categoria: "Hogar" },
-    { id: 10, nombre: "Producto J", precio: 180, categoria: "Libros" },
-    { id: 11, nombre: "Producto K", precio: 60, categoria: "Ropa" },
-    { id: 12, nombre: "Producto L", precio: 350, categoria: "Electrónica" },
-];
+import React, { useState, useEffect, useMemo } from 'react';
+import ProductoCard from '../../components/productoCard/productoCard'; 
+import './productsPage.css'; 
+import { obtenerProductos } from "../../services/productosService.js"; 
+import { Flex, Skeleton, Pagination } from 'antd';
 
 export default function ProductsPage() {
-    const [productos, setProductos] = useState(mockProductos);
-    const [filtroCategoria, setFiltroCategoria] = useState(null);
+    const [productos, setProductos] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [productosCantidad, setProductosCantidad] = useState(0);
+    const [paginaActual, setPaginaActual] = useState(1);
+    
+    const [filtrosSeleccionados, setFiltrosSeleccionados] = useState([]); 
 
-    const productosFiltrados = filtroCategoria
-        ? productos.filter(p => p.categoria === filtroCategoria)
-        : productos;
+    const cargarProductos = async (pagina) => {
+        setCargando(true);
+        try {
+            const productosCargados = await obtenerProductos(pagina);
+            setProductos(productosCargados.data || []);
+            setProductosCantidad(productosCargados.total || 0);
+        } catch (error) {
+            console.error("Error al cargar productos en ProductsPage:", error);
+            setProductos([]);
+        } finally {
+            setCargando(false);
+        }
+    };
 
-    const categorias = [...new Set(mockProductos.map(p => p.categoria))];
+    useEffect(() => {
+        cargarProductos(paginaActual);
+    }, [paginaActual]);
 
+
+    const categoriasDisponibles = useMemo(() => {
+        return [...new Set(productos.map(p => p.categoria).filter(Boolean))];
+    }, [productos]);
+    
+    const handleFiltroChange = (categoria) => {
+        setFiltrosSeleccionados(prevFiltros => {
+            if (prevFiltros.includes(categoria)) {
+                return prevFiltros.filter(f => f !== categoria);
+            } else {
+                return [...prevFiltros, categoria];
+            }
+        });
+    };
+
+    const productosFiltrados = useMemo(() => {
+        if (filtrosSeleccionados.length === 0) {
+            return productos;
+        }
+
+        return productos.filter(producto => 
+            filtrosSeleccionados.includes(producto.categoria)
+        );
+    }, [productos, filtrosSeleccionados]);
+    
+    const handlePageChange = (page) => {
+        setPaginaActual(page);
+    };
+
+
+    if (cargando) {
+        return (
+            <div className="products-page-container">
+                <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
+                    <Skeleton active style={{ width: '100%', height: '500px' }} />
+                </Flex>
+            </div>
+        );
+    }
+    
     return (
         <div className="products-page-container">
-            <h1 className="page-title">Filtrado de Productos</h1>
-
             <div className="content-layout">
+                
+               
                 <aside className="filter-sidebar">
                     <h2>Filtros</h2>
                     <div className="filter-group">
-                        <h3>Categoría</h3>
-                        <button
-                            onClick={() => setFiltroCategoria(null)}
-                            className={!filtroCategoria ? 'active-filter' : ''}
-                        >
-                            Todas
-                        </button>
-                        {categorias.map(categoria => (
-                            <button
-                                key={categoria}
-                                onClick={() => setFiltroCategoria(categoria)}
-                                className={filtroCategoria === categoria ? 'active-filter' : ''}
-                            >
-                                {categoria}
-                            </button>
+                        <h3 className="filter-category-title">Categoría</h3>
+                        
+                        
+                        {categoriasDisponibles.map(categoria => (
+                            <div key={categoria} className="filter-item">
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value={categoria}
+                                        checked={filtrosSeleccionados.includes(categoria)}
+                                        onChange={() => handleFiltroChange(categoria)}
+                                    />
+                                    {categoria}
+                                </label>
+                            </div>
                         ))}
+                        
+                        {categoriasDisponibles.length === 0 && (
+                            <p>No hay categorías disponibles.</p>
+                        )}
                     </div>
                 </aside>
 
+                
                 <main className="products-main-area">
-                    <ProductoCard productos={productosFiltrados} />
+                    
+                    {productosFiltrados.length > 0 ? (
+                        <>
+                            <ProductoCard productos={productosFiltrados} />
+                            
+                            <br/>
+                            
+                            
+                            {filtrosSeleccionados.length === 0 && (
+                                <Pagination
+                                    align="center"
+                                    current={paginaActual}
+                                    total={productosCantidad}
+                                    pageSize={10} 
+                                    onChange={handlePageChange}
+                                />
+                            )}
+                        </>
+                    ) : (
+                        <p className="no-results">No se encontraron productos con los filtros seleccionados.</p>
+                    )}
                 </main>
             </div>
         </div>
