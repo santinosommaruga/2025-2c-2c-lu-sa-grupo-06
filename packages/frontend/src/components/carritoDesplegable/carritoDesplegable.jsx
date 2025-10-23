@@ -1,0 +1,62 @@
+import React from "react";
+import "./carritoDesplegable.css";
+
+const formatCurrency = (amount) =>
+  new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+  }).format(amount);
+
+const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito }) => {
+  const total = carrito.reduce(
+    (acc, item) => acc + item.precio * (item.cantidad || 1),
+    0
+  );
+
+  return (
+    <div className={`cart-drawer ${visible ? "open" : ""}`}>
+      <div className="cart-header">
+        <h2>CARRITO DE COMPRAS</h2>
+        <button className="close-btn" onClick={onClose}>
+          ✕
+        </button>
+      </div>
+
+      <div className="cart-content">
+        {carrito.length === 0 ? (
+          <p className="empty-cart">Tu carrito está vacío.</p>
+        ) : (
+          <>
+            {carrito.map((item, i) => (
+              <div key={i} className="cart-item">
+                <img
+                  src={item.fotos?.[0] || "https://via.placeholder.com/80"}
+                  alt={item.titulo}
+                />
+                <div className="cart-item-info">
+                  <h4>{item.titulo}</h4>
+                  <p>
+                    {item.cantidad || 1} x {formatCurrency(item.precio)}
+                  </p>
+                  <p className="subtotal">
+                    {formatCurrency(item.precio * (item.cantidad || 1))}
+                  </p>
+                </div>
+              </div>
+            ))}
+
+            <div className="cart-summary">
+              <h3>Total: {formatCurrency(total)}</h3>
+              <button className="btn-confirm">Finalizar compra</button>
+              <button className="btn-clear" onClick={limpiarCarrito}>
+                Vaciar carrito
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default CarritoDesplegable;

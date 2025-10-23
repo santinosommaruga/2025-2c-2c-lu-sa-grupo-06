@@ -7,10 +7,11 @@ import { Link } from "react-router-dom";
 import { Outlet, useLocation } from "react-router";
 
 
-const Header = ({ onSearch }) => {
+const Header = ({ onSearch, onCarritoClick, carrito }) => {
     const location = useLocation(); 
     const pathsToHide = ['/login', '/signup']; 
     const hideSearchbar = pathsToHide.includes(location.pathname);
+    const cantidadTotal = carrito.reduce((acc, item) => acc + (item.cantidad || 1), 0);
 
     return (
         <>
@@ -38,8 +39,9 @@ const Header = ({ onSearch }) => {
                         <div className="nuevo" title="Publica un producto">
                             <Link to ="/post"><FaPlus></FaPlus></Link>
                         </div>
-                        <div className="carrito" title="Tu carrito">
+                        <div className="carrito" title="Tu carrito" onClick={onCarritoClick}>
                             <a href="#"><FaShoppingCart/></a>
+                            {cantidadTotal > 0 && <span className="badge">{cantidadTotal}</span>}
                         </div>
                         <div className="usuario" title="Iniciar sesión">
                             <Link to ="/login"><FaUser/></Link>

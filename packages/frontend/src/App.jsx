@@ -8,10 +8,12 @@ import Login from "./features/login/login.jsx";
 import SignUp from "./components/formularios/formularioSignUp.jsx";
 import ProductsPage from "./features/products/productsPage.jsx";
 import Post from "./features/post/post.jsx";
+import CarritoDesplegable from "./components/carritoDesplegable/carritoDesplegable.jsx";
 
 function App() {
   const [filtroBusqueda, setFiltroBusqueda] = useState('');
   const [carrito, setCarrito] = useState([]);
+  const [mostrarCarrito, setMostrarCarrito] = useState(false);
 
   const actualizarCarrito = (productoAAgregar) => {
     setCarrito([...carrito, productoAAgregar]);
@@ -22,8 +24,18 @@ function App() {
   };
 
   return (
+    <>
+    
+      <CarritoDesplegable
+        visible={mostrarCarrito}
+        onClose={() => setMostrarCarrito(false)}
+        carrito={carrito}
+        limpiarCarrito={limpiarCarrito}
+      />
     <Routes>
-      <Route path="/" element={<Layout onSearch={setFiltroBusqueda} />} >
+      <Route path="/" element={<Layout onSearch={setFiltroBusqueda} 
+                                      carrito={carrito} 
+                                      onCarritoClick={() => setMostrarCarrito(true)}/>} >
         <Route index element={<Home filtro={filtroBusqueda} />}/>
         <Route path="/productos/:id" element={<ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito} />} />
         <Route path="/checkout" element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} />} />
@@ -33,6 +45,7 @@ function App() {
         <Route path="/productosFiltrados" element={<ProductsPage filtro={filtroBusqueda} />}/>
       </Route>
     </Routes>
+    </>
   );
 }
 
