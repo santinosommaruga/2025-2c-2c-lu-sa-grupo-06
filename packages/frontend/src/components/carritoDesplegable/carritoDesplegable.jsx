@@ -27,7 +27,7 @@ const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito, setCarr
     <div className={`cart-drawer ${visible ? "open" : ""}`}>
       <div className="cart-header">
         <h2>CARRITO DE COMPRAS</h2>
-        <button className="close-btn" onClick={onClose}>
+        <button aria-label="Cerrar carrito" className="close-btn" onClick={onClose}>
           ✕
         </button>
       </div>
@@ -52,7 +52,7 @@ const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito, setCarr
                     {formatCurrency(item.precio * (item.cantidad || 1))}
                   </p>
                 </div>
-                <button className="btn-remove" onClick={() => eliminarDelCarrito(item.id)}>
+                <button aria-label="Eliminar producto del carrito" className="btn-remove" onClick={() => eliminarDelCarrito(item.id)}>
                   ✕
                 </button>
               </div>
