@@ -77,7 +77,9 @@ const FormularioSignUp = () => {
                                 Crear
                             </button>
                             
-        
+                            <div className="volver">
+                                <a href="/">Volver al inicio</a>
+                    </div>
                         </form>
                     </div>
                 </div>

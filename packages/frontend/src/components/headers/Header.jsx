@@ -1,7 +1,7 @@
 import React from 'react';
 import './Header.css'; 
 import foto from './fotoPrincipal2.png';
-import { FaUser, FaShoppingCart } from 'react-icons/fa';
+import { FaUser, FaShoppingCart, FaPlus } from 'react-icons/fa';
 import Searchbar from './Searchbar.jsx';
 import { Link } from "react-router-dom";
 import { Outlet, useLocation } from "react-router";
@@ -21,6 +21,7 @@ const Header = ({ onSearch }) => {
                         <Link to="/">
                             <img src={foto} alt="Imagen Logo Tienda Sol" />
                         </Link>
+                        <p className="main-title">Tienda Sol</p>
                     </div>
                     
 
@@ -34,10 +35,13 @@ const Header = ({ onSearch }) => {
                     <div className="top-bar-right">
                         <a href="#"><i className="fa-solid fa-store"></i> Sucursales</a>
                         <a href="#"><i className="fa-regular fa-circle-question"></i> Contáctanos</a>
-                        <div className="carrito">
+                        <div className="nuevo" title="Publica un producto">
+                            <Link to ="/post"><FaPlus></FaPlus></Link>
+                        </div>
+                        <div className="carrito" title="Tu carrito">
                             <a href="#"><FaShoppingCart/></a>
                         </div>
-                        <div className="usuario">
+                        <div className="usuario" title="Iniciar sesión">
                             <Link to ="/login"><FaUser/></Link>
                         </div>
                     </div>
