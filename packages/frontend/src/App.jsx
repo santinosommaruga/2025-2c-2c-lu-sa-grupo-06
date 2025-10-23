@@ -64,6 +64,7 @@ function App() {
         onClose={() => setMostrarCarrito(false)}
         carrito={carrito}
         limpiarCarrito={limpiarCarrito}
+        setCarrito={setCarrito}
       />
     <Routes>
       <Route path="/" element={<Layout onSearch={setFiltroBusqueda} 

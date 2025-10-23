@@ -1,6 +1,7 @@
-import React from "react";
+import React, { act } from "react";
 import "./carritoDesplegable.css";
 import { useNavigate } from "react-router-dom";
+import { set } from "mongoose";
 
 const formatCurrency = (amount) =>
   new Intl.NumberFormat("es-AR", {
@@ -8,11 +9,17 @@ const formatCurrency = (amount) =>
     currency: "ARS",
   }).format(amount);
 
-const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito }) => {
+const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito, setCarrito }) => {
   const total = carrito.reduce(
     (acc, item) => acc + item.precio * (item.cantidad || 1),
     0
   );
+
+  const eliminarDelCarrito = (id) => {
+    const nuevoCarrito = carrito.filter((item) => item.id !== id);
+    limpiarCarrito();
+    setCarrito(nuevoCarrito);
+  };
 
   const navegar = useNavigate();
 
@@ -45,6 +52,9 @@ const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito }) => {
                     {formatCurrency(item.precio * (item.cantidad || 1))}
                   </p>
                 </div>
+                <button className="btn-remove" onClick={() => eliminarDelCarrito(item.id)}>
+                  ✕
+                </button>
               </div>
             ))}
 

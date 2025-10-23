@@ -11,7 +11,7 @@ const [searchText, setSearchText] = useState("");
     <div className="searchbar">
       <div className='search-container'>
         <TextField value={searchText} onChange={(e) => setSearchText(e.target.value)} fullWidth variant='standard' placeholder="¿Qué estás buscando?" className="search-input"></TextField>
-        <Button variant="outlined" onClick={() => filtrarProductos(searchText)} className='search-button'>
+        <Button aria-label='Buscar' variant="outlined" onClick={() => filtrarProductos(searchText)} className='search-button'>
           <FaSearch className='button-icon'/>
         </Button>
       </div>

@@ -18,7 +18,7 @@ const Header = ({ onSearch, onCarritoClick, carrito }) => {
         <header className="site-header">
             <div className="top-bar">
                 <div className="container">
-                    <div className="top-bar-left">
+                    <div className="top-bar-left" aria-hidden="true">
                         <Link to="/">
                             <img src={foto} alt="Imagen Logo Tienda Sol" />
                         </Link>
@@ -34,14 +34,14 @@ const Header = ({ onSearch, onCarritoClick, carrito }) => {
                     <div className="top-bar-right">
                         <a href="#"><i className="fa-solid fa-store"></i> Sucursales</a>
                         <a href="#"><i className="fa-regular fa-circle-question"></i> Contáctanos</a>
-                        <div className="nuevo" title="Publica un producto">
+                        <div className="nuevo" title="Publica un producto" aria-label='Publica un producto'>
                             <Link to ="/post"><FaPlus></FaPlus></Link>
                         </div>
-                        <div className="carrito" title="Tu carrito" onClick={onCarritoClick}>
+                        <div className="carrito" title="Tu carrito" aria-label='Tu carrito' onClick={onCarritoClick}>
                             <a href="#"><FaShoppingCart/></a>
                             {cantidadTotal > 0 && <span className="badge">{cantidadTotal}</span>}
                         </div>
-                        <div className="usuario" title="Iniciar sesión">
+                        <div className="usuario" title="Iniciar sesión" aria-label='Tu perfil'>
                             <Link to ="/login"><FaUser/></Link>
                         </div>
                     </div>
