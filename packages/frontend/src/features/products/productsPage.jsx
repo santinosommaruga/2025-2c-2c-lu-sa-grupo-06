@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import ProductoCard from '../../components/productoCard/productoCard'; 
 import './productsPage.css'; 
 import { obtenerProductos } from "../../services/productosService.js"; 
@@ -14,10 +14,10 @@ export default function ProductsPage() {
 
     const [filtrosSeleccionados, setFiltrosSeleccionados] = useState([]); 
 
-    const cargarProductos = async (pagina) => {
+    const cargarProductos = async (pagina, filtros) => {
         setCargando(true);
         try {
-            const productosCargados = await obtenerProductos(pagina);
+            const productosCargados = await obtenerProductos(pagina, filtros); 
             setProductos(productosCargados.data || []);
             setProductosCantidad(productosCargados.total || 0);
         } catch (error) {
@@ -29,38 +29,34 @@ export default function ProductsPage() {
     };
 
     const cargarCategorias = async () => {
-        const categoriasCargadas = await obtenerCategorias();
-        setCategorias(categoriasCargadas.data || []);
+        try {
+            const categoriasCargadas = await obtenerCategorias();
+            setCategorias(categoriasCargadas.data || []);
+        } catch (error) {
+             console.error("Error al cargar categorías en ProductsPage:", error);
+        }
     }
 
     useEffect(() => {
-        cargarProductos(paginaActual);
+        const filtrosParaBackend = {
+            categoria: filtrosSeleccionados, 
+        };
+        
+        cargarProductos(paginaActual, filtrosParaBackend);
         cargarCategorias();
-    }, [paginaActual]);
+    }, [paginaActual, filtrosSeleccionados]);
 
-    const categoriasDisponibles = useMemo(() => {
-        return [...new Set(productos.map(p => p.categoria).filter(Boolean))];
-    }, [productos]);
     
-    const handleFiltroChange = (categoria) => {
+    const handleFiltroChange = (nombreCategoria) => {
+        setPaginaActual(1);
         setFiltrosSeleccionados(prevFiltros => {
-            if (prevFiltros.includes(categoria)) {
-                return prevFiltros.filter(f => f !== categoria);
+            if (prevFiltros.includes(nombreCategoria)) {
+                return prevFiltros.filter(f => f !== nombreCategoria);
             } else {
-                return [...prevFiltros, categoria];
+                return [...prevFiltros, nombreCategoria];
             }
         });
     };
-
-    const productosFiltrados = useMemo(() => {
-        if (filtrosSeleccionados.length === 0) {
-            return productos;
-        }
-
-        return productos.filter(producto => 
-            filtrosSeleccionados.includes(producto.categoria)
-        );
-    }, [productos, filtrosSeleccionados]);
     
     const handlePageChange = (page) => {
         setPaginaActual(page);
@@ -81,12 +77,10 @@ export default function ProductsPage() {
         <div className="products-page-container">
             <div className="content-layout">
                 
-               
                 <aside className="filter-sidebar">
                     <h2>Filtros</h2>
                     <div className="filter-group">
                         <h3 className="filter-category-title">Categoría</h3>
-                        
                         
                         {categorias.map(categoria => (
                             <div key={categoria.id} className="filter-item">
@@ -111,25 +105,24 @@ export default function ProductsPage() {
                 
                 <main className="products-main-area">
                     
-                    {productosFiltrados.length > 0 ? (
+                    {productos.length > 0 ? (
                         <>
-                            <ProductoCard productos={productosFiltrados} />
+                            <ProductoCard productos={productos} />
                             
                             <br/>
                             
-                            
-                            {filtrosSeleccionados.length === 0 && (
-                                <Pagination
-                                    align="center"
-                                    current={paginaActual}
-                                    total={productosCantidad}
-                                    pageSize={10} 
-                                    onChange={handlePageChange}
-                                />
-                            )}
+                            <Pagination
+                                align="center"
+                                current={paginaActual}
+                                total={productosCantidad} 
+                                pageSize={10} 
+                                onChange={handlePageChange}
+                            />
                         </>
                     ) : (
-                        <p className="no-results">No se encontraron productos con los filtros seleccionados.</p>
+                        <p className="no-results">
+                            No se encontraron productos con los filtros seleccionados o en esta página.
+                        </p>
                     )}
                 </main>
             </div>
