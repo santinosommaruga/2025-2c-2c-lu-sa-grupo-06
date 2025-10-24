@@ -26,7 +26,7 @@ export class ProductoRepository{
     async buscarTodos(filtros = {}){
 //        return this.productos //ver lo de los filtros
         const filtrosArmados = this.construirFiltros(filtros)
-        return await this.model.find(filtrosArmados).populate('vendedor').populate('categorias');
+        return await this.model.find(filtrosArmados).populate('vendedor').populate('categorias', 'nombre');
     }
 
     async eliminar(id){

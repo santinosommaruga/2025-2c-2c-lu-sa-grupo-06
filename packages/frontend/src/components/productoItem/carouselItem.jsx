@@ -21,30 +21,35 @@ const formatCurrency = (amount, currencyCode) => {
   }
 };
 
-const CarouselItem = ({ producto }) => { // Abajo desestructuro el producto para mayor claridad
-  const { id, vendedor, nombreVendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos, activo} = producto;
+const CarouselItem = ({ producto }) => {
+  const { 
+    id, 
+    vendedor, 
+    titulo, 
+    descripcion, 
+    categorias, 
+    precio, 
+    moneda, 
+    stock, 
+    fotos, 
+    activo 
+  } = producto;
 
-
-  // Usamos la primera foto del array, o una imagen placeholder si no hay fotos.
   const imageUrl = fotos && fotos.length > 0 ? fotos[0] : PLACEHOLDER_IMAGE;
-
-  // Formateamos el precio
   const displayPrice = formatCurrency(precio, moneda);
 
-  // Unimos las categorías para mostrarlas
-  const displayCategories = categorias ? categorias.join(', ') : '';
+  // EXTRAE LOS NOMBRES de las categorías populadas
+  const displayCategories = categorias && categorias.length > 0 
+    ? categorias.map(categoria => categoria.nombre).join(', ')
+    : '';
 
-  return (
+      return (<>
     <div className="carousel-card">
       <div className="producto-card">
-          <img
-          src={imageUrl}
-          alt={titulo}
-          className="producto-image"
-          />
+        <img src={imageUrl} alt={titulo} className="producto-image" />
         <div className="producto-info">
           <h3 className="producto-name">{titulo}</h3>
-        
+          
           {displayCategories && (
             <p className="producto-categories">{displayCategories}</p>
           )}
@@ -64,8 +69,8 @@ const CarouselItem = ({ producto }) => { // Abajo desestructuro el producto para
         </div>
       </div>
     </div>
+    </>
   );
 };
-
 
 export default CarouselItem;
