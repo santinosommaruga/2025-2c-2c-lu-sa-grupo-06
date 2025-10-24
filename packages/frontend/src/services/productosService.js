@@ -7,13 +7,6 @@ export const getProductsSlowly = () => new Promise((resolve) => {
   }, 1000)
 })
 
-/*export async function obtenerProductos(pagina) {
-  const response = await fetch(`${BASE_URL}/productos?pagina=${pagina}`);
-  if (!response.ok) {
-    throw new Error('Error al obtener los productos');
-  }
-  return response.json();
-}*/
 
 export async function obtenerProductoPorId(id) {
   const response = await fetch(`${BASE_URL}/productos/${id}`);

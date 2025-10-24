@@ -6,7 +6,6 @@ import React, {useState, useEffect} from "react";
 import ProductoCard from "../../components/productoCard/productoCard.jsx";
 import './home.css'
 import { useParams } from "react-router-dom";
-import { fi } from "zod/locales";
 
 
 const Home = ({filtro}) => {

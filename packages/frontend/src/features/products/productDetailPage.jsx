@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 import { ButtonGroup, Button } from '@mui/material';
-import { productos } from '../../mockdata/productos.js'; 
 import { obtenerProductoPorId } from '../../services/productosService.js';
 import "./productDetailPage.css";
 import { set } from 'mongoose';

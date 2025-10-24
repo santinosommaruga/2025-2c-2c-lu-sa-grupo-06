@@ -1,5 +1,5 @@
 import React, { useState } from "react"; 
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { useEffect } from "react";
 import Layout from './features/layout/layout.jsx'; 
 import Home from './features/home/home.jsx';
@@ -32,7 +32,6 @@ function App() {
   const [mostrarCarrito, setMostrarCarrito] = useState(false);
 
   const actualizarCarrito = (productoAAgregar) => {
-    //setCarrito([...carrito, productoAAgregar]);
     const productoExistente = carrito.find(p => p.id === productoAAgregar.id);
 
     if (productoExistente) {    // Si existe, actualizamos la cantidad para que no agregue otro igual
@@ -71,13 +70,14 @@ function App() {
                                       carrito={carrito} 
                                       onCarritoClick={() => setMostrarCarrito(true)}/>} >
         <Route index element={<Home filtro={filtroBusqueda} />}/>
-        <Route path="/productos/:id" element={<ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito} />} />
+        <Route path="/productos" element={<Home filtro={filtroBusqueda} />}/>
+        <Route path="/productosFiltrados" element={<ProductsPage filtro={filtroBusqueda} />}/>
+        <Route path="/productos/:categoria" element={<Home filtro={filtroBusqueda}/>} />
+        <Route path="/producto/:id" element={<ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito} />} />
         <Route path="/checkout" element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} />} />
         <Route path="/post" element={<Post/>}/>
         <Route path="/login" element={<Login/>}/>
         <Route path="/signup" element={<SignUp/>}/>
-        <Route path="/productosFiltrados" element={<ProductsPage filtro={filtroBusqueda} />}/>
-        <Route path="/productos/:categoria" element={<Home filtro={filtroBusqueda}/>} />
       </Route>
     </Routes>
     </>

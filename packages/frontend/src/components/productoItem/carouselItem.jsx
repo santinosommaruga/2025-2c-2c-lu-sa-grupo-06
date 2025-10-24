@@ -61,7 +61,7 @@ const CarouselItem = ({ producto }) => {
 
           <div className="ver-detalles-container">
             <span className="ver-detalles">
-              <Link to={`/productos/${id}`} className="link-no-style">
+              <Link to={`/producto/${id}`} className="link-no-style">
                 Ver Detalles
               </Link>
             </span>
