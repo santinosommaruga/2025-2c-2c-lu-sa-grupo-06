@@ -3,13 +3,15 @@ import ProductoCard from '../../components/productoCard/productoCard';
 import './productsPage.css'; 
 import { obtenerProductos } from "../../services/productosService.js"; 
 import { Flex, Skeleton, Pagination } from 'antd';
+import { obtenerCategorias } from '../../services/categoriasService.js';
 
 export default function ProductsPage() {
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [productosCantidad, setProductosCantidad] = useState(0);
     const [paginaActual, setPaginaActual] = useState(1);
-    
+    const [categorias, setCategorias] = useState([]);
+
     const [filtrosSeleccionados, setFiltrosSeleccionados] = useState([]); 
 
     const cargarProductos = async (pagina) => {
@@ -26,10 +28,15 @@ export default function ProductsPage() {
         }
     };
 
+    const cargarCategorias = async () => {
+        const categoriasCargadas = await obtenerCategorias();
+        setCategorias(categoriasCargadas.data || []);
+    }
+
     useEffect(() => {
         cargarProductos(paginaActual);
+        cargarCategorias();
     }, [paginaActual]);
-
 
     const categoriasDisponibles = useMemo(() => {
         return [...new Set(productos.map(p => p.categoria).filter(Boolean))];
@@ -81,21 +88,21 @@ export default function ProductsPage() {
                         <h3 className="filter-category-title">Categoría</h3>
                         
                         
-                        {categoriasDisponibles.map(categoria => (
-                            <div key={categoria} className="filter-item">
+                        {categorias.map(categoria => (
+                            <div key={categoria.id} className="filter-item">
                                 <label>
                                     <input
                                         type="checkbox"
-                                        value={categoria}
-                                        checked={filtrosSeleccionados.includes(categoria)}
-                                        onChange={() => handleFiltroChange(categoria)}
+                                        value={categoria.nombre}
+                                        checked={filtrosSeleccionados.includes(categoria.nombre)}
+                                        onChange={() => handleFiltroChange(categoria.nombre)}
                                     />
-                                    {categoria}
+                                    {categoria.nombre}
                                 </label>
                             </div>
                         ))}
                         
-                        {categoriasDisponibles.length === 0 && (
+                        {categorias.length === 0 && (
                             <p>No hay categorías disponibles.</p>
                         )}
                     </div>

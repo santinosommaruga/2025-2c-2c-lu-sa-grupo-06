@@ -58,6 +58,7 @@
     }
 
     .filter-sidebar {
+        position: static;
         border-right: 1px solid #ddd;
         border-bottom: 1px solid #ddd;
         margin-bottom: 20px;
