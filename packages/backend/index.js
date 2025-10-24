@@ -8,12 +8,14 @@ import routes from "./server/routes/routes.js"
 import { UsuarioService } from "./server/services/UsuarioService.js";
 import { PedidoController } from "./server/controllers/PedidoController.js";
 import { PedidoService } from "./server/services/PedidoService.js";
+import { CategoriaService } from "./server/services/CategoriaService.js";
 import { PedidoRepository } from "./server/models/repositories/PedidoRepository.js";
 import { ProductoRepository } from "./server/models/repositories/ProductoRepository.js";
 import { ProductoService } from "./server/services/ProductoService.js";
 import { ProductoController } from "./server/controllers/ProductoController.js";
 import { NotificacionRepository } from "./server/models/repositories/NotificacionRepository.js";
 import { NotificacionController } from "./server/controllers/NotificacionController.js";
+import { CategoriaController } from "./server/controllers/CategoriaController.js";
 import { Notificacion } from "./server/models/entities/Notificacion/notificacion.js";
 import { NotificacionService } from "./server/services/NotificacionService.js";
 import { FactoryNotificacion } from "./server/models/entities/Notificacion/factoryNotificacion.js";
@@ -59,15 +61,18 @@ const usuarioService = new UsuarioService(usuarioRepository)
 const productoService = new ProductoService(productoRepository, usuarioService)
 const notificacionService = new NotificacionService(notificacionRepository, factoryNotificacion)
 const pedidoService = new PedidoService(pedidoRepository, notificacionService, usuarioService, productoService)
+const categoriaService = new CategoriaService(categoriaRepository)
 
 
 const productoController = new ProductoController(productoService)
 const notificacionController = new NotificacionController(notificacionService)
 const pedidosController = new PedidoController(pedidoService)
+const categoriasController = new CategoriaController(categoriaService)
 
 server.setController(ProductoController, productoController)
 server.setController(PedidoController, pedidosController)
 server.setController(NotificacionController, notificacionController)
+server.setController(CategoriaController, categoriasController)
 
 routes.forEach(route => server.addRoute(route))
 server.configureRoutes();

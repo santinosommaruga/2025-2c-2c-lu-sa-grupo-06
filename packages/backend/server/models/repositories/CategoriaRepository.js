@@ -10,4 +10,8 @@ export class CategoriaRepository {
         const categoria = new this.model(categoriaData)
         return await categoria.save()
     }
+
+    async findAll() {
+        return await this.model.find()
+    }
 }
