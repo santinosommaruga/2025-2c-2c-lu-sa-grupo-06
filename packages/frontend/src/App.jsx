@@ -77,6 +77,7 @@ function App() {
         <Route path="/login" element={<Login/>}/>
         <Route path="/signup" element={<SignUp/>}/>
         <Route path="/productosFiltrados" element={<ProductsPage filtro={filtroBusqueda} />}/>
+        <Route path="/productos/:categoria" element={<Home filtro={filtroBusqueda}/>} />
       </Route>
     </Routes>
     </>

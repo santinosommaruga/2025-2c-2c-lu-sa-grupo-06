@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { CategoriaService } from "../services/CategoriaService.js";
 import express from "express";
+import { id } from "zod/locales";
 
 export class CategoriaController{
     constructor(CategoriaService){
@@ -10,6 +11,7 @@ export class CategoriaController{
     async obtenerCategorias(req, res) {
         const categorias = await this.CategoriaService.obtenerCategorias();
         res.status(200).json({ data: categorias.map(categoria => ({
+            id: categoria.id,
             nombre: categoria.nombre
         }))});
     }

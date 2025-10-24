@@ -5,46 +5,48 @@ import { Flex, Skeleton, Pagination } from 'antd';
 import React, {useState, useEffect} from "react";
 import ProductoCard from "../../components/productoCard/productoCard.jsx";
 import './home.css'
+import { useParams } from "react-router-dom";
+import { fi } from "zod/locales";
 
 
 const Home = ({filtro}) => {
+    const { categoria } = useParams();
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [paginaActual, setPaginaActual] = useState(1);
     const [productosCantidad, setProductosCantidad] = useState(0);
 
-    const cargarProductos = async () => {
+    const cargarProductos = async (paginaActual, filtros) => {
       setCargando(true);
-      const productosCargados = await obtenerProductos(paginaActual);
-      setProductos(productosCargados.data);
-      setProductosCantidad(productosCargados.total); //Obtengo la cantidad de productos que hay en la bdd
+      const productosCargados = await obtenerProductos(paginaActual, filtros);
+      setProductos(productosCargados.data || []);
+      setProductosCantidad(productosCargados.total || 0 ); //Obtengo la cantidad de productos que hay en la bdd
     }
 
     // Para que cuando se monte el componente los cargue
     useEffect(() => {
       try {
-        cargarProductos(paginaActual);
+        const filtrosParaBackend = {
+            search: filtro ? filtro.toLowerCase().trim() : null,
+            categoria: categoria // 'categoria' ya viene de useParams
+        };
+        if (paginaActual !== 1) {
+             setPaginaActual(1);
+        }
+        cargarProductos(paginaActual, filtrosParaBackend);
       } catch (error) {
         console.error("Error al cargar productos:", error);
       }
       finally {
         setCargando(false);
       }
-    }, [paginaActual])
+    }, [paginaActual, filtro, categoria]); // Vuelve a cargar los productos si cambia la página actual o el filtro o la categoría
+
 
     const handlePageChange = (page) => {
       setPaginaActual(page);
     }
 
-    let productosFiltrados = productos; // Por defecto son todos
-    const filtroLowerCase = filtro ? filtro.toLowerCase().trim() : "";
-
-    if (filtroLowerCase !== "") {
-        productosFiltrados = productos.filter(producto =>
-            (producto.categoria && producto.categoria.toLowerCase().includes(filtroLowerCase)) ||
-            (producto.titulo && producto.titulo.toLowerCase().includes(filtroLowerCase))
-        );
-    }
 
     if (cargando) {
       return (
@@ -60,30 +62,32 @@ const Home = ({filtro}) => {
 
     return (
       <>
-      {( productos.length !== productosFiltrados.length && filtro != null ? (
-        <div>
-          <ProductoCard productos={productosFiltrados} />
-        </div>
-      ): (
-        <>
-          <div>
-            <ProductoCarousel productos={productosFiltrados} />
+        {productos.length > 0 ? (
+          <>
+            {!filtro && !categoria && (
+              <div>
+                <ProductoCarousel productos={productos} />
+              </div>
+            )}
+            
+            <div>
+              <ProductoCard productos={productos} />
+            </div>
+          </>
+        ) : (
+          <div className="no-products-message">
+            <p>No se encontraron productos para tu búsqueda.</p>
           </div>
-          <div>
-            <ProductoCard productos={productosFiltrados} />
-          </div>
-        </>
-      ))}
+        )}
 
-      <br/>
-
-      <Pagination
-        align="center"
-        current={paginaActual}
-        total={productosCantidad}
-        pageSize={10}
-        onChange={handlePageChange}
-      />
+        <br/>
+        <Pagination
+          align="center"
+          current={paginaActual}
+          total={productosCantidad}
+          pageSize={10} 
+          onChange={handlePageChange}
+        />
       </>
     )
 };

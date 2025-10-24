@@ -1,7 +1,7 @@
 import { Producto } from "../entities/Producto/producto.js";
 import { ProductoModel} from "../schemas/ProductoSchema.js";
 import mongoose from 'mongoose';
-
+import { CategoriaModel } from "../schemas/CategoriaSchema.js";
 
 export class ProductoRepository{
     
@@ -25,8 +25,8 @@ export class ProductoRepository{
 
     async buscarTodos(filtros = {}){
 //        return this.productos //ver lo de los filtros
-        const filtrosArmados = this.construirFiltros(filtros)
-        return await this.model.find(filtrosArmados).populate('vendedor').populate('categorias', 'nombre');
+        const filtrosArmados = await this.construirFiltros(filtros)
+        return await this.model.find(filtrosArmados).populate('vendedor').populate('categorias');
     }
 
     async eliminar(id){
@@ -35,7 +35,7 @@ export class ProductoRepository{
 
     async buscarPorPagina(numeroPagina, elementosXPagina, filtros, ordenamiento){
         const offset = (numeroPagina - 1) * elementosXPagina;
-        const filtrosArmados = this.construirFiltros(filtros)
+        const filtrosArmados = await this.construirFiltros(filtros)
         const ordenArmado = this.construirOrden(ordenamiento)
         return await this.model
         .find(filtrosArmados)
@@ -48,40 +48,27 @@ export class ProductoRepository{
     }  
 
     async contarTodos(filtros){
-        const filtrosArmados = this.construirFiltros(filtros)
+        const filtrosArmados = await this.construirFiltros(filtros)
         return await this.model.countDocuments(filtrosArmados);
     }
 
-    construirFiltros(filtros){
+    async construirFiltros(filtros){
 
         const filtrosArmados = {};
-        //Filtro por titulo
+        
         if (filtros.titulo) {
-            filtrosArmados.titulo = { 
-                $regex: filtros.titulo, 
-                $options: 'i'       //con el $options: 'i' no distingue entre mayucular y minusculas 
-            };
+            filtrosArmados.titulo = { $regex: filtros.titulo, $options: 'i' };
         }
-            
-        //Filtro por categoría
+                
+        // --- Filtro por Categoría (Nombre) ---
         if (filtros.categoria) {
-            if (mongoose.Types.ObjectId.isValid(filtros.categoria)) {
-            filtrosArmados.categorias = { 
-                    $in: [new mongoose.Types.ObjectId(filtros.categoria)] 
-                };
+            const regex = new RegExp(filtros.categoria, 'i');
+            const categoriaDoc = await CategoriaModel.findOne({ nombre: regex });
+            if (categoriaDoc) {
+                filtrosArmados.categorias = categoriaDoc._id;
             } else {
-                return res.status(400).json({ 
-                error: 'ID de categoria no válido' 
-                });
+                filtrosArmados.categorias = new mongoose.Types.ObjectId(); 
             }
-        }
-            
-        //Filtro por descripción
-        if (filtros.descripcion) {
-            filtrosArmados.descripcion = {
-                $regex: filtros.descripcion,
-                 $options: 'i'
-            };
         }
 
         if (filtros.min_price !== undefined || filtros.max_price !== undefined) {

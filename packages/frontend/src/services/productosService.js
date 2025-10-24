@@ -7,13 +7,13 @@ export const getProductsSlowly = () => new Promise((resolve) => {
   }, 1000)
 })
 
-export async function obtenerProductos(pagina) {
+/*export async function obtenerProductos(pagina) {
   const response = await fetch(`${BASE_URL}/productos?pagina=${pagina}`);
   if (!response.ok) {
     throw new Error('Error al obtener los productos');
   }
   return response.json();
-}
+}*/
 
 export async function obtenerProductoPorId(id) {
   const response = await fetch(`${BASE_URL}/productos/${id}`);
@@ -22,3 +22,26 @@ export async function obtenerProductoPorId(id) {
   }
   return response.json();
 }
+
+
+export const obtenerProductos = async (pagina, filtros = {}) => {
+    
+    const params = new URLSearchParams();
+    params.append('pagina', pagina);
+
+    // Añadimos la categoría SI EXISTE
+    if (filtros.categoria) {
+      params.append('categoria', filtros.categoria);
+    }
+
+    // Añadimos el término de búsqueda SI EXISTE
+    if (filtros.search && filtros.search.trim() !== '') {
+      params.append('categoria', filtros.search.trim());
+    }
+
+    // Esto crea URLs como:
+    // /api/productos?pagina=1
+    // /api/productos?pagina=1&categoria=remeras
+    const response = await fetch (`${BASE_URL}/productos?${params.toString()}`);
+    return await response.json();
+};

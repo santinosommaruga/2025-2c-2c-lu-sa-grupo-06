@@ -1,14 +1,52 @@
 import React, { useState } from 'react';
-
+import { useEffect } from 'react';
+import { obtenerCategorias } from '../../services/categoriasService.js';
+import { Link } from 'react-router-dom';
 
 import './Navbar.css'; 
 
 const Navbar = () => {
     const [menuAbierto, setMenuAbierto] = useState(false);
+    const [categorias, setCategorias] = useState([]);
 
     const toggleMenu = () => {
         setMenuAbierto(!menuAbierto);
     };
+
+    const cargarCategorias = async () => {
+        const categoriasCargadas = await obtenerCategorias();
+        setCategorias(categoriasCargadas.data);
+    }
+
+    useEffect(() => {
+        try {
+            cargarCategorias();
+        } catch (error) {
+            console.error("Error al cargar categorías:", error);
+        }
+        }, [])
+
+
+
+    const MenuItem = ({ categoria }) => {
+    const hasSubmenu = categoria.subcategorias && categoria.subcategorias.length > 0; // Tiene subcategorias?
+
+    const nombreCategoria = categoria.nombre.toLowerCase();
+
+    return (
+        <li className={hasSubmenu ? 'has-dropdown' : ''}>
+            <Link to={`/productos/${nombreCategoria}`}>{categoria.nombre}</Link>
+
+            {hasSubmenu && (
+                <ul className="submenu">
+                    {categoria.subcategorias.map(subItem => (
+                        <MenuItem key={subItem.id} categoria={subItem} />
+                    ))}
+                </ul>
+            )}
+        </li>
+    );
+};
 
     return (
         <nav className="main-nav">
