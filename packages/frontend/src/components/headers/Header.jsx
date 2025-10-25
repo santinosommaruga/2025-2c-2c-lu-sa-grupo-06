@@ -1,18 +1,18 @@
 import React from 'react';
 import './Header.css'; 
 import foto from './fotoPrincipal2.png';
-import { FaUser, FaShoppingCart, FaPlus } from 'react-icons/fa';
+import { FaUser, FaShoppingCart, FaBell, FaPlus } from 'react-icons/fa';
 import Searchbar from './Searchbar.jsx';
 import { Link } from "react-router-dom";
 import { Outlet, useLocation } from "react-router";
 
 
-const Header = ({ onSearch, onCarritoClick, carrito }) => {
+const Header = ({ onSearch, onCarritoClick, carrito, onNotificacionesClick, numNotificacionesNoLeidas = 0 }) => {
     const location = useLocation(); 
     const pathsToHide = ['/login', '/signup']; 
     const hideSearchbar = pathsToHide.includes(location.pathname);
     const cantidadTotal = carrito.reduce((acc, item) => acc + (item.cantidad || 1), 0);
-
+    
     return (
         <>
         <header className="site-header">
@@ -36,6 +36,13 @@ const Header = ({ onSearch, onCarritoClick, carrito }) => {
                         <a href="#"><i className="fa-regular fa-circle-question"></i> Contáctanos</a>
                         <div className="nuevo" title="Publica un producto" aria-label='Publica un producto'>
                             <Link to ="/post"><FaPlus></FaPlus></Link>
+                        </div>
+                        <div className="notificaciones" title="Notificaciones" aria-label= "Tus notificaciones" onClick={onNotificacionesClick}>
+                            <a href="#"><FaBell/></a>
+                                {numNotificacionesNoLeidas > 0 && 
+                                    <span className="badge">{numNotificacionesNoLeidas}</span>
+                                }
+                            
                         </div>
                         <div className="carrito" title="Tu carrito" aria-label='Tu carrito' onClick={onCarritoClick}>
                             <a href="#"><FaShoppingCart/></a>

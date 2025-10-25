@@ -10,6 +10,7 @@ import SignUp from "./components/formularios/formularioSignUp.jsx";
 import ProductsPage from "./features/products/productsPage.jsx";
 import Post from "./features/post/post.jsx";
 import CarritoDesplegable from "./components/carritoDesplegable/carritoDesplegable.jsx";
+import NotificacionesDesplegable from "./components/notificacionesDesplegable/notificacionesDesplegable.jsx";
 
 
 const obtenerCarritoInicial = () => {
@@ -30,6 +31,9 @@ function App() {
   const [filtroBusqueda, setFiltroBusqueda] = useState('');
   const [carrito, setCarrito] = useState(obtenerCarritoInicial);
   const [mostrarCarrito, setMostrarCarrito] = useState(false);
+  const [mostrarNotificaciones, setMostrarNotificaciones] = useState(false);
+  const[numNotificacionesNoLeidas, setNumNotificacionesNoLeidas] = useState(0);
+
 
   const actualizarCarrito = (productoAAgregar) => {
     const productoExistente = carrito.find(p => p.id === productoAAgregar.id);
@@ -57,7 +61,11 @@ function App() {
 
   return (
     <>
-    
+      <NotificacionesDesplegable
+        visible={mostrarNotificaciones}
+        onClose={()=> setMostrarNotificaciones(false)}
+        onUpdateBadge={setNumNotificacionesNoLeidas}
+      />
       <CarritoDesplegable
         visible={mostrarCarrito}
         onClose={() => setMostrarCarrito(false)}
@@ -68,7 +76,10 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout onSearch={setFiltroBusqueda} 
                                       carrito={carrito} 
-                                      onCarritoClick={() => setMostrarCarrito(true)}/>} >
+                                      onCarritoClick={() => setMostrarCarrito(true)}
+                                      onNotificacionesClick={()=> setMostrarNotificaciones(true)}
+                                      numNotificacionesNoLeidas={numNotificacionesNoLeidas}
+                                      />} >
         <Route index element={<Home filtro={filtroBusqueda} />}/>
         <Route path="/productos" element={<Home filtro={filtroBusqueda} />}/>
         <Route path="/productosFiltrados" element={<ProductsPage filtro={filtroBusqueda} />}/>

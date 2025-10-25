@@ -1,0 +1,3 @@
+const notificaciones= [];
+
+export { notificaciones };

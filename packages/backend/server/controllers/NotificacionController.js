@@ -8,15 +8,17 @@ export class NotificacionController{
     
     async obtenerNotificaciones(req, res) {
         const idUsuario = req.params.id
-        const boolLeidas = marcarComoLeidaSchema.safeParse(req.query)
-        if (!boolLeidas.success) {
-            return res.status(400).json({ errores: boolLeidas.error.errors })
+        const validacionLeidas = marcarComoLeidaSchema.safeParse(req.query)
+        if (!validacionLeidas.success) {
+            return res.status(400).json({ errores: boolLeidas.error.errors }) //en caso de error de formato
         }
 
-        const notificaciones = await this.NotificacionService.obtenerNotificacionesDeUsuario(idUsuario, boolLeidas.data.leidas)
+        const boolLeidas = validacionLeidas.data.leidas;
+
+        const notificaciones = await this.NotificacionService.obtenerNotificacionesDeUsuario(idUsuario, boolLeidas)
         
         if(notificaciones){
-            res.status(201).json({
+            res.status(200).json({
                 data: notificaciones.map(notificacion => ({
                     id: notificacion.id,
                     usuario: notificacion.usuarioDestino.id,
@@ -54,5 +56,5 @@ export class NotificacionController{
 }
 
 const marcarComoLeidaSchema = z.object({
-    leidas: z.string().transform((val) => val === "true")
+    leidas: z.string().transform((val) => val === "true").optional()
 });

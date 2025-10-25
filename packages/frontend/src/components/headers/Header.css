@@ -81,6 +81,18 @@ a {
   color: var(--secondary-color);
 }
 
+.notificaciones a{
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.notificaciones a:hover {
+  color: var(--secondary-color);
+}
 .carrito a{
     color: white;
     display: flex;
