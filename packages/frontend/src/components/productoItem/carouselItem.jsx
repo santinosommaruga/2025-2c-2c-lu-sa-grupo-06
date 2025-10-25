@@ -1,5 +1,6 @@
 import "./carouselItem.css";
 import { Link } from "react-router-dom";   
+import { useNavigate } from "react-router-dom";
 
 import React from 'react';
 
@@ -35,6 +36,8 @@ const CarouselItem = ({ producto }) => {
     activo 
   } = producto;
 
+  const navigate = useNavigate();
+
   const imageUrl = fotos && fotos.length > 0 ? fotos[0] : PLACEHOLDER_IMAGE;
   const displayPrice = formatCurrency(precio, moneda);
 
@@ -46,9 +49,7 @@ const CarouselItem = ({ producto }) => {
       return (<>
     <div className="carousel-card">
       <div className="producto-card">
-        <Link to={`/producto/${id}`}>
-          <img src={imageUrl} alt={titulo} className="producto-image" />
-        </Link>
+            <img src={imageUrl} alt={titulo} className="producto-image" onClick={() => navigate(`/producto/${id}`)}/>
         <div className="producto-info">
           <h3 className="producto-name">{titulo}</h3>
           
