@@ -40,7 +40,8 @@ const Layout = ({onSearch, carrito, onCarritoClick, carritoVisible, onCarritoClo
         <div className="app-content" >
           <Outlet />
         </div>
-        
+        <br />
+        <br />
         <Footer />
 
       </div>

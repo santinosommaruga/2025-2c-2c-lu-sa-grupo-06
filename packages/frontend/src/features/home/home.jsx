@@ -14,6 +14,7 @@ const Home = ({filtro}) => {
     const [cargando, setCargando] = useState(true);
     const [paginaActual, setPaginaActual] = useState(1);
     const [productosCantidad, setProductosCantidad] = useState(0);
+    const [mostrarCarousel, setMostrarCarousel] = useState(true);
 
     const cargarProductos = async (paginaActual, filtros) => {
       setCargando(true);
@@ -22,29 +23,33 @@ const Home = ({filtro}) => {
       setProductosCantidad(productosCargados.total || 0 ); //Obtengo la cantidad de productos que hay en la bdd
     }
 
-    // Para que cuando se monte el componente los cargue
-    useEffect(() => {
-      try {
-        const filtrosParaBackend = {
-            search: filtro ? filtro.toLowerCase().trim() : null,
-            categoria: categoria // 'categoria' ya viene de useParams
-        };
-        if (paginaActual !== 1) {
-             setPaginaActual(1);
-        }
-        cargarProductos(paginaActual, filtrosParaBackend);
-      } catch (error) {
-        console.error("Error al cargar productos:", error);
-      }
-      finally {
-        setCargando(false);
-      }
-    }, [paginaActual, filtro, categoria]); // Vuelve a cargar los productos si cambia la página actual o el filtro o la categoría
-
 
     const handlePageChange = (page) => {
+      
+      setMostrarCarousel(page === 1); // Setea 'true' solo si page es 1, 'false' para cualquier otra pagina
       setPaginaActual(page);
     }
+
+
+    useEffect(() => {
+        try{
+            const filtrosParaBackend = {
+                search: filtro ? filtro.toLowerCase().trim() : null,
+                categoria: categoria
+            };
+            cargarProductos(paginaActual, filtrosParaBackend);
+        } catch (error) {
+            console.error("Error al cargar productos:", error);
+        } finally {
+            setCargando(false);
+        }
+    }, [paginaActual, filtro, categoria]); // Vuelve a cargar si CUALQUIERA de estos cambia.
+
+
+    useEffect(() => {
+        setPaginaActual(1); 
+        setMostrarCarousel(true); // Vuelve a mostrarlo al resetear
+    }, [filtro, categoria]);   // Si cambia el filtro o la categoría, volvemos a la página 1
 
 
     if (cargando) {
@@ -63,7 +68,7 @@ const Home = ({filtro}) => {
       <>
         {productos.length > 0 ? (
           <>
-            {!filtro && !categoria && (
+            {!filtro && !categoria && mostrarCarousel && (
               <div>
                 <ProductoCarousel productos={productos} />
               </div>
