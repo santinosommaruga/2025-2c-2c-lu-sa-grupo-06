@@ -99,7 +99,7 @@
 .producto-precio {
   font-size: 2rem;
   font-weight: 700;
-  color: #d9534f; /* Un color para destacar el precio */
+  color: var(--third-color); /* Un color para destacar el precio */
 }
 
 .price-details {
@@ -113,12 +113,57 @@
 }
 
 .stock-disponible {
-  color: #4cae4c; /* Verde */
+  color: #5659AC;
 }
 
 .stock-agotado {
   color: #d9534f; /* Rojo */
 }
+
+.bm-producto {
+    
+    display: flex;
+    gap: 15px;
+    margin-top: 5rem; 
+    margin-bottom: 0;   
+    padding-bottom: 0;  
+    border-bottom: none; 
+}
+
+.modificar-producto-btn,
+.eliminar-producto-btn {
+    flex-grow: 1; /* Permite que los botones ocupen el mismo ancho disponible */
+    padding: 10px 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    text-align: center;
+}
+
+.modificar-producto-btn {
+    background-color: #28a745; 
+    color: white;
+    border: 1px solid #28a745;
+}
+
+.modificar-producto-btn:hover {
+    background-color: #1e7e34;
+    transform: translateY(-1px);
+}
+
+.eliminar-producto-btn {
+    background-color: #dc3545; 
+    color: white;
+    border: 1px solid #dc3545;
+}
+
+.eliminar-producto-btn:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
 
 .agregar-container {
   margin-top: 2rem;
