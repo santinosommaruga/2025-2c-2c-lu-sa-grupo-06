@@ -133,16 +133,17 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
 
           <div className="producto-stock-section">
             {stockDisponible ? (
-              <div className="stock-disponible">Stock: {stock} unidades</div>
+              <></>
             ) : (
               <div className="stock-agotado">AGOTADO</div>
             )}
-            <div className="bm-producto"> 
-                <button className="modificar-producto-btn">Modificar producto</button>
-                <button className="eliminar-producto-btn">Eliminar producto</button>
-            </div> 
             {/* habria que incluir una validacion que aparezca esto si el vendedor del producto es el mismo del que accede */}
           </div>
+
+          <div className="bm-producto"> 
+              <button className="modificar-producto-btn">Modificar producto</button>
+              <button className="eliminar-producto-btn">Eliminar producto</button>
+          </div> 
           
         </div>
       </div>

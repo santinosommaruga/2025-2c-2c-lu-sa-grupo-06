@@ -121,15 +121,14 @@
 }
 
 .bm-producto {
-    
-    display: flex;
-    gap: 15px;
-    margin-top: 5rem; 
-    margin-bottom: 0;   
-    padding-bottom: 0;  
-    border-bottom: none; 
+  display: flex;
+  gap: 15px;
+  margin-top: auto; 
+  padding: 1rem; 
+  margin-bottom: 0;   
+  padding-bottom: 0;   
+  border-bottom: none; 
 }
-
 .modificar-producto-btn,
 .eliminar-producto-btn {
     flex-grow: 1; /* Permite que los botones ocupen el mismo ancho disponible */
@@ -175,7 +174,7 @@
 }
 
 .agregar-carrito-btn {
-  background-color: #007bff; /* Color primario */
+  background-color: #070158; /* Color primario */
   color: white;
   border: none;
   padding: 12px 24px;
@@ -187,7 +186,7 @@
 }
 
 .agregar-carrito-btn:hover {
-  background-color: #0056b3;
+  background-color: var(--primary-color);
 }
 
 .agregar-carrito-btn:disabled {

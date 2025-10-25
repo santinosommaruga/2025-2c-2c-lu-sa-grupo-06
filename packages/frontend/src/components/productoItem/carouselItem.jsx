@@ -46,7 +46,9 @@ const CarouselItem = ({ producto }) => {
       return (<>
     <div className="carousel-card">
       <div className="producto-card">
-        <img src={imageUrl} alt={titulo} className="producto-image" />
+        <Link to={`/producto/${id}`}>
+          <img src={imageUrl} alt={titulo} className="producto-image" />
+        </Link>
         <div className="producto-info">
           <h3 className="producto-name">{titulo}</h3>
           
@@ -55,7 +57,6 @@ const CarouselItem = ({ producto }) => {
           )}
 
           <div className="producto-details">
-            <span className="producto-stock">Stock: {stock}</span>
             <span className="producto-price">{displayPrice}</span>
           </div>
 
