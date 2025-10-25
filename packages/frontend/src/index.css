@@ -1,3 +1,21 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  background-color: white;
+}
+
+
+
+html, body, #root {
+  height: 100%;
+}
+
 
 code {
   font-family:
@@ -11,6 +29,3 @@ code {
   --fourth-color: #131724; 
 }
 
-body{
-  background-color: white;
-}

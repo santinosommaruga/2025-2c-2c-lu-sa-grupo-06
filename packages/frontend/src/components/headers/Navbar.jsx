@@ -14,7 +14,7 @@ const MenuItem = ({ categoria }) => {
 
     return (
         <li className={hasSubmenu ? 'has-dropdown' : ''}>
-            <Link to={`/productos/${nombreCategoria}`}>{categoria.nombre}</Link>
+            <Link to={`/productosFiltrados/${nombreCategoria}`}>{categoria.nombre}</Link>
 
             {hasSubmenu && (
                 <ul className="submenu">

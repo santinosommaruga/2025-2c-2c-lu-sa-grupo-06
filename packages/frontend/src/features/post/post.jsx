@@ -1,13 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import "./post.css";
+import { obtenerCategorias } from '../../services/categoriasService.js';
 
 // Componente principal de la aplicación
 const App = () => {
-    // Estado para gestionar el mensaje de éxito o error tras el envío
     const [message, setMessage] = useState(null);
 
     // Estilo para el asterisco rojo de campos obligatorios
-    // Esto es un componente JSX que usa clases de Tailwind, manteniendo el estilo fuera de las props de elemento.
     const requiredAsterisk = <span className="asterisk">*</span>;
 
     // Función que simula el envío del formulario
@@ -40,6 +39,21 @@ const App = () => {
             }
         }, 100);
     };
+
+    const [categorias, setCategorias] = useState([]);
+
+    const cargarCategorias = async () => {
+        const categoriasCargadas = await obtenerCategorias();
+        setCategorias(categoriasCargadas.data || []);
+    };
+
+    useEffect(() => {
+        try {
+            cargarCategorias();
+        } catch (error) {
+            console.error("Error al cargar categorías:", error);
+        }
+        }, [])
 
     return (
         <div className="main-container"> 
@@ -89,10 +103,16 @@ const App = () => {
                             className="input-categoria"
                         >
                             <option value="">Selecciona una Categoría (opcional)</option>
-                            <option value="electronica">Electrónica</option>
-                            <option value="ropa">Ropa</option>
-                        </select>
-                    </div>
+        
+                            {/* Aquí generamos las opciones dinámicamente */}
+                            {categorias.map((categoria) => (
+                                <option key={categoria._id} value={categoria._id}>
+                                    {categoria.nombre}
+                                </option>
+        ))}
+        
+    </select>
+</div>
 
                     <div className="precio-moneda">
                         <div>

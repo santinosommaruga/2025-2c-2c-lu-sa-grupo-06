@@ -1,16 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect} from 'react';
 import ProductoCard from '../../components/productoCard/productoCard'; 
 import './productsPage.css'; 
 import { obtenerProductos } from "../../services/productosService.js"; 
 import { Flex, Skeleton, Pagination } from 'antd';
 import { obtenerCategorias } from '../../services/categoriasService.js';
+import { Link, useParams, useNavigate } from "react-router-dom";
 
-export default function ProductsPage() {
+export default function ProductsPage( ) {
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [productosCantidad, setProductosCantidad] = useState(0);
     const [paginaActual, setPaginaActual] = useState(1);
     const [categorias, setCategorias] = useState([]);
+
+    const { categoria } = useParams();
+    const navigate = useNavigate();
 
     const [filtrosSeleccionados, setFiltrosSeleccionados] = useState([]); 
 
@@ -37,25 +41,54 @@ export default function ProductsPage() {
         }
     }
 
+
+
     useEffect(() => {
+        cargarCategorias();
+    }, []);
+
+
+    useEffect(() => { //EFFECT 2
+        // Solo actúa si tenemos una categoría en la URL y la lista de categorías ya cargó
+        if (categoria && categorias.length > 0) {
+            const categoriaEncontrada = categorias.find(c => c.nombre.toLowerCase() === categoria.toLowerCase());
+            
+            if (categoriaEncontrada) {
+                if (!filtrosSeleccionados.includes(categoriaEncontrada.nombre)) {
+                    setPaginaActual(1); 
+                    setFiltrosSeleccionados([categoriaEncontrada.nombre]);
+                }
+            } else {
+                setFiltrosSeleccionados([]);
+            }
+        }
+    }, [categoria, categorias]); // <-- Se ejecuta cuando 'categoria' (URL) o 'categorias' (fetch) cambian
+
+    
+    useEffect(() => {
+        if (categoria && categorias.length === 0) {
+            return; // Espera a que las categorías carguen y el Effect 2 se dispare
+        }
+
         const filtrosParaBackend = {
             categoria: filtrosSeleccionados, 
         };
         
         cargarProductos(paginaActual, filtrosParaBackend);
-        cargarCategorias();
-    }, [paginaActual, filtrosSeleccionados]);
+        
+    }, [paginaActual, filtrosSeleccionados, categoria, categorias]);
 
-    
+
+
     const handleFiltroChange = (nombreCategoria) => {
-        setPaginaActual(1);
-        setFiltrosSeleccionados(prevFiltros => {
-            if (prevFiltros.includes(nombreCategoria)) {
-                return prevFiltros.filter(f => f !== nombreCategoria);
-            } else {
-                return [...prevFiltros, nombreCategoria];
-            }
-        });
+        const isDeselecting = categoria && categoria.toLowerCase() === nombreCategoria.toLowerCase();
+
+        if (isDeselecting) {
+            navigate('/productos'); 
+        } else {
+            const categoriaMinuscula = nombreCategoria.toLowerCase();
+            navigate(`/productosFiltrados/${categoriaMinuscula}`);
+        }
     };
     
     const handlePageChange = (page) => {

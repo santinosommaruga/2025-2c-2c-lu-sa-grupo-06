@@ -61,17 +61,11 @@ function App() {
 
   return (
     <>
+
       <NotificacionesDesplegable
         visible={mostrarNotificaciones}
         onClose={()=> setMostrarNotificaciones(false)}
         onUpdateBadge={setNumNotificacionesNoLeidas}
-      />
-      <CarritoDesplegable
-        visible={mostrarCarrito}
-        onClose={() => setMostrarCarrito(false)}
-        carrito={carrito}
-        limpiarCarrito={limpiarCarrito}
-        setCarrito={setCarrito}
       />
     <Routes>
       <Route path="/" element={<Layout onSearch={setFiltroBusqueda} 
@@ -79,11 +73,14 @@ function App() {
                                       onCarritoClick={() => setMostrarCarrito(true)}
                                       onNotificacionesClick={()=> setMostrarNotificaciones(true)}
                                       numNotificacionesNoLeidas={numNotificacionesNoLeidas}
-                                      />} >
+                                      carritoVisible={mostrarCarrito}
+                                      onCarritoClose={() => setMostrarCarrito(false)}
+                                      limpiarCarrito={limpiarCarrito}
+                                      setCarrito={setCarrito}/>} >
         <Route index element={<Home filtro={filtroBusqueda} />}/>
         <Route path="/productos" element={<Home filtro={filtroBusqueda} />}/>
-        <Route path="/productosFiltrados" element={<ProductsPage filtro={filtroBusqueda} />}/>
-        <Route path="/productos/:categoria" element={<Home filtro={filtroBusqueda}/>} />
+        <Route path="/productosFiltrados/:categoria" element={<ProductsPage filtro={filtroBusqueda} />}/>
+        {/* <Route path="/productos/:categoria" element={<Home filtro={filtroBusqueda}/>} /> */}
         <Route path="/producto/:id" element={<ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito} />} />
         <Route path="/checkout" element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} />} />
         <Route path="/post" element={<Post/>}/>

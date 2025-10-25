@@ -47,7 +47,7 @@ const Footer = () => {
                    
                     <a href="/privacidad">Política de Privacidad</a>
 
-                    <a href="#top" id='volver'>Volver al inicio</a>
+                    <a href="/productos" id='volver'>Volver al inicio</a>
                 </div>
             </div>
         </footer>
