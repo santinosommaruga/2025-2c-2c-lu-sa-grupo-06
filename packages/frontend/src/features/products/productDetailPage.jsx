@@ -101,6 +101,9 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const displayCategories = categorias ? categorias.join(', ') : 'Sin categoría';
   const stockDisponible = stock > 0;
 
+  const modificarProducto = () => {
+    navigate("/modificarProducto")
+  }
  
   return (
     <div className="producto-detail-container">
@@ -141,7 +144,7 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
           </div>
 
           <div className="bm-producto"> 
-              <button className="modificar-producto-btn">Modificar producto</button>
+              <button className="modificar-producto-btn" onClick={modificarProducto}>Modificar producto</button>
               <button className="eliminar-producto-btn">Eliminar producto</button>
           </div> 
           

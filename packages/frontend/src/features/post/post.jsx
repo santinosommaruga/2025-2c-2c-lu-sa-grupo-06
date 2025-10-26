@@ -3,8 +3,7 @@ import "./post.css";
 import { obtenerCategorias } from '../../services/categoriasService.js';
 
 // Componente principal de la aplicación
-const App = () => {
-    const [message, setMessage] = useState(null);
+const Post = () => {
 
     // Estilo para el asterisco rojo de campos obligatorios
     const requiredAsterisk = <span className="asterisk">*</span>;
@@ -23,13 +22,6 @@ const App = () => {
         const fileMessage = fileCount > 0 
             ? `Se adjuntaron ${fileCount} foto${fileCount !== 1 ? 's' : ''}.` 
             : 'No se adjuntaron fotos.';
-
-        // Simulación de éxito
-        setMessage({
-            type: 'success',
-            text: `¡Producto Publicado con Éxito!`,
-            details: `Simulación: "${productName}" publicado. Stock: ${productStock}. ${fileMessage}`,
-        });
 
         // Desplazarse al mensaje (comportamiento simulado)
         setTimeout(() => {
@@ -160,7 +152,7 @@ const App = () => {
                             type="number" 
                             id="stock" 
                             name="stock" 
-                            min="0" 
+                            min="1" 
                             placeholder="Ej: 10"
                             className="input-stock"
                         />
@@ -193,22 +185,9 @@ const App = () => {
                     </div>
 
                 </form>
-
-                {/* Contenedor para mensajes */}
-                {message && (
-                    <div id="message-box" 
-                         className={`mt-6 p-4 rounded-xl text-center ${message.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`} 
-                         role="alert">
-                        <p className="font-bold">{message.text}</p>
-                        <p>{message.details}</p>
-                        <p className="text-sm mt-2 text-green-600">
-                            Esto es una simulación en la interfaz de usuario de React.
-                        </p>
-                    </div>
-                )}
             </div>
         </div>
     );
 };
 
-export default App;
+export default Post;

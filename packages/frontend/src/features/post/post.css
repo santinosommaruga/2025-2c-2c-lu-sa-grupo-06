@@ -1,11 +1,4 @@
-/*
- * ----------------------------------------
- * ESTILOS GENERALES Y LAYOUT
- * ----------------------------------------
- */
-
 body {
-    /* Fondo suave para la página */
     background-color: #fff;
     font-family: 'Arial', sans-serif;
     color: #333;
@@ -117,7 +110,7 @@ textarea {
 
 .precio-moneda {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* 2/3 para precio, 1/3 para moneda */
+    grid-template-columns: 1fr 1fr; 
     gap: 20px;
 }
 
@@ -151,7 +144,7 @@ textarea {
     /* Botón de acción principal */
     width: 100%;
     padding: 15px;
-    background-color: var(--third-color); /* Verde para 'Publicar' */
+    background-color: var(--third-color); 
     color: white;
     font-size: 1.1rem;
     font-weight: 700;
@@ -164,64 +157,13 @@ textarea {
 }
 
 .post:hover {
-    background-color: var(--fourth-color); /* Verde más oscuro al pasar el ratón */
+    background-color: var(--fourth-color); 
 }
 
 .post:active {
     transform: translateY(1px); /* Efecto de 'presionar' */
 }
 
-/*
- * ----------------------------------------
- * ESTILOS DE MENSAJES (ÉXITO/ERROR)
- * ----------------------------------------
- */
-
-/* Estilo base para el contenedor del mensaje */
-#message-box {
-    /* Reemplaza: mt-6 p-4 rounded-xl text-center */
-    margin-top: 24px; 
-    padding: 16px;
-    border-radius: 12px;
-    text-align: center;
-    border: 1px solid transparent; /* Para evitar saltos al cambiar de color */
-}
-
-/* Estilo para mensaje de ÉXITO */
-#message-box.success {
-    /* Reemplaza: bg-green-100 text-green-800 */
-    background-color: #f0fff4; /* Verde muy claro */
-    color: #276749; /* Verde oscuro */
-    border-color: #c6f6d5;
-}
-
-/* Estilo para mensaje de ERROR (simulado) */
-/* NOTA: En el JSX, se usa una clase condicional. Aquí simulamos la clase `error` 
-   que se aplicaría si `message.type` fuera `'error'`. */
-#message-box.error {
-    /* Reemplaza: bg-red-100 text-red-800 */
-    background-color: #fff5f5; /* Rojo muy claro */
-    color: #9b2c2c; /* Rojo oscuro */
-    border-color: #fed7d7;
-}
-
-#message-box p:first-child {
-    /* Reemplaza: font-bold */
-    font-weight: 700;
-}
-
-#message-box .text-sm {
-    /* Estilo para el texto pequeño de simulación */
-    font-size: 0.875rem; /* 14px */
-    margin-top: 8px;
-    color: #48bb78; /* Verde medio (ejemplo para éxito) */
-}
-
-/*
- * ----------------------------------------
- * RESPONSIVIDAD (Media Queries)
- * ----------------------------------------
- */
 
 @media (max-width: 480px) {
     .form-general {
