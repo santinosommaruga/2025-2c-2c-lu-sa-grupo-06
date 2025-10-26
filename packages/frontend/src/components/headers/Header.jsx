@@ -5,9 +5,19 @@ import { FaUser, FaShoppingCart, FaBell, FaPlus } from 'react-icons/fa';
 import Searchbar from './Searchbar.jsx';
 import { Link } from "react-router-dom";
 import { Outlet, useLocation } from "react-router";
+import MiCuentaDesplegable from '../miCuentaDesplegable/miCuentaDesplegable.jsx';
 
-
-const Header = ({ onSearch, onCarritoClick, carrito, onNotificacionesClick, numNotificacionesNoLeidas = 0 }) => {
+const Header = ({ 
+    onSearch, 
+    onCarritoClick,
+    carrito, 
+    onNotificacionesClick,
+    numNotificacionesNoLeidas = 0, 
+    estaLogueado,
+    mostrarMiCuenta,
+    onMiCuentaOpen,
+    onMiCuentaClose
+    }) => {
     const location = useLocation(); 
     const pathsToHide = ['/login', '/signup']; 
     const hideSearchbar = pathsToHide.includes(location.pathname);
@@ -48,8 +58,15 @@ const Header = ({ onSearch, onCarritoClick, carrito, onNotificacionesClick, numN
                             <a href="#"><FaShoppingCart/></a>
                             {cantidadTotal > 0 && <span className="badge">{cantidadTotal}</span>}
                         </div>
-                        <div className="usuario" title="Iniciar sesión" aria-label='Tu perfil'>
-                            <Link to ="/login"><FaUser/></Link>
+                        <div className="usuario" 
+                             onMouseEnter={onMiCuentaOpen}
+                             onMouseLeave={onMiCuentaClose}
+                             title={estaLogueado ? "Mi Cuenta" : "Iniciar sesión"} 
+                             aria-label='Tu perfil'>
+
+                            <Link to ={estaLogueado ? "/perfil" : "/login"} className='icon-link'><FaUser/></Link>
+                               { /*se renderiza el desplegable si está visible sólo si el usuario está logueado */}
+                            {estaLogueado &&(<MiCuentaDesplegable visible={mostrarMiCuenta} onClose={onMiCuentaClose}/>)}
                         </div>
                     </div>
                 </div>

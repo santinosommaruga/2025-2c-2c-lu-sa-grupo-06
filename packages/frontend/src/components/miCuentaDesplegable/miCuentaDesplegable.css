@@ -1,0 +1,58 @@
+.mi-cuenta-desplegable {
+    position: absolute;
+    top: 35px; /* Ajusta a la altura del header */
+    right: 0px; /* Alinea con el borde derecho del header o del icono de usuario */
+    width: 200px;
+    background-color: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    z-index: 1001; /* Mayor que el carrito/notificaciones */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.mi-cuenta-desplegable.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.mi-cuenta-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mi-cuenta-menu li {
+    padding: 0;
+}
+
+.mi-cuenta-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95em;
+    transition: background-color 0.1s;
+}
+
+.mi-cuenta-menu li a svg {
+    margin-right: 10px;
+    color: #666;
+}
+
+.mi-cuenta-menu li a:hover {
+    background-color: #f5f5f5;
+    color: var(--primary-color); /* Color de énfasis */
+}
+
+.mi-cuenta-menu .divider {
+    border-top: 1px solid #eee;
+    margin: 5px 0;
+    height: 0;
+}

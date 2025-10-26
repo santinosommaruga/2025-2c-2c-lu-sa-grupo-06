@@ -44,19 +44,16 @@ export const obtenerNotificaciones = async (filtro) => {
         const responseJson = await response.json();
         
         // 4. Devolver la propiedad 'data' del JSON, que contiene el array de notificaciones
-        // (Tu backend devuelve: { data: [...] })
         return responseJson.data; 
 
     } catch (error) {
-        // Este catch solo atrapará errores de red, DNS o si falla response.json()
         console.error("Error crítico de red o parsing:", error);
-        // Si el problema es que response.json() falla por 204, ya lo manejamos arriba.
         throw new Error('No se pudieron obtener las notificaciones.');
     }
 };
 
 /**
- * Función para marcar una notificación como leída.
+ * 
  * @param {string} idNotificacion
  */
 export const marcarComoLeida = async (idNotificacion) => {

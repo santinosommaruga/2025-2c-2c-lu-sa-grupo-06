@@ -33,7 +33,12 @@ function App() {
   const [mostrarCarrito, setMostrarCarrito] = useState(false);
   const [mostrarNotificaciones, setMostrarNotificaciones] = useState(false);
   const[numNotificacionesNoLeidas, setNumNotificacionesNoLeidas] = useState(0);
+  const [estaLogueado, setEstaLogueado] = useState(true);
+  const [mostrarMiCuenta, setMostrarMiCuenta] = useState(false);
 
+  const simularLogin = () => {
+    setEstaLogueado(prev => !prev);
+  } // mock para el inicio de sesión para poder visualizar el desplegable de Mi Cuenta
 
   const actualizarCarrito = (productoAAgregar) => {
     const productoExistente = carrito.find(p => p.id === productoAAgregar.id);
@@ -76,7 +81,11 @@ function App() {
                                       carritoVisible={mostrarCarrito}
                                       onCarritoClose={() => setMostrarCarrito(false)}
                                       limpiarCarrito={limpiarCarrito}
-                                      setCarrito={setCarrito}/>} >
+                                      setCarrito={setCarrito}
+                                      estaLogueado={estaLogueado} 
+                                      mostrarMiCuenta={mostrarMiCuenta}
+                                      onMiCuentaOpen={()=> setMostrarMiCuenta(true)}
+                                      onMiCuentaClose={()=> setMostrarMiCuenta(false)}/>} >
         <Route index element={<Home filtro={filtroBusqueda} />}/>
         <Route path="/productos" element={<Home filtro={filtroBusqueda} />}/>
         <Route path="/productosFiltrados/:categoria" element={<ProductsPage filtro={filtroBusqueda} />}/>

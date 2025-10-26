@@ -7,7 +7,7 @@ import CarritoDesplegable from "../../components/carritoDesplegable/carritoDespl
 import './layout.css';
 
 
-const Layout = ({onSearch, carrito, onCarritoClick, carritoVisible, onCarritoClose, limpiarCarrito, setCarrito,onNotificacionesClick, numNotificacionesNoLeidas}) => {
+const Layout = ({onSearch, carrito, onCarritoClick, carritoVisible, onCarritoClose, limpiarCarrito, setCarrito,onNotificacionesClick, numNotificacionesNoLeidas, estaLogueado, mostrarMiCuenta, onMiCuentaOpen, onMiCuentaClose}) => {
   const location = useLocation(); 
   const pathsToHide = ['/login', '/signup']; 
   const hideNavbar = pathsToHide.includes(location.pathname);
@@ -17,7 +17,11 @@ const Layout = ({onSearch, carrito, onCarritoClick, carritoVisible, onCarritoClo
     carrito,
     onCarritoClick,
     onNotificacionesClick,
-    numNotificacionesNoLeidas
+    numNotificacionesNoLeidas,
+    estaLogueado,
+    mostrarMiCuenta,
+    onMiCuentaOpen,
+    onMiCuentaClose
   }
  
 
