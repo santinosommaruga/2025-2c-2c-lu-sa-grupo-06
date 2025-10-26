@@ -11,6 +11,10 @@ import ProductsPage from "./features/products/productsPage.jsx";
 import Post from "./features/post/post.jsx";
 import CarritoDesplegable from "./components/carritoDesplegable/carritoDesplegable.jsx";
 import NotificacionesDesplegable from "./components/notificacionesDesplegable/notificacionesDesplegable.jsx";
+import PerfilLayout from "./features/perfil/perfilLayout.jsx";
+import DatosPersonalesPage from "./features/perfil/datosPersonalesPage/datosPersonalesPage.jsx";
+import HistorialPedidosPage from "./features/perfil/historialPedidosPage/historialPedidosPage.jsx";
+
 
 
 const obtenerCarritoInicial = () => {
@@ -96,9 +100,14 @@ function App() {
         <Route path="/login" element={<Login/>}/>
         <Route path="/signup" element={<SignUp/>}/>
       </Route>
+      <Route path="/perfil" element={<PerfilLayout/>}>
+            <Route index element={<DatosPersonalesPage />} />
+            <Route path="historial-pedidos" element={<HistorialPedidosPage />}/>
+      </Route>      
     </Routes>
     </>
   );
 }
+
 
 export default App;

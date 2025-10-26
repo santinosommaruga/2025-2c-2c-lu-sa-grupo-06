@@ -54,7 +54,7 @@ const Header = ({
                                 }
                             
                         </div>
-                        <div className="carrito" title="Tu carrito" aria-label='Tu carrito' onClick={onCarritoClick}>
+                        <div className="carrito" title="Mi carrito" aria-label='Tu carrito' onClick={onCarritoClick}>
                             <a href="#"><FaShoppingCart/></a>
                             {cantidadTotal > 0 && <span className="badge">{cantidadTotal}</span>}
                         </div>

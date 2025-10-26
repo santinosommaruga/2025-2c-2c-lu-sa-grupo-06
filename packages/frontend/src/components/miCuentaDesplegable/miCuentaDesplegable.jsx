@@ -8,7 +8,7 @@ const MiCuentaDesplegable = ({ visible, onClose }) => {
         <div className={`mi-cuenta-desplegable ${visible ? 'open' : ''}`} onMouseLeave={onClose}>
             <ul className="mi-cuenta-menu">
                 <li onClick={onClose}>
-                    <Link to="/perfil/datos-personales">
+                    <Link to="/perfil">
                         <FaUser/> Mi cuenta
                     </Link>
                 </li>
