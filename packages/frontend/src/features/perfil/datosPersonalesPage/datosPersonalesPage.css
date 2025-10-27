@@ -1,0 +1,138 @@
+.datos-personales-page {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.datos-personales-page h2 {
+    font-size: 1.8em;
+    color: #0d1a49;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.datos-card {
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px 30px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.datos-row {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px; 
+    margin-bottom: 20px;
+}
+
+.datos-item {
+    flex: 1 1 calc(33.33% - 20px); 
+    min-width: 200px; 
+}
+
+.datos-item label {
+    display: block;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 4px; 
+    font-size: 0.9em;
+}
+
+.datos-item p {
+    margin: 0;
+    padding: 8px 0;
+    color: #333;
+    font-size: 1em;
+    border-bottom: 1px solid #ddd; 
+    min-height: 20px; 
+}
+
+.datos-item input[type="text"],
+.datos-item input[type="email"],
+.datos-item input[type="tel"] {
+    width: 100%; 
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box; 
+}
+
+.datos-item input:focus {
+    border-color: #0d1a49;
+    box-shadow: 0 0 0 2px rgba(13, 26, 73, 0.2);
+    outline: none;
+}
+
+
+.datos-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end; 
+    padding-top: 20px;
+}
+
+.datos-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    transition: background-color 0.2s;
+}
+
+/* Colores de Botones */
+.btn-editar {
+    background-color: var(--primary-color); 
+    color: white;
+}
+.btn-editar:hover {
+    background-color: #032c59;
+}
+
+.btn-guardar {
+    background-color: #28a745; 
+    color: white;
+}
+.btn-guardar:hover {
+    background-color: #218838;
+}
+
+.btn-cancelar {
+    background-color: #dc3545; 
+    color: white;
+}
+.btn-cancelar:hover {
+    background-color: #c82333;
+}
+/* para tablets */
+@media (max-width: 992px) {
+    .datos-item {
+        flex: 1 1 calc(50% - 20px); 
+    }
+}
+/* para celulares*/
+@media (max-width: 576px) {
+    .datos-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .datos-item {
+        flex: 1 1 100%; 
+        min-width: unset;
+    }
+    .datos-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .datos-actions button {
+        width: 100%;
+    }
+}
