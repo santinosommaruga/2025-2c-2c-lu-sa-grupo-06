@@ -8,15 +8,15 @@ import './Navbar.css';
 
 
 const MenuItem = ({ categoria }) => {
-    const hasSubmenu = categoria.subcategorias && categoria.subcategorias.length > 0; // Tiene subcategorias?
+    const tieneSubMenu = categoria.subcategorias && categoria.subcategorias.length > 0; // Tiene subcategorias?
 
     const nombreCategoria = categoria.nombre.toLowerCase();
 
     return (
-        <li className={hasSubmenu ? 'has-dropdown' : ''}>
+        <li className={tieneSubMenu ? 'tiene-desplegable' : ''}>
             <Link to={`/productosFiltrados/${nombreCategoria}`}>{categoria.nombre}</Link>
 
-            {hasSubmenu && (
+            {tieneSubMenu && (
                 <ul className="submenu">
                     {categoria.subcategorias.map(subItem => (
                         <MenuItem key={subItem.id} categoria={subItem} />
@@ -26,8 +26,6 @@ const MenuItem = ({ categoria }) => {
         </li>
     );
 };
-
-
 
 
 

@@ -54,7 +54,7 @@ const ModificarProducto = () => {
                         ></textarea>
                     </div>
 
-                    {/* Categoría (OPCIONAL) */}
+                    
                     <div>
                         <label htmlFor="category" className="label-categoria">
                             Categoría
@@ -107,7 +107,6 @@ const ModificarProducto = () => {
                                 className="m-input-moneda"
                             >
                                 <option value="" disabled>Moneda</option> 
-                                {/* poner como valor el que ya tiene el producto */}
                                 <option value="ARS">Pesos Argentinos (ARS)</option>
                                 <option value="USD">Dólares (USD)</option>
                                 <option value="BRL">Reales (BRL)</option>
@@ -115,7 +114,7 @@ const ModificarProducto = () => {
                         </div>
                     </div>
 
-                    {/* Stock (OPCIONAL) */}
+                    
                     <div>
                         <label htmlFor="stock" className="label-stock">
                             Stock

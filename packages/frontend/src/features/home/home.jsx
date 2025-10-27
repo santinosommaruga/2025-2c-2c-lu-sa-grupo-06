@@ -71,7 +71,7 @@ const Home = ({filtro}) => {
           <>
             {!filtro && !categoria && mostrarCarousel && (
               <div>
-                <ProductoCarousel productos={productos.slice(0, 5)} /> 
+                <ProductoCarousel productos={productos.slice(0, 5)} /> {/* 0 es el indice donde empieza y 5 es el limite */}
               </div>
             )}
             

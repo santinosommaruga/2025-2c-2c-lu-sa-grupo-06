@@ -155,11 +155,6 @@ export default function ProductsPage( ) {
 
     if (cargando) {
         return (
-            /*<div className="products-page-container">
-                <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
-                    <Skeleton active style={{ width: '100%', height: '500px' }} />
-                </Flex>
-            </div>*/
             <div>
                 <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
                     <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />

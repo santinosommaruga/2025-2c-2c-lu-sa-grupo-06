@@ -33,7 +33,6 @@ const NotificacionesDesplegable = ({
   };
 
   useEffect(() => {
-    // Esto se ejecuta al montar el componente (para cargar el badge inicial) y cada vez que el filtro interno cambia
     recargarNotificaciones(filtroNotificaciones);
   }, [filtroNotificaciones, onUpdateBadge]); 
 
