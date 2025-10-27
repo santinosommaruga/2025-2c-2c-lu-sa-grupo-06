@@ -100,11 +100,11 @@ function App() {
         <Route path="/login" element={<Login/>}/>
         <Route path="/signup" element={<SignUp/>}/>
         <Route path="/modificarProducto" element ={<ModificarProducto/>}/>
-      </Route>
-      <Route path="/perfil" element={<PerfilLayout/>}>
+         <Route path="/perfil" element={<PerfilLayout/>}>
             <Route index element={<DatosPersonalesPage />} />
             <Route path="historial-pedidos" element={<HistorialPedidosPage />}/>
-      </Route>      
+      </Route> 
+      </Route>     
     </Routes>
     </>
   );

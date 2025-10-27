@@ -1,8 +1,140 @@
-import React from 'react';
-import './historialPedidosPage.css'; 
+import React, { useState, useEffect } from 'react';
+import './historialPedidosPage.css'; // Crea este archivo CSS
+import { FaShoppingCart, FaCalendarAlt, FaDollarSign, FaCircle } from 'react-icons/fa';
+
+// Simulación de datos de pedidos 
+const pedidosMock = {
+    pagina: 1,
+    porPagina: 5,
+    totalPaginas: 2,
+    totalPedidos: 10,
+    data: [
+        {
+            id: 'pedido-101',
+            comprador: 'user-123',
+            nombreComprador: 'Ana Rodríguez',
+            items: [
+                { productoID: 'prod-001', titulo: 'Remera', cantidad: 1, precioUnitario: 1200, monedaProducto: 'REAL', idItemPedido: 'item-1' },
+                { productoID: 'prod-005', titulo: 'Pantalón', cantidad: 1, precioUnitario: 50, monedaProducto: 'REAL', idItemPedido: 'item-2' },
+            ],
+            monedaPedido: 'REAL',
+            estado: 'Entregado',
+            fecha: '2023-10-25T14:30:00.000Z',
+            total: 1250,
+        },
+        {
+            id: 'pedido-102',
+            comprador: 'user-123',
+            nombreComprador: 'Ana Rodríguez',
+            items: [
+                { productoID: 'prod-002', titulo: 'Remera', cantidad: 1, precioUnitario: 100, monedaProducto: 'REAL', idItemPedido: 'item-3' },
+            ],
+            monedaPedido: 'REAL',
+            estado: 'Pendiente',
+            fecha: '2023-11-01T10:00:00.000Z',
+            total: 100,
+        },
+    ]
+};
 
 const HistorialPedidosPage = () => {
-    
-}
+    const [pedidos, setPedidos] = useState([]);
+    const [paginaActual, setPaginaActual] = useState(1);
+    const [totalPaginas, setTotalPaginas] = useState(1);
+    const [isLoading, setIsLoading] = useState(true);
+
+    const pedidosPorPagina = pedidosMock.porPagina; 
+
+    useEffect(() => {
+        // Simular carga de datos paginados
+        setIsLoading(true);
+        setTimeout(() => {
+            const startIndex = (paginaActual - 1) * pedidosPorPagina;
+            const endIndex = startIndex + pedidosPorPagina;
+            const pedidosParaPagina = pedidosMock.data.slice(startIndex, endIndex);
+
+            setPedidos(pedidosParaPagina);
+            setTotalPaginas(pedidosMock.totalPaginas); 
+            setIsLoading(false);
+        }, 500); // Delay para simular carga
+    }, [paginaActual, pedidosPorPagina]);
+
+    const handlePageChange = (nuevaPagina) => {
+        if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
+            setPaginaActual(nuevaPagina);
+        }
+    };
+
+    const getEstadoClass = (estado) => {
+        switch (estado) {
+            case 'Entregado': return 'estado-entregado';
+            case 'Pendiente': return 'estado-pendiente';
+            case 'Enviado': return 'estado-enviado';
+            case 'Cancelado': return 'estado-cancelado';
+            case 'Confirmado': return 'estado-confirmado';
+            case 'En Preparacion': return 'estado-en-preparación';
+            default: return '';
+        }
+    };
+
+    const formatDate = (isoString) => {
+        if (!isoString) return '';
+        const date = new Date(isoString);
+        return date.toLocaleDateString('es-AR') + ' ' + date.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+    };
+
+    return (
+        <div className="historial-pedidos-page">
+            <h2>Historial de Pedidos</h2>
+
+            {isLoading ? (
+                <p className="loading-message">Cargando pedidos...</p>
+            ) : pedidos.length === 0 ? (
+                <p className="no-pedidos-message">No tienes pedidos en tu historial.</p>
+            ) : (
+                <div className="pedidos-list">
+                    {pedidos.map((pedido, index) => (
+                        <div key={pedido.id} className="pedido-card">
+                            <div className="pedido-header">
+                                <h3>Pedido #{(paginaActual - 1) * pedidosPorPagina + index + 1}</h3> {/* Enumera los pedidos cronológicamente */}
+                                <span className={`pedido-estado ${getEstadoClass(pedido.estado)}`}>
+                                    <FaCircle size={8} /> {pedido.estado}
+                                </span>
+                            </div>
+                            <div className="pedido-info">
+                                <p><FaCalendarAlt /> Fecha: <span>{formatDate(pedido.fecha)}</span></p>
+                                <p><FaDollarSign /> Total: <span>{pedido.monedaPedido} {pedido.total.toFixed(2)}</span></p>
+                            </div>
+                            <div className="pedido-items">
+                                <h4>Productos:</h4>
+                                <ul>
+                                    {pedido.items.map(item => (
+                                        <li key={item.idItemPedido}>
+                                            <span>{item.cantidad}x {item.titulo}</span>
+                                            <span>{item.monedaProducto} {item.precioUnitario.toFixed(2)}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {/* Paginación */}
+            {!isLoading && totalPaginas > 1 && (
+                <div className="paginacion">
+                    <button onClick={() => handlePageChange(paginaActual - 1)} disabled={paginaActual === 1}>
+                        Anterior
+                    </button>
+                    <span>Página {paginaActual} de {totalPaginas}</span>
+                    <button onClick={() => handlePageChange(paginaActual + 1)} disabled={paginaActual === totalPaginas}>
+                        Siguiente
+                    </button>
+                </div>
+            )}
+        </div>
+    );
+};
 
 export default HistorialPedidosPage;
