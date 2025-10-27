@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import ProductoCard from '../../components/productoCard/productoCard'; 
 import './productsPage.css'; 
-import { obtenerProductos } from "../../services/productosService.js"; 
+import { obtenerProductos, getProductsSlowly } from "../../services/productosService.js"; 
 import { Flex, Skeleton, Pagination } from 'antd';
 import { obtenerCategorias } from '../../services/categoriasService.js';
 import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
@@ -31,8 +31,9 @@ export default function ProductsPage( ) {
         setCargando(true);
         try {
             const productosCargados = await obtenerProductos(pagina, filtros); 
-            setProductos(productosCargados.data || []);
-            setProductosCantidad(productosCargados.total || 0);
+            const productosTardan = await getProductsSlowly(productosCargados); 
+            setProductos(productosTardan.data || []);
+            setProductosCantidad(productosTardan.total || 0);
         } catch (error) {
             console.error("Error al cargar productos en ProductsPage:", error);
             setProductos([]);
@@ -42,11 +43,14 @@ export default function ProductsPage( ) {
     };
 
     const cargarCategorias = async () => {
+        setCargando(true);
         try {
             const categoriasCargadas = await obtenerCategorias();
             setCategorias(categoriasCargadas.data || []);
         } catch (error) {
              console.error("Error al cargar categorías en ProductsPage:", error);
+        } finally {
+            setCargando(false);
         }
     }
 
@@ -151,9 +155,16 @@ export default function ProductsPage( ) {
 
     if (cargando) {
         return (
-            <div className="products-page-container">
+            /*<div className="products-page-container">
                 <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
                     <Skeleton active style={{ width: '100%', height: '500px' }} />
+                </Flex>
+            </div>*/
+            <div>
+                <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
+                    <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+                    <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
+                    <Skeleton.Image className="skeleton-image" active style={{ width: 250, height: 250 }} />
                 </Flex>
             </div>
         );
