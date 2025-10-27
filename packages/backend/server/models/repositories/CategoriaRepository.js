@@ -14,4 +14,8 @@ export class CategoriaRepository {
     async findAll() {
         return await this.model.find()
     }
+
+    async findById(id) {
+        return await this.model.findById(id)
+    }
 }

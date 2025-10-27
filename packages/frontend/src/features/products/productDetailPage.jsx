@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 import { ButtonGroup, Button } from '@mui/material';
 import { obtenerProductoPorId } from '../../services/productosService.js';
+import { obtenerCategoriaPorId } from '../../services/categoriasService.js';
 import "./productDetailPage.css";
 import { set } from 'mongoose';
 import { Flex, Skeleton } from 'antd';
@@ -30,24 +31,55 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [imagenSeleccionada, setImagenSeleccionada] = useState(0); 
-  
+  const [categorias, setCategorias] = useState([]);
+
   const obtenerProducto = async() =>{
     setCargando(true);
     const producto = await obtenerProductoPorId(id);
     setProducto(producto);
+    return producto;
   }
 
-  useEffect(() => {
-    try{
-      obtenerProducto(id);
-    }catch(error){
-      console.error("Error al obtener el producto:", error);
-      setProducto(null);
-    } finally{
-      setCargando(false);
-    }
-    setImagenSeleccionada(0);
-  }, [id])
+
+
+useEffect(() => {
+    const cargarDatosDelProducto = async () => {
+        try {
+            const productoObtenido = await obtenerProducto();
+            if (!productoObtenido) {
+                setCargando(false);
+                return;
+            }
+            setProducto(productoObtenido);
+
+            const ids = productoObtenido.categorias; 
+            
+            if (ids && ids.length > 0) {
+                const promesas = ids.map(catId => obtenerCategoriaPorId(catId));
+                const categoriasCompletas = await Promise.all(promesas);
+
+                const nombresCategorias = categoriasCompletas
+                    .filter(cat => cat && cat.data.nombre) 
+                    .map(cat => cat.data.nombre); 
+
+                setCategorias(nombresCategorias);
+            }
+            
+        } catch (error) {
+            console.error("Error al cargar datos del producto:", error);
+            setProducto(null); 
+        } finally {
+            setCargando(false);
+        }
+    };
+
+    cargarDatosDelProducto();
+
+  }, [id]);
+
+
+
+
 
   const [cantidad, setCantidad] = useState(1);
 
@@ -94,7 +126,7 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   }
 
   
-  const { vendedor, nombreVendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos, activo } = producto;
+  const { vendedor, nombreVendedor, titulo, descripcion, categoriasIDS, precio, moneda, stock, fotos, activo } = producto;
 
   const imageUrl = fotos && fotos.length > 0 ? fotos[imagenSeleccionada] : PLACEHOLDER_IMAGE;
   const displayPrice = formatCurrency(precio, moneda);
@@ -109,7 +141,7 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
     <div className="producto-detail-container">
       <div className="producto-header">
         <h1 className="producto-nombre">{titulo}</h1>
-        <div className="producto-categorias">{displayCategories}</div>
+        <div className="producto-categorias">{categorias.join(', ')}</div>
       </div>
 
       <div className="producto-content">

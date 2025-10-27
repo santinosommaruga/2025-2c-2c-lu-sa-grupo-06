@@ -11,6 +11,10 @@ export default function categoriasRoutes(getController) {
         getController(CategoriaController).obtenerCategorias(req,res);
     });
 
+    router.get(`${pathCategoria}/:id`, (req,res) => {
+        getController(CategoriaController).obtenerCategoriaPorId(req,res);
+    });
+
     router.post(pathCategoria, (req,res) => {
         getController(CategoriaController).crearCategoria(req,res);
     });

@@ -16,6 +16,18 @@ export class CategoriaController{
         }))});
     }
 
+    async obtenerCategoriaPorId(req, res) {
+        const categoriaId = req.params.id;
+        const categoria = await this.CategoriaService.obtenerCategoriaPorId(categoriaId);
+        if (!categoria) {
+            return res.status(404).json({ error: "Categoría no encontrada" });
+        }
+        res.status(200).json({ data: {
+            id: categoria.id,
+            nombre: categoria.nombre
+        }});
+    }
+
     async crearCategoria(req, res) {
         const nombreCategoria = req.body.nombre;
         const nuevaCategoria = await this.CategoriaService.crearCategoria(nombreCategoria);
