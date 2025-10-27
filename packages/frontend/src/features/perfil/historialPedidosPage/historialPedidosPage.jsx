@@ -89,13 +89,13 @@ const HistorialPedidosPage = () => {
     const [pedidos, setPedidos] = useState([]);
     const [paginaActual, setPaginaActual] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(1);
-    const [isLoading, setIsLoading] = useState(true);
+    const [cargando, setCargando] = useState(true);
 
     const pedidosPorPagina = pedidosMock.porPagina; 
 
     useEffect(() => {
         // Simular carga de datos paginados
-        setIsLoading(true);
+        setCargando(true);
         setTimeout(() => {
             const startIndex = (paginaActual - 1) * pedidosPorPagina;
             const endIndex = startIndex + pedidosPorPagina;
@@ -103,7 +103,7 @@ const HistorialPedidosPage = () => {
 
             setPedidos(pedidosParaPagina);
             setTotalPaginas(pedidosMock.totalPaginas); 
-            setIsLoading(false);
+            setCargando(false);
         }, 500); // Delay para simular carga
     }, [paginaActual, pedidosPorPagina]);
 
@@ -131,6 +131,14 @@ const HistorialPedidosPage = () => {
         return date.toLocaleDateString('es-AR') + ' ' + date.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
     };
 
+    const getSimboloMoneda = (moneda) => {
+        switch(moneda) {
+            case 'REAL': return 'R$';
+            case 'PESO_ARG': return '$';
+            case 'DOLAR_USA': return 'U$S';
+        }
+    }
+
     return (
         <div className="historial-pedidos-page">
             <h2>Historial de Pedidos</h2>
@@ -151,7 +159,7 @@ const HistorialPedidosPage = () => {
                             </div>
                             <div className="pedido-info">
                                 <p><FaCalendarAlt /> Fecha: <span>{formatDate(pedido.fecha)}</span></p>
-                                <p><FaDollarSign /> Total: <span>{pedido.monedaPedido} {pedido.total.toFixed(2)}</span></p>
+                                <p><FaDollarSign /> Total: <span>{getSimboloMoneda(pedido.monedaPedido)} {pedido.total.toFixed(2)}</span></p>
                             </div>
                             <div className="pedido-items">
                                 <h4>Productos:</h4>
@@ -159,7 +167,7 @@ const HistorialPedidosPage = () => {
                                     {pedido.items.map(item => (
                                         <li key={item.idItemPedido}>
                                             <span>{item.cantidad}x {item.titulo}</span>
-                                            <span>{item.monedaProducto} {item.precioUnitario.toFixed(2)}</span>
+                                            <span>{getSimboloMoneda(item.monedaProducto)} {item.precioUnitario.toFixed(2)}</span>
                                         </li>
                                     ))}
                                 </ul>

@@ -1,6 +1,3 @@
-
-/*CONTENEDOR PRINCIPAL Y TÍTULO */
-
 .perfil-container {
     width: 90%; 
     max-width: 1200px; 
@@ -19,14 +16,13 @@
     margin-bottom: 20px;
 }
 
-/* ESTRUCTURA PRINCIPAL (SIDEBAR + MAIN) */
 
 .perfil-contenido {
-    display: flex; /* Habilita el layout de columnas */
-    gap: 30px; /* Espacio entre la barra lateral y el contenido principal */
+    display: flex; 
+    gap: 30px; 
 }
 
-/*  BARRA LATERAL (SIDEBAR) */
+/*  estructura para la barra lateral */
 
 .perfil-sidebar {
     flex: 0 0 250px; 
@@ -51,21 +47,19 @@
     color: #0d1a49;
 }
 
-/* Estilo para el enlace ACTIVO (la página que se está viendo) */
 .perfil-link.active {
     background-color: #0d1a49;
     color: #ffffff;
     font-weight: bold;
 }
 
-/*  CONTENIDO PRINCIPAL (OUTLET) */
 
 .perfil-main {
     flex-grow: 1; /* Permite que el contenido principal ocupe todo el espacio restante */
     padding: 0 10px;
 }
 
-/* MEDIA QUERIES (PARA MÓVILES) */
+/* para móviles */
 
 @media (max-width: 768px) {
     .perfil-container {
@@ -80,17 +74,17 @@
     }
 
     .perfil-sidebar {
-        flex: 1 1 auto; /* El sidebar ocupa todo el ancho */
-        flex-direction: row; /* Convierte el sidebar en una barra horizontal */
+        flex: 1 1 auto; 
+        flex-direction: row; 
         border-right: none;
         border-bottom: 1px solid #e0e0e0;
-        overflow-x: auto; /* Permite scroll horizontal si los botones son muchos */
-        white-space: nowrap; /* Evita que los botones se apilen verticalmente */
+        overflow-x: auto; 
+        white-space: nowrap;
         margin-bottom: 15px;
     }
 
     .perfil-link {
-        border-right: 1px solid #f0f0f0; /* Separador entre botones horizontales */
+        border-right: 1px solid #f0f0f0; 
         margin: 0;
     }
 
