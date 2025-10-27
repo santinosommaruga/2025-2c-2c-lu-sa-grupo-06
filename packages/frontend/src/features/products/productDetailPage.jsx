@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 import { ButtonGroup, Button } from '@mui/material';
-import { obtenerProductoPorId } from '../../services/productosService.js';
+import { eliminarProducto, obtenerProductoPorId } from '../../services/productosService.js';
 import { obtenerCategoriaPorId } from '../../services/categoriasService.js';
 import "./productDetailPage.css";
 import { set } from 'mongoose';
@@ -76,6 +76,17 @@ useEffect(() => {
     cargarDatosDelProducto();
 
   }, [id]);
+
+  const eliminarProductoConID = async (id) => {
+    try {
+      await eliminarProducto(id);
+      alert("Producto eliminado correctamente");
+      navigate("/");
+    } catch (error) {
+      console.error("Error al eliminar el producto:", error);
+      alert("Error al eliminar el producto");
+    }
+  };
 
 
 
@@ -178,7 +189,7 @@ useEffect(() => {
 
           <div className="bm-producto"> 
               <button className="modificar-producto-btn" onClick={modificarProducto}>Modificar producto</button>
-              <button className="eliminar-producto-btn">Eliminar producto</button>
+              <button className="eliminar-producto-btn" onClick={() => eliminarProductoConID(producto.id)}>Eliminar producto</button>
           </div> 
           
         </div>
