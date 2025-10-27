@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './historialPedidosPage.css'; // Crea este archivo CSS
 import { FaShoppingCart, FaCalendarAlt, FaDollarSign, FaCircle } from 'react-icons/fa';
+import { Flex, Skeleton } from 'antd';
 
 // Simulación de datos de pedidos 
 const pedidosMock = {
@@ -10,7 +11,7 @@ const pedidosMock = {
     totalPedidos: 6,
     data: [
         {
-            id: 'pedido-101',
+            id: '68e453457621ed560284518b',
             comprador: 'user-123',
             nombreComprador: 'carlos',
             items: [
@@ -23,7 +24,7 @@ const pedidosMock = {
             total: 1250,
         },
         {
-            id: 'pedido-102',
+            id: '68e45345621ed560284518b',
             comprador: 'user-123',
             nombreComprador: 'Carlos',
             items: [
@@ -35,7 +36,7 @@ const pedidosMock = {
             total: 100,
         },
          {
-            id: 'pedido-102',
+            id: '68e453457621ed560284517b',
             comprador: 'user-123',
             nombreComprador: 'Carlos',
             items: [
@@ -47,7 +48,7 @@ const pedidosMock = {
             total: 100,
         },
          {
-            id: 'pedido-102',
+            id: '68e453457621ed560284518c',
             comprador: 'user-123',
             nombreComprador: 'Carlos',
             items: [
@@ -59,7 +60,7 @@ const pedidosMock = {
             total: 100,
         },
          {
-            id: 'pedido-102',
+            id: '68e454457621ed560284518b',
             comprador: 'user-123',
             nombreComprador: 'Carlos',
             items: [
@@ -71,7 +72,7 @@ const pedidosMock = {
             total: 100,
         },
          {
-            id: 'pedido-102',
+            id: '68e453457621ed570284518b',
             comprador: 'user-123',
             nombreComprador: 'Carlos',
             items: [
@@ -138,6 +139,29 @@ const HistorialPedidosPage = () => {
             case 'DOLAR_USA': return 'U$S';
         }
     }
+    
+    if (cargando) {
+        return (
+            <div className="historial-pedidos-page">
+                <h2>Historial de Pedidos</h2>
+                <div className="pedidos-list">
+                    <Flex gap="large" wrap="wrap" justify="center" className="skeleton-container-pedidos">
+                        {/* Renderiza un esqueleto por cada pedido esperado en la página */}
+                        {Array(pedidosPorPagina).fill(0).map((_, i) => (
+                            <div key={i} className="pedido-card-skeleton">
+                                <Skeleton 
+                                    active 
+                                    paragraph={{ rows: 5, width: ['60%', '80%', '100%', '70%', '50%'] }} 
+                                    loading={true} 
+                                    title={{ width: '100%' }}
+                                />
+                            </div>
+                        ))}
+                    </Flex>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="historial-pedidos-page">
@@ -177,14 +201,14 @@ const HistorialPedidosPage = () => {
                 </div>
             )}
 
-            {/* Paginación */}
+            
             {!cargando && totalPaginas > 1 && (
-                <div className="paginacion">
-                    <button onClick={() => handlePageChange(paginaActual - 1)} disabled={paginaActual === 1}>
+                <div className="paginacion" role='navigation' aria-label='Navegación del historial de pedidos'>
+                    <button onClick={() => handlePageChange(paginaActual - 1)} disabled={paginaActual === 1} aria-disabled={paginaActual === 1} aria-label='Página anterior'>
                         Anterior
                     </button>
                     <span>Página {paginaActual} de {totalPaginas}</span>
-                    <button onClick={() => handlePageChange(paginaActual + 1)} disabled={paginaActual === totalPaginas}>
+                    <button onClick={() => handlePageChange(paginaActual + 1)} disabled={paginaActual === totalPaginas} aria-disabled={paginaActual === totalPaginas} aria-label='Página siguiente'>
                         Siguiente
                     </button>
                 </div>

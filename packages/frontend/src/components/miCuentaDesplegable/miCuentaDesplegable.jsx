@@ -5,15 +5,15 @@ import './miCuentaDesplegable.css';
 
 const MiCuentaDesplegable = ({ visible, onClose }) => {
     return (
-        <div className={`mi-cuenta-desplegable ${visible ? 'open' : ''}`} onMouseLeave={onClose}>
+        <div className={`mi-cuenta-desplegable ${visible ? 'open' : ''}`} onMouseLeave={onClose} aria-label='Menú desplegable del perfil'>
             <ul className="mi-cuenta-menu">
                 <li onClick={onClose}>
-                    <Link to="/perfil">
+                    <Link to="/perfil" aria-label='Mi cuenta'>
                         <FaUser/> Mi cuenta
                     </Link>
                 </li>
                 <li onClick={onClose}>
-                    <Link to="/perfil/historial-pedidos">
+                    <Link to="/perfil/historial-pedidos" aria-label='Historial de pedidos'>
                         <FaHistory/> Historial de pedidos
                     </Link>
                 </li>

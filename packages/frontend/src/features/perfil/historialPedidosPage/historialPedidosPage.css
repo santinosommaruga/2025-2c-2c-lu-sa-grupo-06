@@ -160,9 +160,34 @@
     font-weight: 500;
 }
 
+.skeleton-container-pedidos {
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 25px; 
+    width: 100%;
+}
+
+.pedido-card-skeleton {
+    flex-grow: 1; 
+    min-width: 300px; 
+    max-width: calc(50% - 12.5px); 
+    border: 1px solid #e0e0e0; 
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #fcfcfc;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    min-height: 220px; 
+}
 
 @media (max-width: 768px) {
     .pedidos-list {
         grid-template-columns: 1fr; 
+    }
+}
+
+@media (max-width: 768px) {
+    .pedido-card-skeleton {
+        width: 100%;
+        max-width: unset; 
     }
 }
