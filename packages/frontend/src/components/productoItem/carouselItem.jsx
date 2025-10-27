@@ -2,10 +2,11 @@ import "./carouselItem.css";
 import { Link } from "react-router-dom";   
 import { useNavigate } from "react-router-dom";
 
+
 import React from 'react';
 
 // Constante para la imagen por defecto
-const PLACEHOLDER_IMAGE = 'https://via.placeholder.com/300x200.png?text=Sin+Imagen';
+const PLACEHOLDER_IMAGE = "/imagenes/noExiste.png";
 
 
 const formatCurrency = (amount, currencyCode) => {

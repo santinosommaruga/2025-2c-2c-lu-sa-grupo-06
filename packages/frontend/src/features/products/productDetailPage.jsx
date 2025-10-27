@@ -7,7 +7,7 @@ import "./productDetailPage.css";
 import { set } from 'mongoose';
 import { Flex, Skeleton } from 'antd';
 
-const PLACEHOLDER_IMAGE = "https://via.placeholder.com/400x400?text=Sin+Imagen";
+const PLACEHOLDER_IMAGE = "/imagenes/noExiste.png";
 
 const formatCurrency = (amount, currencyCode) => {
   const isoCurrency = currencyCode === 'PESO_ARG' ? 'ARS' : currencyCode;
