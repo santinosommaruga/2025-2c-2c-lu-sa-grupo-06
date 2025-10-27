@@ -31,6 +31,14 @@ export const obtenerProductos = async (pagina, filtros = {}) => {
       params.append('orden', filtros.orden); 
     }
 
+    if(filtros.maxPrice){
+      params.append('max_price', filtros.maxPrice);
+    }
+
+    if(filtros.minPrice){
+      params.append('min_price', filtros.minPrice);
+    }
+
     // Añadimos el término de búsqueda SI EXISTE
     if (filtros.search && filtros.search.trim() !== '') {
       params.append('categoria', filtros.search.trim());
