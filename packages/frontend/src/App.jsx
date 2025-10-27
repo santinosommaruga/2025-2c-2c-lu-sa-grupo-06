@@ -14,7 +14,7 @@ import NotificacionesDesplegable from "./components/notificacionesDesplegable/no
 import PerfilLayout from "./features/perfil/perfilLayout.jsx";
 import DatosPersonalesPage from "./features/perfil/datosPersonalesPage/datosPersonalesPage.jsx";
 import HistorialPedidosPage from "./features/perfil/historialPedidosPage/historialPedidosPage.jsx";
-
+import ModificarProducto from "./features/modificarProducto/modificarProducto.jsx"
 
 
 const obtenerCarritoInicial = () => {
@@ -99,6 +99,7 @@ function App() {
         <Route path="/post" element={<Post/>}/>
         <Route path="/login" element={<Login/>}/>
         <Route path="/signup" element={<SignUp/>}/>
+        <Route path="/modificarProducto" element ={<ModificarProducto/>}/>
       </Route>
       <Route path="/perfil" element={<PerfilLayout/>}>
             <Route index element={<DatosPersonalesPage />} />

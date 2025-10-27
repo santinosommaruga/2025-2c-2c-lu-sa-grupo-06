@@ -1,0 +1,221 @@
+body {
+    background-color: #fff;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    margin: 0;
+}
+
+.input-nombre{
+    background-color: #FFF;
+}
+
+.m-main-container {
+    /* Contenedor principal que centra el formulario */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 20px;
+    background-color: #fff;
+}
+
+.m-form-general {
+    /* Contenedor del formulario, dándole un look de "tarjeta" */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 600px;
+    background-color: #e6fdd5;
+}
+
+.m-main-h1 {
+    /* Estilo del título principal */
+    color: rgb(34, 106, 34);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #10530b;
+    padding-bottom: 10px;
+}
+
+/*
+ * ----------------------------------------
+ * ESTILOS DE FORMULARIO: ESTRUCTURA Y CAMPOS
+ * ----------------------------------------
+ */
+
+#product-form > div {
+    /* Espaciado entre grupos de campos */
+    margin-bottom: 20px;
+}
+
+label {
+    /* Estilo base para todas las etiquetas */
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #4a6852;
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    /* Estilo base para todos los inputs, textarea y selects */
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Asegura que padding no aumente el width */
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none; /* Quitar estilos nativos en algunos navegadores */
+    -moz-appearance: none;
+    appearance: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    /* Efecto al enfocar los campos */
+    border-color: #3182ce; /* Azul primario */
+    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.3);
+    outline: none;
+}
+
+textarea {
+    resize: vertical; /* Permite redimensionar solo verticalmente */
+}
+
+/* * ----------------------------------------
+ * GRID PARA PRECIO Y MONEDA
+ * ----------------------------------------
+ */
+
+.m-precio-moneda {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2/3 para precio, 1/3 para moneda */
+    gap: 20px;
+}
+
+/* * ----------------------------------------
+ * ESTILOS ESPECÍFICOS DE CAMPOS
+ * ----------------------------------------
+ */
+
+/* Estilo para la nota debajo del campo de fotos */
+.m-p-fotos {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-top: 5px;
+}
+
+/* Estilos para el campo de tipo "file" (fotos) */
+.m-input-fotos {
+    padding: 10px; /* Un poco menos padding para el file input */
+    background-color: #fcfcfc;
+    cursor: pointer;
+}
+
+
+/*
+ * ----------------------------------------
+ * BOTÓN DE ENVÍO
+ * ----------------------------------------
+ */
+
+.update {
+    /* Botón de acción principal */
+    width: 100%;
+    padding: 15px;
+    background-color: rgb(0,50,0);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 15px;
+    border-radius: 10px;
+    
+}
+
+.update:hover {
+    background-color: rgb(0,70,0); 
+}
+
+.update:active {
+    transform: translateY(1px); /* Efecto de 'presionar' */
+}
+
+/*
+ * ----------------------------------------
+ * ESTILOS DE MENSAJES (ÉXITO/ERROR)
+ * ----------------------------------------
+ */
+
+/* Estilo base para el contenedor del mensaje */
+#message-box {
+    /* Reemplaza: mt-6 p-4 rounded-xl text-center */
+    margin-top: 24px; 
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid transparent; /* Para evitar saltos al cambiar de color */
+}
+
+/* Estilo para mensaje de ÉXITO */
+#message-box.success {
+    /* Reemplaza: bg-green-100 text-green-800 */
+    background-color: #f0fff4; /* Verde muy claro */
+    color: #276749; /* Verde oscuro */
+    border-color: #c6f6d5;
+}
+
+/* Estilo para mensaje de ERROR (simulado) */
+/* NOTA: En el JSX, se usa una clase condicional. Aquí simulamos la clase `error` 
+   que se aplicaría si `message.type` fuera `'error'`. */
+#message-box.error {
+    /* Reemplaza: bg-red-100 text-red-800 */
+    background-color: #fff5f5; /* Rojo muy claro */
+    color: #9b2c2c; /* Rojo oscuro */
+    border-color: #fed7d7;
+}
+
+#message-box p:first-child {
+    /* Reemplaza: font-bold */
+    font-weight: 700;
+}
+
+#message-box .text-sm {
+    /* Estilo para el texto pequeño de simulación */
+    font-size: 0.875rem; /* 14px */
+    margin-top: 8px;
+    color: #48bb78; /* Verde medio (ejemplo para éxito) */
+}
+
+/*
+ * ----------------------------------------
+ * RESPONSIVIDAD (Media Queries)
+ * ----------------------------------------
+ */
+
+@media (max-width: 480px) {
+    .form-general {
+        padding: 20px;
+    }
+
+    .main-h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    
+    .precio-moneda {
+        /* En pantallas muy pequeñas, apilamos Precio y Moneda */
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+}
