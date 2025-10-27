@@ -46,13 +46,12 @@ const Post = () => {
 
                     <div>
                         <label className="label-description">
-                            Descripción{requiredAsterisk}
+                            Descripción
                         </label>
                         <textarea 
                             id="description" 
                             name="description" 
-                            rows="2" 
-                            required
+                            rows="2"
                             className="input-description"
                             placeHolder="..."
                         ></textarea>
@@ -122,12 +121,13 @@ const Post = () => {
                     {/* Stock (OPCIONAL) */}
                     <div>
                         <label className="label-stock">
-                            Stock (Cantidad disponible)
+                            Stock (Cantidad disponible) {requiredAsterisk}
                         </label>
                         <input 
                             type="number" 
                             id="stock" 
                             name="stock" 
+                            required
                             min="1" 
                             placeholder="Ej: 10"
                             className="input-stock"

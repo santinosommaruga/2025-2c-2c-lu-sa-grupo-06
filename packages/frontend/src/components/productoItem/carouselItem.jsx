@@ -25,15 +25,15 @@ const formatCurrency = (amount, currencyCode) => {
 const CarouselItem = ({ producto }) => {
   const { 
     id, 
-    vendedor, 
+    //vendedor, 
     titulo, 
-    descripcion, 
+    //descripcion, 
     categorias, 
     precio, 
     moneda, 
-    stock, 
+    //stock, 
     fotos, 
-    activo 
+    //activo 
   } = producto;
 
   const navigate = useNavigate();

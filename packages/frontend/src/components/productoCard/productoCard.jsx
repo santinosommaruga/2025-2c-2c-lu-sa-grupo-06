@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import CarouselItem from "../productoItem/carouselItem.jsx";
 import "./productoCard.css"; 
 

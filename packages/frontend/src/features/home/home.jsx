@@ -1,6 +1,6 @@
 //import SearchBar from "../../components/headers/Searchbar";
 import ProductoCarousel from "../../components/productoCarousel/productoCarousel.jsx";
-import { obtenerProductos } from "../../services/productosService.js";
+import { obtenerProductos, getProductsSlowly } from "../../services/productosService.js";
 import { Flex, Skeleton, Pagination } from 'antd';
 import React, {useState, useEffect} from "react";
 import ProductoCard from "../../components/productoCard/productoCard.jsx";
@@ -17,11 +17,18 @@ const Home = ({filtro}) => {
     const [mostrarCarousel, setMostrarCarousel] = useState(true);
 
     const cargarProductos = async (paginaActual, filtros) => {
-      setCargando(true);
+      setCargando(true); 
+      try {
       const productosCargados = await obtenerProductos(paginaActual, filtros);
-      setProductos(productosCargados.data || []);
-      setProductosCantidad(productosCargados.total || 0 ); //Obtengo la cantidad de productos que hay en la bdd
-    }
+      const productosTardan = await getProductsSlowly(productosCargados); 
+      setProductos(productosTardan.data || []);
+      setProductosCantidad(productosTardan.total || 0 ); //Obtengo la cantidad de productos que hay en la bdd
+      } catch (error) {
+        console.error("Error al cargar productos:", error);
+      } finally {
+        setCargando(false);
+      }
+   }
 
 
     const handlePageChange = (page) => {
@@ -32,17 +39,11 @@ const Home = ({filtro}) => {
 
 
     useEffect(() => {
-        try{
-            const filtrosParaBackend = {
-                search: filtro ? filtro.toLowerCase().trim() : null,
-                categoria: categoria
-            };
-            cargarProductos(paginaActual, filtrosParaBackend);
-        } catch (error) {
-            console.error("Error al cargar productos:", error);
-        } finally {
-            setCargando(false);
-        }
+        const filtrosParaBackend = {
+            search: filtro ? filtro.toLowerCase().trim() : null,
+            categoria: categoria
+        };
+        cargarProductos(paginaActual, filtrosParaBackend);
     }, [paginaActual, filtro, categoria]); // Vuelve a cargar si CUALQUIERA de estos cambia.
 
 

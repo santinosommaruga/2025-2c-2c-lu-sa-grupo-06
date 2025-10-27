@@ -1,10 +1,10 @@
-import {productos} from "../mockdata/productos.js";
+import { get } from "mongoose";
 const BASE_URL = process.env.REACT_APP_BASE_URL || 'http://localhost:8000'; // Es el puerto en el que levanté el back
 
-export const getProductsSlowly = () => new Promise((resolve) => {
+export const getProductsSlowly = (productos) => new Promise((resolve) => {
   setTimeout(() => {
     resolve(productos)
-  }, 1000)
+  }, 2000)
 })
 
 
@@ -48,8 +48,10 @@ export const obtenerProductos = async (pagina, filtros = {}) => {
     // /api/productos?pagina=1
     // /api/productos?pagina=1&categoria=remeras
     const response = await fetch (`${BASE_URL}/productos?${params.toString()}`);
+
     return await response.json();
 };
+
 
 export const eliminarProducto = async (id) => {
   const response = await fetch(`${BASE_URL}/productos/${id}`, {
@@ -57,6 +59,21 @@ export const eliminarProducto = async (id) => {
   });
   if (!response.ok) {
     throw new Error('Error al eliminar el producto');
+  }
+  return response.json();
+};
+
+
+export const crearProducto = async (productoData) => {
+  const response = await fetch(`${BASE_URL}/productos`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(productoData),
+  });
+  if (!response.ok) {
+    throw new Error('Error al crear el producto');
   }
   return response.json();
 };

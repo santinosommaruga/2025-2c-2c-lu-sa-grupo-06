@@ -1,6 +1,6 @@
 import { notificaciones } from "../mockdata/notificaciones";
 const BASE_URL = process.env.REACT_APP_BASE_URL || 'http://localhost:8000';
-const ID_USUARIO_ACTUAL = '68e44a72aa1d2f4b954609ed' //Esto está re hardcodeado, pero no sé si vamos a implementar ahora lo de los usuarios o no (o si cambia la route del Get notif)
+const ID_USUARIO_ACTUAL = process.env.REACT_APP_ID_USUARIO_ACTUAL; //Esto está re hardcodeado, pero no sé si vamos a implementar ahora lo de los usuarios o no (o si cambia la route del Get notif)
 
 export const getProductsSlowly = () => new Promise((resolve) => {
   setTimeout(() => {
@@ -8,12 +8,8 @@ export const getProductsSlowly = () => new Promise((resolve) => {
   }, 1000)
 })
 
-/**
- * Función para obtener notificaciones con filtrado de leídas/no leídas.
- * @param {string} filtro - 'todas' | 'leidas' | 'noLeidas'
- */
 
-export const obtenerNotificaciones = async (filtro) => {
+export const obtenerNotificaciones = async (filtro) => {  // 'todas' | 'leidas' | 'noLeidas'
     const endpoint = `${BASE_URL}/notificaciones/usuario/${ID_USUARIO_ACTUAL}`;
     let queryString = '';
 
@@ -26,13 +22,11 @@ export const obtenerNotificaciones = async (filtro) => {
     try {
         const response = await fetch(endpoint + queryString);
         
-        // 1. Manejar 204 (No Content)
         if (response.status === 204) {
             console.log("No hay notificaciones para el usuario.");
             return [];
         }
         
-        // 2. Manejar fallos 4xx/5xx (que no lanzan error en el catch con fetch)
         if (!response.ok) {
             // Puedes intentar leer el body si el error tiene un body JSON
             const errorBody = await response.json().catch(() => ({}));
@@ -40,10 +34,8 @@ export const obtenerNotificaciones = async (filtro) => {
             throw new Error(`Fallo en la petición: ${response.status}`);
         }
         
-        // 3. Leer el JSON del body
         const responseJson = await response.json();
         
-        // 4. Devolver la propiedad 'data' del JSON, que contiene el array de notificaciones
         return responseJson.data; 
 
     } catch (error) {
@@ -52,10 +44,7 @@ export const obtenerNotificaciones = async (filtro) => {
     }
 };
 
-/**
- * 
- * @param {string} idNotificacion
- */
+
 export const marcarComoLeida = async (idNotificacion) => {
     const endpoint = `${BASE_URL}/notificaciones/leida/${idNotificacion}`; 
     

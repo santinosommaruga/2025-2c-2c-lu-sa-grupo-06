@@ -77,6 +77,7 @@ useEffect(() => {
 
   }, [id]);
 
+  
   const eliminarProductoConID = async (id) => {
     try {
       await eliminarProducto(id);
@@ -87,8 +88,6 @@ useEffect(() => {
       alert("Error al eliminar el producto");
     }
   };
-
-
 
 
 
