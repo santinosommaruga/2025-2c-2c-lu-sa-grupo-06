@@ -41,7 +41,7 @@ export const obtenerProductos = async (pagina, filtros = {}) => {
 
     // Añadimos el término de búsqueda SI EXISTE
     if (filtros.search && filtros.search.trim() !== '') {
-      params.append('categoria', filtros.search.trim());
+      params.append('titulo', filtros.search.trim());
     }
 
     // Esto crea URLs como:
