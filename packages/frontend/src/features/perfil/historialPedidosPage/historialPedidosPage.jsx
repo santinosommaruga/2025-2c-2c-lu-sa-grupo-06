@@ -143,7 +143,7 @@ const HistorialPedidosPage = () => {
         <div className="historial-pedidos-page">
             <h2>Historial de Pedidos</h2>
 
-            {isLoading ? (
+            {cargando ? (
                 <p className="loading-message">Cargando pedidos...</p>
             ) : pedidos.length === 0 ? (
                 <p className="no-pedidos-message">No tienes pedidos en tu historial.</p>
@@ -178,7 +178,7 @@ const HistorialPedidosPage = () => {
             )}
 
             {/* Paginación */}
-            {!isLoading && totalPaginas > 1 && (
+            {!cargando && totalPaginas > 1 && (
                 <div className="paginacion">
                     <button onClick={() => handlePageChange(paginaActual - 1)} disabled={paginaActual === 1}>
                         Anterior
