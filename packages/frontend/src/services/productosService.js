@@ -51,3 +51,12 @@ export const obtenerProductos = async (pagina, filtros = {}) => {
     return await response.json();
 };
 
+export const eliminarProducto = async (id) => {
+  const response = await fetch(`${BASE_URL}/productos/${id}`, {
+    method: 'DELETE',
+  });
+  if (!response.ok) {
+    throw new Error('Error al eliminar el producto');
+  }
+  return response.json();
+};
