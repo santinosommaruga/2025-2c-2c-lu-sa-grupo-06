@@ -5,14 +5,14 @@ import { FaShoppingCart, FaCalendarAlt, FaDollarSign, FaCircle } from 'react-ico
 // Simulación de datos de pedidos 
 const pedidosMock = {
     pagina: 1,
-    porPagina: 5,
+    porPagina: 4,
     totalPaginas: 2,
-    totalPedidos: 10,
+    totalPedidos: 6,
     data: [
         {
             id: 'pedido-101',
             comprador: 'user-123',
-            nombreComprador: 'Ana Rodríguez',
+            nombreComprador: 'carlos',
             items: [
                 { productoID: 'prod-001', titulo: 'Remera', cantidad: 1, precioUnitario: 1200, monedaProducto: 'REAL', idItemPedido: 'item-1' },
                 { productoID: 'prod-005', titulo: 'Pantalón', cantidad: 1, precioUnitario: 50, monedaProducto: 'REAL', idItemPedido: 'item-2' },
@@ -25,12 +25,60 @@ const pedidosMock = {
         {
             id: 'pedido-102',
             comprador: 'user-123',
-            nombreComprador: 'Ana Rodríguez',
+            nombreComprador: 'Carlos',
+            items: [
+                { productoID: 'prod-002', titulo: 'Remera', cantidad: 1, precioUnitario: 100, monedaProducto: 'REAL', idItemPedido: 'item-3' },
+            ],
+            monedaPedido: 'REAL',
+            estado: 'Confirmado',
+            fecha: '2023-11-01T10:00:00.000Z',
+            total: 100,
+        },
+         {
+            id: 'pedido-102',
+            comprador: 'user-123',
+            nombreComprador: 'Carlos',
             items: [
                 { productoID: 'prod-002', titulo: 'Remera', cantidad: 1, precioUnitario: 100, monedaProducto: 'REAL', idItemPedido: 'item-3' },
             ],
             monedaPedido: 'REAL',
             estado: 'Pendiente',
+            fecha: '2023-11-01T10:00:00.000Z',
+            total: 100,
+        },
+         {
+            id: 'pedido-102',
+            comprador: 'user-123',
+            nombreComprador: 'Carlos',
+            items: [
+                { productoID: 'prod-002', titulo: 'Remera', cantidad: 1, precioUnitario: 100, monedaProducto: 'REAL', idItemPedido: 'item-3' },
+            ],
+            monedaPedido: 'REAL',
+            estado: 'En Preparacion',
+            fecha: '2023-11-01T10:00:00.000Z',
+            total: 100,
+        },
+         {
+            id: 'pedido-102',
+            comprador: 'user-123',
+            nombreComprador: 'Carlos',
+            items: [
+                { productoID: 'prod-002', titulo: 'Remera', cantidad: 1, precioUnitario: 100, monedaProducto: 'REAL', idItemPedido: 'item-3' },
+            ],
+            monedaPedido: 'REAL',
+            estado: 'Cancelado',
+            fecha: '2023-11-01T10:00:00.000Z',
+            total: 100,
+        },
+         {
+            id: 'pedido-102',
+            comprador: 'user-123',
+            nombreComprador: 'Carlos',
+            items: [
+                { productoID: 'prod-002', titulo: 'Remera', cantidad: 1, precioUnitario: 100, monedaProducto: 'REAL', idItemPedido: 'item-3' },
+            ],
+            monedaPedido: 'REAL',
+            estado: 'Enviado',
             fecha: '2023-11-01T10:00:00.000Z',
             total: 100,
         },
@@ -72,7 +120,7 @@ const HistorialPedidosPage = () => {
             case 'Enviado': return 'estado-enviado';
             case 'Cancelado': return 'estado-cancelado';
             case 'Confirmado': return 'estado-confirmado';
-            case 'En Preparacion': return 'estado-en-preparación';
+            case 'En Preparacion': return 'estado-en-preparacion';
             default: return '';
         }
     };
