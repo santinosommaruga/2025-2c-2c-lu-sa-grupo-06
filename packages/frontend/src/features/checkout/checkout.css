@@ -1,3 +1,22 @@
+.main-root {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  background-color: #f4f4f4;
+  min-height: 100vh;
+  
+}
+.f-form-container{
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+}
+
+#container-con-id{
+  background-color: rgb(240, 245, 252);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
 
 .resumen-carrito {
   width: 100%;
@@ -20,21 +39,10 @@
   margin-top: 1rem;
 }
 
-.root {
-  display: flex;
-  justify-content: center;
-  padding: 2rem;
-  background-color: #f4f4f4;
-  min-height: 100vh;
-}
 
-.form-container {
-  padding: 2rem;
-  max-width: 600px;
-  width: 100%;
-  background-color: rgb(240, 245, 252);
-  border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+.resumen-carrito{
+  background-color: rgb(211, 225, 245);
 }
 
 .actions {
@@ -52,6 +60,7 @@
 .info{
   font-size: 0.90rem;
   margin-top: 10px;
+
 }
 
 .pseudoh1{
@@ -60,6 +69,21 @@
   color: var(--third-color);
 }
 
-.resumen-carrito{
-  background-color: rgb(211, 225, 245);
+.campo input[type="text"]{
+  padding: 20px;
+}
+
+.campo input[type="email"]{
+  padding: 12px;
+  padding-left: 20px;
+}
+
+.campo input[type="tel"]{
+  padding: 12px;
+  padding-left: 20px;
+}
+
+.campo input[type="text"], .campo input[type="email"], .campo input[type="tel"]{
+  border: 2px solid rgb(175, 224, 255);
+  border-radius: 4px;
 }

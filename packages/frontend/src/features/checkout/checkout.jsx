@@ -70,8 +70,8 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
   };
 
   return (
-    <div className="root">
-      <Card className="form-container">
+    <div className="main-root">
+      <Card className="f-form-container" id="container-con-id">
         <Typography variant="h5" component="h3" gutterBottom>
           <p className="pseudoh1">Datos de Envío</p>
         </Typography>
