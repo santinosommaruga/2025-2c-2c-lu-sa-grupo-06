@@ -32,7 +32,9 @@
   padding: 2rem;
   max-width: 600px;
   width: 100%;
-  background-color: black;
+  background-color: rgb(240, 245, 252);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .actions {
@@ -40,4 +42,24 @@
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
+}
+
+.campo{
+  padding: 5px;
+
+}
+
+.info{
+  font-size: 0.90rem;
+  margin-top: 10px;
+}
+
+.pseudoh1{
+  font-size: 2rem;
+  text-align: center;
+  color: var(--third-color);
+}
+
+.resumen-carrito{
+  background-color: rgb(211, 225, 245);
 }

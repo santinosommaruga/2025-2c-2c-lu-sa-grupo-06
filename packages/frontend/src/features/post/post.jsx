@@ -2,35 +2,10 @@ import React, { useState, useEffect } from 'react';
 import "./post.css";
 import { obtenerCategorias } from '../../services/categoriasService.js';
 
-// Componente principal de la aplicación
 const Post = () => {
-
-    // Estilo para el asterisco rojo de campos obligatorios
+    
     const requiredAsterisk = <span className="asterisk">*</span>;
 
-    // Función que simula el envío del formulario
-    const handleSubmit = (event) => {
-        event.preventDefault();
-
-        // Recoger datos para la demostración
-        const form = event.target;
-        const productName = form.name.value;
-        const productStock = form.stock.value || 'No especificado';
-        const fileCount = form.photos.files.length;
-        
-        // Mensaje de archivos adjuntos
-        const fileMessage = fileCount > 0 
-            ? `Se adjuntaron ${fileCount} foto${fileCount !== 1 ? 's' : ''}.` 
-            : 'No se adjuntaron fotos.';
-
-        // Desplazarse al mensaje (comportamiento simulado)
-        setTimeout(() => {
-            const messageBox = document.getElementById('message-box');
-            if (messageBox) {
-                messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }, 100);
-    };
 
     const [categorias, setCategorias] = useState([]);
 
@@ -53,11 +28,9 @@ const Post = () => {
             <div className="form-general">
                 <h1 className="main-h1">Publicá tu producto</h1>
 
-                <form id="product-form"onSubmit={handleSubmit}>
-
-              
+                <form id="product-form">
                     <div>
-                        <label htmlFor="name" className="label-nombre">
+                        <label className="label-nombre">
                             Nombre del producto{requiredAsterisk}
                         </label>
                         <input 
@@ -66,12 +39,13 @@ const Post = () => {
                             name="name" 
                             required
                             className="input-nombre"
+                            placeHolder="Nombre..."
                         />
                     </div>
 
 
                     <div>
-                        <label htmlFor="description" className="label-description">
+                        <label className="label-description">
                             Descripción{requiredAsterisk}
                         </label>
                         <textarea 
@@ -80,12 +54,13 @@ const Post = () => {
                             rows="2" 
                             required
                             className="input-description"
+                            placeHolder="..."
                         ></textarea>
                     </div>
 
                     {/* Categoría (OPCIONAL) */}
                     <div>
-                        <label htmlFor="category" className="label-categoria">
+                        <label className="label-categoria">
                             Categoría
                         </label>
                         <select 
@@ -108,7 +83,7 @@ const Post = () => {
 
                     <div className="precio-moneda">
                         <div>
-                            <label htmlFor="price" className="label-price">
+                            <label className="label-price">
                                 Precio{requiredAsterisk}
                             </label>
                             
@@ -120,12 +95,13 @@ const Post = () => {
                                     min="1" 
                                     step="0.01"
                                     className="input-precio"
+                                    placeHolder="0,00"
                                 />
                             
                         </div>
 
                         <div>
-                            <label htmlFor="currency" className="label-moneda">
+                            <label className="label-moneda">
                                 Moneda{requiredAsterisk}
                             </label>
                             <select 
@@ -145,7 +121,7 @@ const Post = () => {
 
                     {/* Stock (OPCIONAL) */}
                     <div>
-                        <label htmlFor="stock" className="label-stock">
+                        <label className="label-stock">
                             Stock (Cantidad disponible)
                         </label>
                         <input 
@@ -160,7 +136,7 @@ const Post = () => {
 
                     
                     <div>
-                        <label htmlFor="photos" className="label-fotos">
+                        <label className="label-fotos">
                             Adjunta fotos del producto
                         </label>
                         <input 
@@ -176,7 +152,6 @@ const Post = () => {
                         </p>
                     </div>
 
-                    {/* Botón de Publicación */}
                     <div>
                         <button type="submit"
                                 className="post">

@@ -4,30 +4,6 @@ import { obtenerCategorias } from '../../services/categoriasService.js';
 
 const ModificarProducto = () => {
 
-    // Función que simula el envío del formulario
-    const handleSubmit = (event) => {
-        event.preventDefault();
-
-        // Recoger datos para la demostración
-        const form = event.target;
-        const productName = form.name.value;
-        const productStock = form.stock.value || 'No especificado';
-        const fileCount = form.photos.files.length;
-        
-        // Mensaje de archivos adjuntos
-        const fileMessage = fileCount > 0 
-            ? `Se adjuntaron ${fileCount} foto${fileCount !== 1 ? 's' : ''}.` 
-            : 'No se adjuntaron fotos.';
-
-        // Desplazarse al mensaje (comportamiento simulado)
-        setTimeout(() => {
-            const messageBox = document.getElementById('message-box');
-            if (messageBox) {
-                messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }, 100);
-    };
-
     const [categorias, setCategorias] = useState([]);
 
     const cargarCategorias = async () => {
@@ -49,9 +25,8 @@ const ModificarProducto = () => {
             <div className="m-form-general">
                 <h1 className="m-main-h1">Modificá tu producto</h1>
 
-                <form id="product-form"onSubmit={handleSubmit}>
+                <form id="product-form">
 
-              
                     <div>
                         <label htmlFor="name" className="label-nombre">
                             Nombre del producto
@@ -172,7 +147,6 @@ const ModificarProducto = () => {
                         </p>
                     </div>
 
-                    {/* Botón de Publicación */}
                     <div>
                         <button type="submit"
                                 className="update">

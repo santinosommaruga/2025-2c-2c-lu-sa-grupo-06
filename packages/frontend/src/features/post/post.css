@@ -14,7 +14,6 @@ body {
 }
 
 .main-container {
-    /* Contenedor principal que centra el formulario */
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -24,7 +23,6 @@ body {
 }
 
 .form-general {
-    /* Contenedor del formulario, dándole un look de "tarjeta" */
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -34,7 +32,7 @@ body {
 }
 
 .main-h1 {
-    /* Estilo del título principal */
+
     color: var(--fourth-color);
     font-size: 2rem;
     font-weight: 700;
@@ -43,19 +41,14 @@ body {
     padding-bottom: 10px;
 }
 
-/*
- * ----------------------------------------
- * ESTILOS DE FORMULARIO: ESTRUCTURA Y CAMPOS
- * ----------------------------------------
- */
 
 #product-form > div {
-    /* Espaciado entre grupos de campos */
+   
     margin-bottom: 20px;
 }
 
 label {
-    /* Estilo base para todas las etiquetas */
+    
     display: block;
     font-size: 0.95rem;
     font-weight: 600;
@@ -63,11 +56,8 @@ label {
     margin-bottom: 8px;
 }
 
-
-
-/* Estilo para el asterisco rojo de campos obligatorios */
 .asterisk {
-    color: #e53e3e; /* Rojo vibrante */
+    color: #e53e3e;
     margin-left: 4px;
     font-weight: 700;
 }
@@ -76,37 +66,29 @@ input[type="text"],
 input[type="number"],
 textarea,
 select {
-    /* Estilo base para todos los inputs, textarea y selects */
     display: block;
     width: 100%;
     padding: 12px 15px;
     border: 1px solid #cbd5e0;
     border-radius: 8px;
     font-size: 1rem;
-    box-sizing: border-box; /* Asegura que padding no aumente el width */
+    box-sizing: border-box;
     transition: border-color 0.2s, box-shadow 0.2s;
-    -webkit-appearance: none; /* Quitar estilos nativos en algunos navegadores */
-    -moz-appearance: none;
-    appearance: none;
+
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-    /* Efecto al enfocar los campos */
     border-color: #3182ce; /* Azul primario */
     box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.3);
     outline: none;
 }
 
 textarea {
-    resize: vertical; /* Permite redimensionar solo verticalmente */
+    resize: vertical; /*redimensiona solo verticalmente */
 }
 
-/* * ----------------------------------------
- * GRID PARA PRECIO Y MONEDA
- * ----------------------------------------
- */
 
 .precio-moneda {
     display: grid;
@@ -114,31 +96,19 @@ textarea {
     gap: 20px;
 }
 
-/* * ----------------------------------------
- * ESTILOS ESPECÍFICOS DE CAMPOS
- * ----------------------------------------
- */
-
-/* Estilo para la nota debajo del campo de fotos */
 .p-fotos {
     font-size: 0.85rem;
     color: #718096;
     margin-top: 5px;
 }
 
-/* Estilos para el campo de tipo "file" (fotos) */
 .input-fotos {
-    padding: 10px; /* Un poco menos padding para el file input */
+    padding: 10px; /* menos padding para el file input */
     background-color: #fcfcfc;
     cursor: pointer;
 }
 
 
-/*
- * ----------------------------------------
- * BOTÓN DE ENVÍO
- * ----------------------------------------
- */
 
 .post {
     /* Botón de acción principal */
@@ -176,7 +146,6 @@ textarea {
     }
     
     .precio-moneda {
-        /* En pantallas muy pequeñas, apilamos Precio y Moneda */
         grid-template-columns: 1fr; 
         gap: 15px;
     }

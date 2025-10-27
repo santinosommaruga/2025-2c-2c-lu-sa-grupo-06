@@ -4,7 +4,7 @@
     align-items: center;
     min-height: calc(100vh - 150px); /* Ajusta a la altura de la ventana menos el header/footer */
     padding: 20px;
-    background-color: #f4f7f6; /* Color de fondo suave */
+    background-color: #f4f7f6;
 }
 
 .login-box {
@@ -28,12 +28,9 @@
 
 .login-icon {
     margin-right: 10px;
-    color: #435971; /* Color principal de la marca, si tienes uno */
+    color: #435971;
 }
 
-/* ---------------------------------- */
-/* Campos de Entrada                  */
-/* ---------------------------------- */
 .input-group {
     display: flex;
     align-items: center;
@@ -60,12 +57,9 @@
     border: none;
     padding: 5px 0;
     font-size: 1em;
-    outline: none; /* Quita el borde de foco por defecto del navegador */
+    outline: none; 
 }
 
-/* ---------------------------------- */
-/* Botón y Enlaces                    */
-/* ---------------------------------- */
 .login-button {
     width: 100%;
     padding: 12px;
@@ -88,7 +82,7 @@
     color: #007bff;
     text-decoration: none;
     font-size: 0.9em;
-    display: block; /* Para que cada enlace ocupe su propia línea */
+    display: block; 
     margin-top: 10px;
 }
 
@@ -116,8 +110,6 @@
     color: #000000;
 }
 
-
-/* Media Query opcional para dispositivos muy pequeños */
 @media (max-width: 480px) {
     .login-box {
         padding: 30px 20px;

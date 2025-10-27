@@ -101,6 +101,7 @@ useEffect(() => {
 
   const agregarAlCarrito = () => {
     actualizarCarrito(conCantidad(cantidad, producto));
+    alert("Agregado al carrito correctamente");
     navigate("/"); 
   };
 

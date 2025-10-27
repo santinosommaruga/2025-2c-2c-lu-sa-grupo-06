@@ -73,7 +73,7 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
     <div className="root">
       <Card className="form-container">
         <Typography variant="h5" component="h3" gutterBottom>
-          Datos de Envío
+          <p className="pseudoh1">Datos de Envío</p>
         </Typography>
         
         <div className="resumen-carrito">
@@ -93,71 +93,84 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
         
         <Divider style={{ margin: '2rem 0' }} />
 
+        <p className="info">Ya casi estamos! Por favor, complete sus datos personales para finalizar la compra.</p>
         <form>
           <TextField
-            label="Nombre"
+            placeholder="Nombre" 
             required
             fullWidth
             margin="normal"
+            type="text"
             value={campos.nombre.valor}
             onChange={setValorDe('nombre')}
+            className="campo"
           />
+
           <TextField
-            label="Apellido"
+            placeholder="Apellido"
             required
             fullWidth
             margin="normal"
+            type="text"
             value={campos.apellido.valor}
             onChange={setValorDe('apellido')}
+            className="campo"
           />
           <TextField
-            label="Email"
+            placeholder="Email"
             required
             fullWidth
             margin="normal"
             type="email"
             value={campos.email.valor}
             onChange={setValorDe('email')}
+            className="campo"
           />
           <TextField
-            label="Teléfono"
+            placeholder="Teléfono"
             required
             fullWidth
             margin="normal"
             type="tel"
             value={campos.telefono.valor}
             onChange={setValorDe('telefono')}
+            className="campo"
           />
           <TextField
-            label="Dirección (Calle y número)"
+            placeholder="Dirección (Calle y número)"
             required
             fullWidth
             margin="normal"
             value={campos.direccion.valor}
             onChange={setValorDe('direccion')}
+            className="campo"
           />
           <TextField
-            label="Piso / Departamento (Opcional)"
+            placeholder="Piso / Departamento (Opcional)"
             fullWidth
             margin="normal"
             value={campos.pisoDepto.valor}
             onChange={setValorDe('pisoDepto')}
+            className="campo"
           />
           <TextField
-            label="Ciudad"
+            placeholder="Ciudad"
             required
             fullWidth
             margin="normal"
+            type="text"
             value={campos.ciudad.valor}
             onChange={setValorDe('ciudad')}
+            className="campo"
           />
           <TextField
-            label="Código Postal"
+            placeholder="Código Postal"
             required
             fullWidth
             margin="normal"
             value={campos.codigoPostal.valor}
             onChange={setValorDe('codigoPostal')}
+            className="campo"
           />
 
           <div className="actions">
