@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { FaEnvelope, FaLock, FaUser } from 'react-icons/fa';
-import "./formularioLogin.css";
+import "./formulario.css";
 
 const Login = () => {
-    // 1. Estados para manejar los datos del formulario
+    
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
@@ -23,6 +23,8 @@ const Login = () => {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required
+                            aria-required="true"
+                            aria-label="Correo Electrónico"
                         />
                     </div>
 
@@ -34,15 +36,17 @@ const Login = () => {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
+                            aria-required="true"
+                            aria-label="Contraseña"
                         />
                     </div>
                     
-                    <button type="submit" className="login-button">
+                    <button type="submit" className="login-button" aria-label="Entrar a tu cuenta">
                         Entrar
                     </button>
                     
                     <div className="login-links">
-                        <p className="no-account">¿No tienes cuenta?</p> <a href="/signup">Regístrate</a>
+                        <p className="no-account">¿No tienes cuenta?</p> <a href="/signup" aria-label="Ir a la página de registro">Regístrate</a>
                     </div>
 
                 </form>

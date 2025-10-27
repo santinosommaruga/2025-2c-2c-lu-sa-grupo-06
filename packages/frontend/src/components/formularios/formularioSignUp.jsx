@@ -1,5 +1,5 @@
 import React from "react";
-import "./formularioLogin.css";
+import "./formulario.css";
 import { TextField } from "@mui/material";
 import { useState } from "react";
 
@@ -28,6 +28,8 @@ const FormularioSignUp = () => {
                                     onChange={(e)=>{setNombre(e.target.value)}
                                     }
                                     required
+                                    aria-required="true"
+                                    aria-label="Nombre"
                                 />
                             </div>
                             
@@ -39,6 +41,8 @@ const FormularioSignUp = () => {
                                     onChange={(e)=>{setApellido(e.target.value)}
                                     }
                                     required
+                                    aria-required="true"
+                                    aria-label="Apellido"
                                 />
                             </div>
 
@@ -50,6 +54,8 @@ const FormularioSignUp = () => {
                                     onChange={(e) =>{setTelefono(e.target.value)}}
                                     required
                                     pattern="[\d\s\-\(\)]{7,15}" 
+                                    aria-required="true"
+                                    aria-label="Número de teléfono"
                                 />
                             </div>
                             
@@ -60,6 +66,8 @@ const FormularioSignUp = () => {
                                     value={email}
                                     onChange={(e) => {setEmail(e.target.value)}}
                                     required
+                                    aria-label="Correo Electrónico"
+                                    autoComplete="email"
                                 />
                             </div>
         
@@ -70,15 +78,17 @@ const FormularioSignUp = () => {
                                     value={password}
                                     onChange={(e) =>{setPassword(e.target.value)}}
                                     required
+                                    aria-required="true"
+                                    aria-label="Contraseña"
                                 />
                             </div>
 
-                            <button type="submit" className="login-button">
+                            <button type="submit" className="login-button" aria-label="Crear cuenta">
                                 Crear
                             </button>
                             
                             <div className="volver">
-                                <a href="/">Volver al inicio</a>
+                                <a href="/" aria-label="Volver a la página de inicio">Volver al inicio</a>
                     </div>
                         </form>
                     </div>
@@ -88,4 +98,4 @@ const FormularioSignUp = () => {
     
 }
 
-export default FormularioSignUp;
+export default FormularioSignUp; 

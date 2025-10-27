@@ -160,7 +160,7 @@ export default function ProductsPage( ) {
     }
     
     return (
-        <div className="products-page-container">
+        <div className="products-page-container" aria-label="Listado de productos">
             <div className="content-layout">
                 
                 <aside className="filter-sidebar">
@@ -176,6 +176,8 @@ export default function ProductsPage( ) {
                                         value={categoria.nombre}
                                         checked={filtrosSeleccionados.includes(categoria.nombre)}
                                         onChange={() => handleCategoriaChange(categoria.nombre)}
+                                        aria-checked={filtrosSeleccionados.includes(categoria.nombre)}
+                                        aria-label={`Filtrar por categoría ${categoria.nombre}`}
                                     />
                                     {categoria.nombre}
                                 </label>
@@ -194,7 +196,8 @@ export default function ProductsPage( ) {
                                         value={tiposDeOrdenes[0]}
                                         checked={orden === "precio_asc"}
                                         onChange={() => handleOrdenChange("precio_asc")}
-                    
+                                        aria-checked={orden === "precio_asc"}
+                                        aria-label="Ordenar por menor precio"
                                     />Menor precio
                                 </label>
                             </div>
@@ -206,7 +209,8 @@ export default function ProductsPage( ) {
                                         value={tiposDeOrdenes[1]}
                                         checked={orden === "precio_desc"}
                                         onChange={() => handleOrdenChange("precio_desc")}
-                    
+                                        aria-checked={orden === "precio_desc"}
+                                        aria-label="Ordenar por mayor precio"
                                     />Mayor precio
                                 </label>
                             </div>
@@ -218,7 +222,8 @@ export default function ProductsPage( ) {
                                         value={tiposDeOrdenes[2]}
                                         checked={orden === "ventas_desc"}
                                         onChange={() => handleOrdenChange("ventas_desc")}
-                    
+                                        aria-checked={orden === "ventas_desc"}
+                                        aria-label="Ordenar por mas vendidos"
                                     />Mas vendidos
                                 </label>
                             </div>
@@ -233,6 +238,7 @@ export default function ProductsPage( ) {
                                         value={maxPrice || ''}
                                         onChange={(e) => handleOtrosFiltrosChange(e.target.value, "max_price")}
                                         style={{ width: '80px', marginLeft: '5px' }}
+                                        aria-label="Filtrar por precio máximo"
                                     />
                                 </label>
                             </div>
@@ -246,6 +252,7 @@ export default function ProductsPage( ) {
                                         value={minPrice || ''}
                                         onChange={(e) => handleOtrosFiltrosChange(e.target.value, "min_price")}
                                         style={{ width: '80px', marginLeft: '5px' }}
+                                        aria-label="Filtrar por precio mínimo"
                                     />
                                 </label>
                             </div>
@@ -267,6 +274,7 @@ export default function ProductsPage( ) {
                                 total={productosCantidad} 
                                 pageSize={10} 
                                 onChange={handlePageChange}
+                                aria-label="Paginación de productos"
                             />
                         </>
                     ) : (

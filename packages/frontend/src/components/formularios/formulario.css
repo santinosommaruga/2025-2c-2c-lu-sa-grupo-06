@@ -2,7 +2,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: calc(100vh - 150px); /* Ajusta a la altura de la ventana menos el header/footer */
+    min-height: calc(100vh - 150px); 
     padding: 20px;
     background-color: #f4f7f6;
 }
@@ -13,7 +13,7 @@
     border-radius: 10px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     width: 100%;
-    max-width: 400px; /* Limita el ancho en pantallas grandes */
+    max-width: 400px; 
     text-align: center;
 }
 
@@ -51,14 +51,46 @@
     margin-right: 10px;
     font-size: 1.1em;
 }
-
+/*
 .input-group input {
-    flex-grow: 1; /* Permite que el input ocupe el espacio restante */
-    border: none;
+    flex-grow: 1;
+    border: none; 
+    background-color: transparent; 
+    outline: none;
     padding: 5px 0;
     font-size: 1em;
-    outline: none; 
+}*/
+
+.input-group input {
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    padding: 10px 0;         
+    font-size: 1em;
+    line-height: 1.5;        
+    height: 40px;            
+    color: #333;
+    appearance: none;
 }
+
+
+/*
+.input-group input {
+    flex-grow: 1;
+    border: none;                 
+    background: transparent;      
+    outline: none;                
+    box-shadow: none;             
+    padding: 5px 0;
+    font-size: 1em;
+    color: #333;
+    appearance: none;             
+}
+*/
+
 
 .login-button {
     width: 100%;
@@ -97,8 +129,18 @@
     text-decoration: underline;
 }
 
+/*
 .input-group [type="email"], [type="password"], [type= "text"], [type= "tel"]{
     background-color: #EEEEEE;
+}*/
+
+.input-group [type="email"],
+.input-group [type="password"],
+.input-group [type="text"],
+.input-group [type="tel"] {
+    background: transparent; 
+    border: none;            
+    box-shadow: none;
 }
 
 .no-account{
