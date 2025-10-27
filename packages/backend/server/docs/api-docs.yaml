@@ -448,6 +448,49 @@ paths:
           description: Ok
         '400':
           description: Error en la solicitud (datos invalidos)
+  
+  /categorias:
+    get:
+      tags:
+        - Categorias
+      summary: Obtener todas las categorías
+      description: Obtiene una lista de todas las categorías disponibles en el sistema.
+      responses:
+        '200':
+          description: Lista de categorías obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Categoria'
+        '204':
+          description: No hay categorías disponibles
+  
+  /categorias/{id}:
+    get:
+      tags:
+        - Categorias
+      summary: Obtener una categoría por ID
+      description: Obtiene los detalles de una categoría específica por su ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la categoría a obtener.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Categoría obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Categoria'
+        '404':
+          description: Categoría no encontrada
+          
 
     
 
@@ -686,6 +729,53 @@ components:
           type: number
           description: Cantidad disponible en stock
           example: 45
+        categorias:
+          type: array
+          description: Categorías a las que pertenece el producto
+          items:
+            $ref: '#/components/schemas/Categoria'
+        fotos:
+          type: array
+          description: URLs de las fotos del producto
+          items:
+            type: string
+            format: uri
+            example: 'https://example.com/foto1.jpg'
+        activo:
+          type: boolean
+          description: Indica si el producto está activo o inactivo
+          example: true
+
+
+    ProductoCreado:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID del producto
+          example: 66f0a67b1b8f9c001234abcd
+        vendedor:
+          $ref: '#/components/schemas/Usuario'
+        titulo:
+          type: string
+          description: Título del producto
+          example: Camiseta Deportiva
+        descripcion:
+          type: string
+          description: Descripción del producto
+          example: Camiseta deportiva de alta calidad, ideal para actividades físicas.
+        precio:
+          type: number
+          description: Precio del producto
+          example: 1500.75
+        moneda:
+          type: string
+          enum: ['Peso_Arg', 'Dolar_Usa', 'REAL']
+          example: REAL
+        stock:
+          type: number
+          description: Cantidad disponible en stock
+          example: 50
         categorias:
           type: array
           description: Categorías a las que pertenece el producto

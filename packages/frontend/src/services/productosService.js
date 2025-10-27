@@ -4,7 +4,7 @@ const BASE_URL = process.env.REACT_APP_BASE_URL || 'http://localhost:8000'; // E
 export const getProductsSlowly = (productos) => new Promise((resolve) => {
   setTimeout(() => {
     resolve(productos)
-  }, 2000)
+  }, 1000)
 })
 
 

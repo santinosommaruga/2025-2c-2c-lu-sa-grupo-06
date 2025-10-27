@@ -71,7 +71,7 @@ const Home = ({filtro}) => {
           <>
             {!filtro && !categoria && mostrarCarousel && (
               <div>
-                <ProductoCarousel productos={productos} />
+                <ProductoCarousel productos={productos.slice(0, 5)} /> 
               </div>
             )}
             
