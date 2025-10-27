@@ -80,7 +80,7 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-    border-color: #3182ce; /* Azul primario */
+    border-color: #3182ce;
     box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.3);
     outline: none;
 }
@@ -111,7 +111,6 @@ textarea {
 
 
 .post {
-    /* Botón de acción principal */
     width: 100%;
     padding: 15px;
     background-color: var(--third-color); 
@@ -131,7 +130,7 @@ textarea {
 }
 
 .post:active {
-    transform: translateY(1px); /* Efecto de 'presionar' */
+    transform: translateY(1px);
 }
 
 

@@ -97,6 +97,8 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
         <form>
           <TextField
             placeholder="Nombre" 
+            aria-label="Nombre"
+            aria-required="true"
             required
             fullWidth
             margin="normal"
@@ -108,6 +110,8 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
 
           <TextField
             placeholder="Apellido"
+            aria-label="Apellido"
+            aria-required="true"
             required
             fullWidth
             margin="normal"
@@ -118,6 +122,8 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
           />
           <TextField
             placeholder="Email"
+            aria-label="Email de contacto"
+            aria-required="true"
             required
             fullWidth
             margin="normal"
@@ -128,6 +134,8 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
           />
           <TextField
             placeholder="Teléfono"
+            aria-label="Telefono de contacto"
+            aria-required="true"
             required
             fullWidth
             margin="normal"
@@ -138,6 +146,8 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
           />
           <TextField
             placeholder="Dirección (Calle y número)"
+            aria-label="Tu direccion, con calle y numero incluidos"
+            aria-required="true"
             required
             fullWidth
             margin="normal"
@@ -147,6 +157,7 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
           />
           <TextField
             placeholder="Piso / Departamento (Opcional)"
+            aria-label="Piso y departamento, campo opcional"
             fullWidth
             margin="normal"
             value={campos.pisoDepto.valor}
@@ -155,6 +166,8 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
           />
           <TextField
             placeholder="Ciudad"
+            aria-label="Ciudad"
+            aria-required="true"
             required
             fullWidth
             margin="normal"
@@ -165,6 +178,8 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
           />
           <TextField
             placeholder="Código Postal"
+            aria-abel="Código Postal"
+            aria-required="true"
             required
             fullWidth
             margin="normal"

@@ -21,7 +21,7 @@ const Post = () => {
             console.error("Error al cargar categorías:", error);
         }
         }, [])
-
+    
     return (
         <div className="main-container"> 
 
@@ -40,6 +40,7 @@ const Post = () => {
                             required
                             className="input-nombre"
                             placeHolder="Nombre..."
+                            aria-required="true"
                         />
                     </div>
 
@@ -54,6 +55,7 @@ const Post = () => {
                             rows="2"
                             className="input-description"
                             placeHolder="..."
+                            aria-required="false"
                         ></textarea>
                     </div>
 
@@ -67,10 +69,11 @@ const Post = () => {
                             name="category" 
                             defaultValue=""
                             className="input-categoria"
+                            aria-required="false"
                         >
                             <option value="">Selecciona una Categoría (opcional)</option>
         
-                            {/* Aquí generamos las opciones dinámicamente */}
+                            
                             {categorias.map((categoria) => (
                                 <option key={categoria._id} value={categoria._id}>
                                     {categoria.nombre}
@@ -90,7 +93,8 @@ const Post = () => {
                                     type="number" 
                                     id="price" 
                                     name="price" 
-                                    required 
+                                    required
+                                    aria-required="true" 
                                     min="1" 
                                     step="0.01"
                                     className="input-precio"
@@ -107,6 +111,7 @@ const Post = () => {
                                 id="currency" 
                                 name="currency" 
                                 required
+                                aria-required="true"
                                 defaultValue=""
                                 className="input-moneda"
                             >
@@ -118,7 +123,6 @@ const Post = () => {
                         </div>
                     </div>
 
-                    {/* Stock (OPCIONAL) */}
                     <div>
                         <label className="label-stock">
                             Stock (Cantidad disponible) {requiredAsterisk}
@@ -131,6 +135,7 @@ const Post = () => {
                             min="1" 
                             placeholder="Ej: 10"
                             className="input-stock"
+                            aria-required="true"
                         />
                     </div>
 
@@ -146,6 +151,7 @@ const Post = () => {
                             accept="image/*" 
                             multiple
                             className="input-fotos"
+                            aria-required="false"
                         />
                         <p className="p-fotos">
                             Puedes seleccionar una o más imágenes.
@@ -153,8 +159,7 @@ const Post = () => {
                     </div>
 
                     <div>
-                        <button type="submit"
-                                className="post">
+                        <button type="submit" aria-label="Publicar Producto" className="post" href="/">
                             Publicar
                         </button>
                     </div>

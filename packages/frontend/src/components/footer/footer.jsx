@@ -12,21 +12,21 @@ const Footer = () => {
                 <div className="footer-section customer-service">
                     <h3>Ayuda y Soporte</h3>
                     <ul>
-                        <li><a href="/contacto">Contáctanos</a></li>
-                        <li><a href="/preguntas-frecuentes">Preguntas Frecuentes (FAQ)</a></li>
-                        <li><a href="/envios">Guía rápida de uso</a></li> 
+                        <li><a href="/contacto" aria-label="Contactarse con tienda sol">Contáctanos</a></li>
+                        <li><a href="/preguntas-frecuentes" aria-label="Preguntas frecuentes">Preguntas Frecuentes (FAQ)</a></li>
+                        <li><a href="/#" aria-label="Guia rapida de uso">Guía rápida de uso</a></li> 
                         {/* por ahi podemos incluir una pantalla con un texto bien simple de los pasos para comprar un producto, si nos llega a quedar tiempo */}
-                        <li><a href="/devoluciones">Cambios y Devoluciones</a></li>
+                        <li><a href="/devoluciones" aria-label="Cambios y devoluciones">Cambios y Devoluciones</a></li>
                     </ul>
                 </div>
                
                 <div className="footer-section contact-social">
                     <h3>Tienda Sol</h3>
                     <p className="contact-info">
-                        <FaEnvelope /> <a href="mailto:contacto@tiendasol.com">consultas@tiendasol.com</a>
+                        <FaEnvelope /> <a href="mailto:contacto@tiendasol.com" aria-label="Email para contactarse Tienda Sol">consultas@tiendasol.com</a>
                     </p>
                     <p className="contact-info">
-                        <FaMapMarkerAlt/> <a href="https://share.google/8j7Ji9vFSOyfsbTMR">Av. Medrano 951, CABA</a>
+                        <FaMapMarkerAlt/> <a href="https://share.google/8j7Ji9vFSOyfsbTMR" aria-label="Sucursal de Tienda Sol">Av. Medrano 951, CABA</a>
                     </p>
 
                     <div className="social-icons">
