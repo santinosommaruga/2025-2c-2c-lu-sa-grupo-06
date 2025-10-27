@@ -27,6 +27,10 @@ export const obtenerProductos = async (pagina, filtros = {}) => {
       params.append('categoria', filtros.categoria);
     }
 
+    if (filtros.orden) {
+      params.append('orden', filtros.orden); 
+    }
+
     // Añadimos el término de búsqueda SI EXISTE
     if (filtros.search && filtros.search.trim() !== '') {
       params.append('categoria', filtros.search.trim());
@@ -38,3 +42,4 @@ export const obtenerProductos = async (pagina, filtros = {}) => {
     const response = await fetch (`${BASE_URL}/productos?${params.toString()}`);
     return await response.json();
 };
+

@@ -4,7 +4,7 @@ import './productsPage.css';
 import { obtenerProductos } from "../../services/productosService.js"; 
 import { Flex, Skeleton, Pagination } from 'antd';
 import { obtenerCategorias } from '../../services/categoriasService.js';
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
 
 export default function ProductsPage( ) {
     const [productos, setProductos] = useState([]);
@@ -13,10 +13,14 @@ export default function ProductsPage( ) {
     const [paginaActual, setPaginaActual] = useState(1);
     const [categorias, setCategorias] = useState([]);
 
+    const [searchParams] = useSearchParams();
+    const orden  = searchParams.get('orden');
     const { categoria } = useParams();
     const navigate = useNavigate();
 
     const [filtrosSeleccionados, setFiltrosSeleccionados] = useState([]); 
+
+    const tiposDeOrdenes = ["precio_asc", "precio_desc", "ventas_desc"];
 
     const cargarProductos = async (pagina, filtros) => {
         setCargando(true);
@@ -42,12 +46,13 @@ export default function ProductsPage( ) {
     }
 
 
-
+    // Se activa cuando se carga la pagina y se traen las categorias del back
     useEffect(() => {
         cargarCategorias();
     }, []);
 
-
+    // Se activa cuando se modifica la variable categoria. Se verifica que sea una de las categorias que traemos del back
+    // y luego setea la variable filtrosSeleccionados con la categoria que se selecciono
     useEffect(() => { //EFFECT 2
         // Solo actúa si tenemos una categoría en la URL y la lista de categorías ya cargó
         if (categoria && categorias.length > 0) {
@@ -62,7 +67,14 @@ export default function ProductsPage( ) {
                 setFiltrosSeleccionados([]);
             }
         }
-    }, [categoria, categorias]); // <-- Se ejecuta cuando 'categoria' (URL) o 'categorias' (fetch) cambian
+        /*
+        if (orden){
+            if(tiposDeOrdenes.includes(orden)){
+                setFiltrosSeleccionados(filtrosSeleccionados.concat(orden))
+            }
+        }
+        */
+    }, [categoria, categorias, orden]); // <-- Se ejecuta cuando 'categoria' (URL) o 'categorias' (fetch) cambian
 
     
     useEffect(() => {
@@ -72,15 +84,16 @@ export default function ProductsPage( ) {
 
         const filtrosParaBackend = {
             categoria: filtrosSeleccionados, 
+            orden: orden || undefined
         };
         
         cargarProductos(paginaActual, filtrosParaBackend);
         
-    }, [paginaActual, filtrosSeleccionados, categoria, categorias]);
+    }, [paginaActual, filtrosSeleccionados, categoria, categorias, orden]);
 
 
 
-    const handleFiltroChange = (nombreCategoria) => {
+    const handleCategoriaChange = (nombreCategoria) => {
         const isDeselecting = categoria && categoria.toLowerCase() === nombreCategoria.toLowerCase();
 
         if (isDeselecting) {
@@ -91,6 +104,54 @@ export default function ProductsPage( ) {
         }
     };
     
+    /*
+    const handleOrdenChange = (tipoOrden) => {
+        const isDeselecting = orden && orden.toLowerCase() === tipoOrden.toLowerCase();
+
+        if(isDeselecting){
+
+            if(categoria){
+                const categoriaMinuscula = categoria.toLowerCase();
+                navigate(`/productosFiltrados/${categoriaMinuscula}`);
+            } else{
+                navigate('/productos'); 
+            }
+
+        } else{
+
+            if(categoria){
+                const categoriaMinuscula = categoria.toLowerCase();
+                const ordenMinuscula = tipoOrden.toLowerCase();
+                navigate(`/productosFiltrados/${categoriaMinuscula}?orden=${ordenMinuscula}`);
+            } else{
+                const ordenMinuscula = tipoOrden.toLowerCase();
+                navigate(`/productos?orden=${ordenMinuscula}`); 
+            }
+
+        }
+
+    }
+    */
+    const handleOrdenChange = (tipoOrden) => {
+        const isCurrentlySelected = orden && orden.toLowerCase() === tipoOrden.toLowerCase();
+        
+        // Determina la ruta base para mantener el filtro de categoría si existe
+        const baseRuta = categoria 
+            ? `/productosFiltrados/${categoria}` 
+            : '/productos';
+
+        if (isCurrentlySelected) {
+            // DESELECCIONAR: Navega a la ruta base sin el query parameter (?orden=...)
+            navigate(baseRuta);
+        } else {
+            // SELECCIONAR/CAMBIAR: Navega a la ruta base con el nuevo query parameter
+            navigate(`${baseRuta}?orden=${tipoOrden.toLowerCase()}`); 
+        }
+
+        setPaginaActual(1); // Reiniciar página al cambiar orden
+    }
+    
+
     const handlePageChange = (page) => {
         setPaginaActual(page);
     };
@@ -122,13 +183,50 @@ export default function ProductsPage( ) {
                                         type="checkbox"
                                         value={categoria.nombre}
                                         checked={filtrosSeleccionados.includes(categoria.nombre)}
-                                        onChange={() => handleFiltroChange(categoria.nombre)}
+                                        onChange={() => handleCategoriaChange(categoria.nombre)}
                                     />
                                     {categoria.nombre}
                                 </label>
                             </div>
                         ))}
-                        
+                        <h3 className="filter-category-title">Ordenar por</h3>
+                            <div key={"precio_asc"} className="filter-item">
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value={tiposDeOrdenes[0]}
+                                        checked={orden === "precio_asc"}
+                                        onChange={() => handleOrdenChange("precio_asc")}
+                    
+                                    />Menor precio
+                                </label>
+                            </div>
+                            
+                            <div key={"precio_desc"} className="filter-item">
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value={tiposDeOrdenes[1]}
+                                        checked={orden === "precio_desc"}
+                                        onChange={() => handleOrdenChange("precio_desc")}
+                    
+                                    />Mayor precio
+                                </label>
+                            </div>
+                            
+                            <div key={"ventas_desc"} className="filter-item">
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value={tiposDeOrdenes[2]}
+                                        checked={orden === "ventas_desc"}
+                                        onChange={() => handleOrdenChange("ventas_desc")}
+                    
+                                    />Mas vendidos
+                                </label>
+                            </div>
+
+
                         {categorias.length === 0 && (
                             <p>No hay categorías disponibles.</p>
                         )}
