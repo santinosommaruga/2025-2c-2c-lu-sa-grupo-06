@@ -106,7 +106,7 @@ export default function ProductsPage( ) {
             navigate('/productos'); 
         } else {
             const categoriaMinuscula = nombreCategoria.toLowerCase();
-            navigate(`/productosFiltrados/${categoriaMinuscula}`);
+            navigate(`/busqueda-productos/${categoriaMinuscula}`);
         }
     };
     
@@ -114,7 +114,7 @@ export default function ProductsPage( ) {
         const isCurrentlySelected = orden && orden.toLowerCase() === tipoOrden.toLowerCase();
         
         const baseRuta = categoria 
-            ? `/productosFiltrados/${categoria}` 
+            ? `/busqueda-productos/${categoria}` 
             : '/productos';
 
         if (isCurrentlySelected) {
@@ -142,7 +142,7 @@ export default function ProductsPage( ) {
             }
 
             const baseRuta = categoria 
-                ? `/productosFiltrados/${categoria}` 
+                ? `/busqueda-productos/${categoria}` 
                 : '/productos';
             
             navigate(`${baseRuta}?${newSearchParams.toString()}`);

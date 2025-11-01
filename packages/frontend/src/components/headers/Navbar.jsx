@@ -6,30 +6,6 @@ import { Link } from 'react-router-dom';
 import './Navbar.css'; 
 
 
-
-const MenuItem = ({ categoria }) => {
-    const tieneSubMenu = categoria.subcategorias && categoria.subcategorias.length > 0; // Tiene subcategorias?
-
-    const nombreCategoria = categoria.nombre.toLowerCase();
-
-    return (
-        <li className={tieneSubMenu ? 'tiene-desplegable' : ''}>
-            <Link to={`/productosFiltrados/${nombreCategoria}`}>{categoria.nombre}</Link>
-
-            {tieneSubMenu && (
-                <ul className="submenu">
-                    {categoria.subcategorias.map(subItem => (
-                        <MenuItem key={subItem.id} categoria={subItem} />
-                    ))}
-                </ul>
-            )}
-        </li>
-    );
-};
-
-
-
-
 const Navbar = () => {
     const [menuAbierto, setMenuAbierto] = useState(false);
     const [categorias, setCategorias] = useState([]);
@@ -68,8 +44,13 @@ const Navbar = () => {
                 <ul className={`nav-links ${menuAbierto ? 'is-open' : ''}`}>
                     <li><Link to="/productos">TODOS LOS PRODUCTOS</Link></li>
 
+                    
                     {categorias.map(categoria => (
-                        <MenuItem key={categoria.id} categoria={categoria} />
+                        <li key={categoria.id}>
+                            <Link to={`/busqueda-productos/${categoria.nombre.toLowerCase()}`}>
+                                {categoria.nombre}
+                            </Link>
+                        </li>
                     ))}
 
                 </ul>

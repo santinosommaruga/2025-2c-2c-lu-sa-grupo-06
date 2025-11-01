@@ -1,137 +1,180 @@
+
 body {
-    background-color: #fff;
-    font-family: 'Arial', sans-serif;
-    color: #333;
-    margin: 0;
+  background-color: #f4f4f4; 
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  margin: 0;
 }
 
-.input-nombre{
-    background-color: #FFF;
-}
 
 .m-main-container {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-    padding-top: 20px;
-    background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 2rem; 
+  background-color: #f4f4f4; 
 }
 
 .m-form-general {
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    width: 100%;
-    max-width: 600px;
-    background-color: #e6fdd5;
+  padding: 2rem; 
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); 
+  width: 100%;
+  max-width: 600px;
+  background-color: rgb(240, 245, 252); 
 }
 
 .m-main-h1 {
-    color: rgb(34, 106, 34);
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 30px;
-    border-bottom: 2px solid #10530b;
-    padding-bottom: 10px;
+  color: #333; 
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #ddd; 
+  padding-bottom: 10px;
+  text-align: center; 
 }
 
 #product-form > div {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 label {
-    display: block;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #4a6852;
-    margin-bottom: 8px;
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4A5568; 
+  margin-bottom: 8px;
 }
 
 input[type="text"],
 input[type="number"],
 textarea,
 select {
-    display: block;
-    width: 100%;
-    padding: 12px 15px;
-    border: 1px solid #cbd5e0;
-    border-radius: 8px;
-    font-size: 1rem;
-    box-sizing: border-box;
-    transition: border-color 0.2s, box-shadow 0.2s;
+  display: block;
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid rgb(175, 224, 255); 
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-    border-color: #3182ce; 
-    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.3);
-    outline: none;
+  border-color: #3182ce; 
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.3);
+  outline: none;
 }
 
 textarea {
-    resize: vertical;
+  resize: vertical;
 }
-
-
 
 .m-precio-moneda {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
-
 
 .m-p-fotos {
-    font-size: 0.85rem;
-    color: #718096;
-    margin-top: 5px;
+  font-size: 0.85rem;
+  color: #718096;
+  margin-top: 5px;
 }
 
-
 .m-input-fotos {
-    padding: 10px;
-    background-color: #fcfcfc;
-    cursor: pointer;
+  padding: 10px;
+  background-color: #fcfcfc;
+  cursor: pointer;
 }
 
 .update {
-    width: 100%;
-    padding: 15px;
-    background-color: rgb(0,50,0);
-    color: white;
-    font-size: 1.1rem;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-    margin-top: 15px;
-    border-radius: 10px;
-    
+  width: 100%;
+  padding: 15px;
+  background-color: #3182ce; 
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 15px;
+  border-radius: 10px;
 }
 
 .update:hover {
-    background-color: rgb(0,70,0); 
+  background-color: #2b6cb0; 
 }
 
 .update:active {
-    transform: translateY(1px); /* Efecto de 'presionar' */
+  transform: translateY(1px);
+}
+
+
+.existing-photos-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.photo-preview {
+  position: relative; 
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  overflow: hidden; 
+  border: 1px solid #ddd;
+  background-color: #f0f0f0; 
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+.photo-remove-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(255, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%; 
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 0.9em;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1; 
+  
+  transition: background-color 0.2s;
+}
+
+.photo-remove-btn:hover {
+  background: rgba(200, 0, 0, 1); 
 }
 
 
 @media (max-width: 480px) {
-    .form-general {
-        padding: 20px;
-    }
+  .m-form-general {
+    padding: 20px;
+  }
 
-    .main-h1 {
-        font-size: 1.5rem;
-        margin-bottom: 20px;
-    }
-    
-    .precio-moneda {
-        grid-template-columns: 1fr; 
-        gap: 15px;
-    }
+  .m-main-h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .m-precio-moneda {
+    grid-template-columns: 1fr; 
+    gap: 15px;
+  }
 }

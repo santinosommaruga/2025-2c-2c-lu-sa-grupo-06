@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { ButtonGroup, Button } from '@mui/material';
 import { eliminarProducto, obtenerProductoPorId } from '../../services/productosService.js';
 import { obtenerCategoriaPorId } from '../../services/categoriasService.js';
@@ -143,10 +143,6 @@ useEffect(() => {
   const displayPrice = formatCurrency(precio, moneda);
   const displayCategories = categorias ? categorias.join(', ') : 'Sin categoría';
   const stockDisponible = stock > 0;
-
-  const modificarProducto = () => {
-    navigate("/modificarProducto")
-  }
  
   return (
     <div className="producto-detail-container">
@@ -187,10 +183,9 @@ useEffect(() => {
           </div>
 
           <div className="bm-producto"> 
-              <button className="modificar-producto-btn" onClick={modificarProducto}>Modificar producto</button>
+              <Link to={`/modificarProducto/${id}`} className="modificar-producto-btn">Modificar producto</Link>
               <button className="eliminar-producto-btn" onClick={() => eliminarProductoConID(producto.id)}>Eliminar producto</button>
-          </div> 
-          
+          </div>  
         </div>
       </div>
 
