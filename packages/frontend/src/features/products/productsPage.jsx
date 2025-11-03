@@ -102,7 +102,7 @@ export default function ProductsPage( ) {
         setPaginaActual(1); 
         navigate(`/productos?${newSearchParams.toString()}`);
     };
-
+    
     
     const handleOrdenChange = (tipoOrden) => {
         const isCurrentlySelected = orden && orden.toLowerCase() === tipoOrden.toLowerCase();

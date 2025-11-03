@@ -61,6 +61,7 @@ export class ProductoRepository{
         }
                 
         // --- Filtro por Categoría (Nombre) ---
+        /*
         if (filtros.categoria) {
             const regex = new RegExp(filtros.categoria, 'i');
             const categoriaDoc = await CategoriaModel.findOne({ nombre: regex });
@@ -70,6 +71,28 @@ export class ProductoRepository{
                 filtrosArmados.categorias = new mongoose.Types.ObjectId(); 
             }
         }
+        */
+
+        // --- Filtro por Categorías (Tiene en cuenta si son varias las categorias) ---
+        if (filtros.categoria) {
+        
+            const arrayFiltros = filtros.categoria.split(",")
+            const categoriasFiltro = Array.isArray(arrayFiltros)
+                ? arrayFiltros
+                : [arrayFiltros];
+
+            const categoriasDocs = await CategoriaModel.find({
+                nombre: { $in: categoriasFiltro.map(cat => new RegExp(cat, 'i')) }
+            });
+
+            if (categoriasDocs.length > 0) {
+                filtrosArmados.categorias = { $in: categoriasDocs.map(c => c._id) };
+            } else {
+                filtrosArmados.categorias = { $in: [] };
+            }
+        }
+
+
 
         if (filtros.min_price !== undefined || filtros.max_price !== undefined) {
             filtrosArmados.precio = {};

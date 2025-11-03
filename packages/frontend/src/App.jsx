@@ -91,7 +91,8 @@ function App() {
                                       onMiCuentaOpen={()=> setMostrarMiCuenta(true)}
                                       onMiCuentaClose={()=> setMostrarMiCuenta(false)}/>} >
         <Route index element={<Home filtro={filtroBusqueda} />}/>
-        <Route path="/productos" element={<ProductsPage filtro={filtroBusqueda} />}/>
+        <Route path="/productos" element={<Home filtro={filtroBusqueda} />}/>
+        <Route path="/busqueda-productos/:categoria" element={<ProductsPage filtro={filtroBusqueda} />}/>
         <Route path="/producto/:id" element={<ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito} />} />
         <Route path="/checkout" element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} />} />
         <Route path="/post" element={<Post/>}/>
