@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { ButtonGroup, Button } from '@mui/material';
 import { eliminarProducto, obtenerProductoPorId } from '../../services/productosService.js';
@@ -32,6 +32,7 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const [cargando, setCargando] = useState(true);
   const [imagenSeleccionada, setImagenSeleccionada] = useState(0); 
   const [categorias, setCategorias] = useState([]);
+  const popup = useRef(null);
 
   const obtenerProducto = async() =>{
     setCargando(true);
@@ -111,8 +112,10 @@ useEffect(() => {
 
   const agregarAlCarrito = () => {
     actualizarCarrito(conCantidad(cantidad, producto));
-    alert("Agregado al carrito correctamente");
-    navigate("/"); 
+    if (popup.current) {
+      popup.current.showModal(); // muestro el pop up sin manipularlo del dom directamente
+    }
+    //navigate("/"); 
   };
 
   if (cargando) {
@@ -199,6 +202,14 @@ useEffect(() => {
               <Button disabled>{cantidad}</Button>
               <Button onClick={incrementarCantidad} disabled={cantidad === stock}>+</Button>
             </ButtonGroup>
+            
+            <dialog className = "pop-up" ref={popup}>
+            <p>Agregado al carrito correctamente!</p>
+            <form method="dialog">
+            <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+            </form>
+            </dialog>
+            
             <button className="agregar-carrito-btn" onClick={agregarAlCarrito}>
               Agregar al carrito
             </button>
