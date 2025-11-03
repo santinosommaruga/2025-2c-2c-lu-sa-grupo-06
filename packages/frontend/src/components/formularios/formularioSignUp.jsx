@@ -1,7 +1,7 @@
 import React from "react";
 import "./formulario.css";
 import { TextField } from "@mui/material";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 
 const FormularioSignUp = () => {
@@ -11,6 +11,14 @@ const FormularioSignUp = () => {
     const [nombre, setNombre] = useState("");
     const [apellido, setApellido] = useState("");
     const [telefono, setTelefono] = useState("");
+    const popupSignup = useRef(null);
+
+
+    const crearCuenta = () => {
+        if(popupSignup.current){
+            popupSignup.current.showModal();
+        }
+    }
 
         return (<>
     <div className="login-container">
@@ -83,7 +91,7 @@ const FormularioSignUp = () => {
                                 />
                             </div>
 
-                            <button type="submit" className="login-button" aria-label="Crear cuenta">
+                            <button type="submit" className="login-button" aria-label="Crear cuenta" onClick={crearCuenta}>
                                 Crear
                             </button>
                             
@@ -92,6 +100,13 @@ const FormularioSignUp = () => {
                     </div>
                         </form>
                     </div>
+
+                    <dialog className = "pop-up" ref={popupSignup}>
+                        <p>Cuenta creada correctamente!</p>
+                        <form method="dialog">
+                        <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+                        </form>
+                    </dialog>
                 </div>
                 </>
             );

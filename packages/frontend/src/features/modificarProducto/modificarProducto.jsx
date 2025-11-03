@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import "./modificarProducto.css";
 import { obtenerCategorias } from '../../services/categoriasService.js';
@@ -8,6 +8,7 @@ const ModificarProducto = () => {
 
     const [categorias, setCategorias] = useState([]);
     const [producto, setProducto] = useState(null);
+    const popupPut = useRef(null);
 
     const {id} = useParams();
 
@@ -132,6 +133,10 @@ const ModificarProducto = () => {
         dataParaEnviar.append('fotosExistentes', JSON.stringify(existingPhotos));
         // Aquí se llamaría al servicio para actualizar el producto
         // ej: await actualizarProducto(id, dataParaEnviar);
+        
+        if(popupPut.current){
+            popupPut.current.showModal();
+        }
     };
 
     return (
@@ -298,6 +303,12 @@ const ModificarProducto = () => {
 
                 </form>
             </div>
+            <dialog className = "pop-up" ref={popupPut}>
+                <p>Producto modificado correctamente</p>
+                <form method="dialog">
+                <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+                </form>
+                </dialog>
         </div>
     );
 };

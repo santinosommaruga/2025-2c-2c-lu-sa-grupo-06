@@ -32,7 +32,9 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const [cargando, setCargando] = useState(true);
   const [imagenSeleccionada, setImagenSeleccionada] = useState(0); 
   const [categorias, setCategorias] = useState([]);
-  const popup = useRef(null);
+  const popupAdd = useRef(null);
+  const popupDel = useRef(null);
+  const popupAlt = useRef(null);
 
   const obtenerProducto = async() =>{
     setCargando(true);
@@ -82,11 +84,17 @@ useEffect(() => {
   const eliminarProductoConID = async (id) => {
     try {
       await eliminarProducto(id);
-      alert("Producto eliminado correctamente");
-      navigate("/");
+      if(popupDel.current){
+        popupDel.current.showModal();
+      }
+      // alert("Producto eliminado correctamente");
+      //navigate("/");
     } catch (error) {
       console.error("Error al eliminar el producto:", error);
-      alert("Error al eliminar el producto");
+      if(popupAlt.current){
+        popupAlt.current.showModal();
+      }
+      //alert("Error al eliminar el producto");
     }
   };
 
@@ -112,8 +120,8 @@ useEffect(() => {
 
   const agregarAlCarrito = () => {
     actualizarCarrito(conCantidad(cantidad, producto));
-    if (popup.current) {
-      popup.current.showModal(); // muestro el pop up sin manipularlo del dom directamente
+    if (popupAdd.current) {
+      popupAdd.current.showModal(); // muestro el pop up sin manipularlo del dom directamente
     }
     //navigate("/"); 
   };
@@ -203,7 +211,7 @@ useEffect(() => {
               <Button onClick={incrementarCantidad} disabled={cantidad === stock}>+</Button>
             </ButtonGroup>
             
-            <dialog className = "pop-up" ref={popup}>
+            <dialog className = "pop-up" ref={popupAdd}>
             <p>Agregado al carrito correctamente!</p>
             <form method="dialog">
             <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
@@ -220,7 +228,22 @@ useEffect(() => {
           </button>
         )}
       </div>
+            <dialog className = "pop-up" ref={popupDel}>
+                <p>Producto eliminado correctamente!</p>
+                <form method="dialog">
+                <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+                </form>
+                </dialog>
+
+                <dialog className = "pop-up" ref={popupAlt}>
+                <p>Error al eliminar el producto</p>
+                <form method="dialog">
+                <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+                </form>
+                </dialog>
     </div>
+      
+
   );
 };
 

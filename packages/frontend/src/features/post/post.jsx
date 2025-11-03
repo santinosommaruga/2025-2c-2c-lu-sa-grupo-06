@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import "./post.css";
 import { obtenerCategorias } from '../../services/categoriasService.js';
 
@@ -6,7 +6,7 @@ const Post = () => {
     
     const requiredAsterisk = <span className="asterisk">*</span>;
 
-
+    const popupPost = useRef(null);
     const [categorias, setCategorias] = useState([]);
 
     const cargarCategorias = async () => {
@@ -21,6 +21,12 @@ const Post = () => {
             console.error("Error al cargar categorías:", error);
         }
         }, [])
+
+    const handlePublicar = () => {
+        if(popupPost.current){
+            popupPost.current.showModal();
+        }
+    }
     
     return (
         <div className="main-container"> 
@@ -159,10 +165,17 @@ const Post = () => {
                     </div>
 
                     <div>
-                        <button type="submit" aria-label="Publicar Producto" className="post" href="/">
+                        <button type="submit" aria-label="Publicar Producto" className="post" onClick={handlePublicar}>
                             Publicar
                         </button>
                     </div>
+
+                <dialog className = "pop-up" ref={popupPost}>
+                <p>Producto publicado correctamente!</p>
+                <form method="dialog">
+                <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+                </form>
+                </dialog>
 
                 </form>
             </div>

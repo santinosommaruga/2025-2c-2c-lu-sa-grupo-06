@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, Card, TextField, Typography, Divider } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 import './checkout.css';
 
@@ -35,6 +35,7 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
   });
 
   const [campos, setCampos] = useState(inicializarCampos());
+  const popupCompra = useRef(null);
 
   const camposCompletos = Object.values(campos)
     .filter(campo => campo.requerido)
@@ -59,9 +60,12 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
   };
 
   const handleComprar = () => {
-    alert('¡Compra realizada exitosamente!'); 
+    if(popupCompra.current){
+      popupCompra.current.showModal();
+    }
+    //alert('¡Compra realizada exitosamente!'); 
     limpiarCarrito();
-    navigate("/");
+    //navigate("/");
   };
   
   const handleCancelar = () => {
@@ -200,6 +204,13 @@ const Checkout = ({ carrito, limpiarCarrito }) => {
           </div>
         </form>
       </Card>
+
+      <dialog className = "pop-up" ref={popupCompra}>
+                <p>Compra realizada exitosamente</p>
+                <form method="dialog">
+                <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+                </form>
+                </dialog>
     </div>
   );
 };
