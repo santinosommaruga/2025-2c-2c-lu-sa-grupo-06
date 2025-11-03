@@ -18,7 +18,6 @@ export default function ProductsPage( ) {
     const orden  = searchParams.get('orden');
     const maxPrice = searchParams.get('max_price');
     const minPrice = searchParams.get('min_price');
-    const { categoria } = useParams();
     const navigate = useNavigate();
     
     
@@ -60,70 +59,65 @@ export default function ProductsPage( ) {
         cargarCategorias();
     }, []);
 
-    // Se activa cuando se modifica la variable categoria. Se verifica que sea una de las categorias que traemos del back
-    // y luego setea la variable filtrosSeleccionados con la categoria que se selecciono
-    useEffect(() => {
-        // Solo actúa si tenemos una categoría en la URL y la lista de categorías ya cargó
-        if (categoria && categorias.length > 0) {
-            const categoriaEncontrada = categorias.find(c => c.nombre.toLowerCase() === categoria.toLowerCase());
-            
-            if (categoriaEncontrada) {
-                if (!filtrosSeleccionados.includes(categoriaEncontrada.nombre)) {
-                    setPaginaActual(1); 
-                    setFiltrosSeleccionados([categoriaEncontrada.nombre]);
-                }
-            } else {
-                setFiltrosSeleccionados([]);
-            }
-        }
-        
-    }, [categoria, categorias, orden]);
 
     
     useEffect(() => {
-        if (categoria && categorias.length === 0) {
-            return; // Espera a que las categorías carguen y el Effect 2 se dispare
-        }
+        const categoriasEnQuery = searchParams.getAll('categoria'); 
+        const ordenQuery = searchParams.get('orden');
+        const maxPriceQuery = searchParams.get('max_price');
+        const minPriceQuery = searchParams.get('min_price');
+
+        setFiltrosSeleccionados(categoriasEnQuery); 
 
         const filtrosParaBackend = {
-            categoria: filtrosSeleccionados, 
-            orden: orden || undefined,
-            maxPrice: maxPrice || undefined,
-            minPrice: minPrice || undefined
+            categoria: categoriasEnQuery, // <-- Pasamos el array
+            orden: ordenQuery || undefined,
+            maxPrice: maxPriceQuery || undefined,
+            minPrice: minPriceQuery || undefined
         };
-        
+
         cargarProductos(paginaActual, filtrosParaBackend);
         
-    }, [paginaActual, filtrosSeleccionados, categoria, categorias, orden, maxPrice, minPrice]);
+    }, [paginaActual, searchParams]);
 
 
 
 
     const handleCategoriaChange = (nombreCategoria) => {
-        const isDeselecting = categoria && categoria.toLowerCase() === nombreCategoria.toLowerCase();
+        // 1. Clonamos los searchParams actuales
+        const newSearchParams = new URLSearchParams(searchParams);
+        
+        // 2. Obtenemos todas las categorías que YA están en la URL
+        const categoriasActuales = newSearchParams.getAll('categoria');
+        const categoriaMinusculas = nombreCategoria.toLowerCase();
 
-        if (isDeselecting) {
-            navigate('/productos'); 
+        if (categoriasActuales.includes(categoriaMinusculas)) {
+            newSearchParams.delete('categoria');
+            categoriasActuales
+                .filter(c => c !== categoriaMinusculas)
+                .forEach(c => newSearchParams.append('categoria', c));
         } else {
-            const categoriaMinuscula = nombreCategoria.toLowerCase();
-            navigate(`/busqueda-productos/${categoriaMinuscula}`);
+            newSearchParams.append('categoria', categoriaMinusculas);
         }
+        setPaginaActual(1); 
+        navigate(`/productos?${newSearchParams.toString()}`);
     };
+
     
     const handleOrdenChange = (tipoOrden) => {
         const isCurrentlySelected = orden && orden.toLowerCase() === tipoOrden.toLowerCase();
         
-        const baseRuta = categoria 
-            ? `/busqueda-productos/${categoria}` 
-            : '/productos';
+        const newSearchParams = new URLSearchParams(searchParams);
 
         if (isCurrentlySelected) {
-            navigate(baseRuta);
+            newSearchParams.delete('orden');
         } else {
-            navigate(`${baseRuta}?orden=${tipoOrden.toLowerCase()}`); 
+            newSearchParams.set('orden', tipoOrden.toLowerCase());
         }
 
         setPaginaActual(1);
+
+        navigate(`/productos?${newSearchParams.toString()}`);
     }
     
 
@@ -141,15 +135,10 @@ export default function ProductsPage( ) {
                 newSearchParams.delete(filterName);
             }
 
-            const baseRuta = categoria 
-                ? `/busqueda-productos/${categoria}` 
-                : '/productos';
-            
-            navigate(`${baseRuta}?${newSearchParams.toString()}`);
-            
-            setPaginaActual(1); 
+            navigate(`/productos?${newSearchParams.toString()}`);
 
-        
+            setPaginaActual(1);
+
     };
 
 
@@ -180,9 +169,9 @@ export default function ProductsPage( ) {
                                     <input
                                         type="checkbox"
                                         value={categoria.nombre}
-                                        checked={filtrosSeleccionados.includes(categoria.nombre)}
+                                        checked={filtrosSeleccionados.includes(categoria.nombre.toLowerCase())}
                                         onChange={() => handleCategoriaChange(categoria.nombre)}
-                                        aria-checked={filtrosSeleccionados.includes(categoria.nombre)}
+                                        aria-checked={filtrosSeleccionados.includes(categoria.nombre.toLowerCase())}
                                         aria-label={`Filtrar por categoría ${categoria.nombre}`}
                                     />
                                     {categoria.nombre}
