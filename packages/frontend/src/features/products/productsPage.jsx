@@ -5,6 +5,8 @@ import { obtenerProductos, getProductsSlowly } from "../../services/productosSer
 import { Flex, Skeleton, Pagination } from 'antd';
 import { obtenerCategorias } from '../../services/categoriasService.js';
 import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { FaArrowRight } from 'react-icons/fa';
+
 
 export default function ProductsPage( ) {
     const [productos, setProductos] = useState([]);
@@ -12,6 +14,8 @@ export default function ProductsPage( ) {
     const [productosCantidad, setProductosCantidad] = useState(0);
     const [paginaActual, setPaginaActual] = useState(1);
     const [categorias, setCategorias] = useState([]);
+    const [filtroMinPrice, setFiltroMinPrice] = useState(0);
+    const [filtroMaxPrice, setFiltroMaxPrice] = useState(0);
 
     
     const [searchParams] = useSearchParams();
@@ -224,32 +228,53 @@ export default function ProductsPage( ) {
                             </div>
                         <h3 className="filter-category-title">Otros filtros</h3>
                         
-                            <div key={"max_price"} className="filter-item">
+                            <div key={"max_price"} className="filter-item" style={{ display: 'flex', alignItems: 'center' }}>
                                 <label>
                                     Precio máximo:
                                     <input
                                         type="number"
                                         placeholder="Máx."
-                                        value={maxPrice || ''}
-                                        onChange={(e) => handleOtrosFiltrosChange(e.target.value, "max_price")}
+                                        value={filtroMaxPrice || ''}
+                                        onChange={(e) => setFiltroMaxPrice(e.target.value)}
                                         style={{ width: '80px', marginLeft: '5px' }}
                                         aria-label="Filtrar por precio máximo"
                                     />
                                 </label>
+                                <FaArrowRight
+                                    onClick={() => handleOtrosFiltrosChange(filtroMaxPrice, "max_price")}
+                                    style={{
+                                    marginLeft: '5px',
+                                    cursor: 'pointer',
+                                    color: '#007bff',
+                                    fontSize: '16px'
+                                    }}
+                                    title="Aplicar filtro"
+                                />
+
                             </div>
 
-                            <div key={"min_price"} className="filter-item">
+                            <div key={"min_price"} className="filter-item" style={{ display: 'flex', alignItems: 'center' }}>
                                 <label>
                                     Precio minimo:
                                     <input
                                         type="number"
                                         placeholder="Min."
-                                        value={minPrice || ''}
-                                        onChange={(e) => handleOtrosFiltrosChange(e.target.value, "min_price")}
+                                        value={filtroMinPrice || ''}
+                                        onChange={(e) => setFiltroMinPrice(e.target.value)}
                                         style={{ width: '80px', marginLeft: '5px' }}
                                         aria-label="Filtrar por precio mínimo"
                                     />
                                 </label>
+                                <FaArrowRight
+                                    onClick={() => handleOtrosFiltrosChange(filtroMinPrice, "min_price")}
+                                    style={{
+                                    marginLeft: '5px',
+                                    cursor: 'pointer',
+                                    color: '#007bff',
+                                    fontSize: '16px'
+                                    }}
+                                    title="Aplicar filtro"
+                                />
                             </div>
                     </div>
                 </aside>
