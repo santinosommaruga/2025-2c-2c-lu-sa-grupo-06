@@ -9,7 +9,7 @@ import './layout.css';
 
 const Layout = ({onSearch, carrito, onCarritoClick, carritoVisible, onCarritoClose, limpiarCarrito, setCarrito,onNotificacionesClick, numNotificacionesNoLeidas, estaLogueado, mostrarMiCuenta, onMiCuentaOpen, onMiCuentaClose}) => {
   const location = useLocation(); 
-  const pathsToHide = ['/login', '/signup']; 
+  const pathsToHide = ['/login', '/signup', '/busqueda-productos']; 
   const hideNavbar = pathsToHide.includes(location.pathname);
 
   const headerProps = {
