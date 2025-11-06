@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useEffect } from 'react';
 import { obtenerCategorias } from '../../services/categoriasService.js';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import './Navbar.css'; 
 
@@ -9,6 +9,10 @@ import './Navbar.css';
 const Navbar = () => {
     const [menuAbierto, setMenuAbierto] = useState(false);
     const [categorias, setCategorias] = useState([]);
+
+    const [searchParams] = useSearchParams();
+    const search  = searchParams.get('search');
+
 
     const toggleMenu = () => {
         setMenuAbierto(!menuAbierto);
@@ -27,6 +31,11 @@ const Navbar = () => {
         }
         }, [])
 
+        /*
+    useEffect(() => {
+        search  = searchParams.get('search');
+    }, [searchParams]);
+*/
 
     return (
         <nav className="main-nav">
@@ -47,7 +56,11 @@ const Navbar = () => {
                     
                     {categorias.map(categoria => (
                         <li key={categoria.id}>
-                            <Link to={`/busqueda-productos?categoria=${categoria.nombre.toLowerCase()}`}>
+                            <Link to={
+                                        search === undefined || search === ''
+                                        ? `/busqueda-productos?categoria=${categoria.nombre.toLowerCase()}`
+                                        : `/busqueda-productos?categoria=${categoria.nombre.toLowerCase()}&search=${search}`
+                                    }>
                                 {categoria.nombre}
                             </Link>
                         </li>

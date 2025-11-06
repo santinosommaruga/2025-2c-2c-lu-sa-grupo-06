@@ -19,6 +19,7 @@ export default function ProductsPage( ) {
 
     
     const [searchParams] = useSearchParams();
+    const search  = searchParams.get('search');
     const orden  = searchParams.get('orden');
     const maxPrice = searchParams.get('max_price');
     const minPrice = searchParams.get('min_price');
@@ -70,6 +71,7 @@ export default function ProductsPage( ) {
         const ordenQuery = searchParams.get('orden');
         const maxPriceQuery = searchParams.get('max_price');
         const minPriceQuery = searchParams.get('min_price');
+        const searchbarValue  = searchParams.get('search');
 
         setFiltrosSeleccionados(categoriasEnQuery); 
 
@@ -77,7 +79,8 @@ export default function ProductsPage( ) {
             categoria: categoriasEnQuery, // <-- Pasamos el array
             orden: ordenQuery || undefined,
             maxPrice: maxPriceQuery || undefined,
-            minPrice: minPriceQuery || undefined
+            minPrice: minPriceQuery || undefined,
+            search: searchbarValue || undefined
         };
 
         cargarProductos(paginaActual, filtrosParaBackend);
