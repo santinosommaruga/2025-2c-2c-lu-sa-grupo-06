@@ -1,0 +1,146 @@
+
+.detalle-pedido-page {
+    padding: 20px;
+}
+
+.detalle-pedido-page {
+    padding: 20px;
+}
+
+.btn-volver {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding: 0;
+    font-size: 1em;
+}
+
+.main-title-detalle {
+    font-size: 2em;
+    color: #0d1a49;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.detalle-secciones {
+    display: flex;
+    gap: 30px;
+}
+
+.detalle-info-card, .detalle-items-timeline-card {
+    flex: 1;
+    background-color: #f9f9f9;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.detalle-info-card h2, .detalle-items-timeline-card h2 {
+    font-size: 1.5em;
+    color: #0d1a49;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.detalle-info-card p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 1em;
+    color: #555;
+}
+
+.detalle-info-card p span {
+    font-weight: 600;
+    color: #333;
+}
+
+.estado-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.estado-badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.detalle-items-lista {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.detalle-items-lista li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95em;
+}
+
+.detalle-timeline {
+    list-style: none;
+    padding: 0;
+}
+
+.detalle-timeline li {
+    padding: 5px 0;
+    border-left: 2px solid #ccc;
+    padding-left: 15px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    font-size: 0.9em;
+}
+
+.detalle-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.detalle-actions button {
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-cancelar-pedido-detalle {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.btn-opcional {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+
+@media (max-width: 992px) {
+    .detalle-secciones {
+        flex-direction: column;
+    }
+}

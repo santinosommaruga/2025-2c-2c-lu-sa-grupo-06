@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import './historialPedidosPage.css'; // Crea este archivo CSS
-import { FaShoppingCart, FaCalendarAlt, FaDollarSign, FaCircle } from 'react-icons/fa';
+import './historialPedidosPage.css'; 
+import { FaCircle } from 'react-icons/fa';
 import { Flex, Skeleton } from 'antd';
+import PedidoResumen from '../../../components/pedidoResumen/pedidoResumen';
 
 // Simulación de datos de pedidos 
 const pedidosMock = {
@@ -95,7 +96,6 @@ const HistorialPedidosPage = () => {
     const pedidosPorPagina = pedidosMock.porPagina; 
 
     useEffect(() => {
-        // Simular carga de datos paginados
         setCargando(true);
         setTimeout(() => {
             const startIndex = (paginaActual - 1) * pedidosPorPagina;
@@ -105,7 +105,7 @@ const HistorialPedidosPage = () => {
             setPedidos(pedidosParaPagina);
             setTotalPaginas(pedidosMock.totalPaginas); 
             setCargando(false);
-        }, 500); // Delay para simular carga
+        }, 500); 
     }, [paginaActual, pedidosPorPagina]);
 
     const handlePageChange = (nuevaPagina) => {
@@ -172,31 +172,16 @@ const HistorialPedidosPage = () => {
             ) : pedidos.length === 0 ? (
                 <p className="no-pedidos-message">No tienes pedidos en tu historial.</p>
             ) : (
-                <div className="pedidos-list">
+                <div className="pedidos-list" role='list'>
                     {pedidos.map((pedido, index) => (
-                        <div key={pedido.id} className="pedido-card">
-                            <div className="pedido-header">
-                                <h3>Pedido #{(paginaActual - 1) * pedidosPorPagina + index + 1}</h3> {/* Enumera los pedidos cronológicamente */}
-                                <span className={`pedido-estado ${getEstadoClass(pedido.estado)}`}>
-                                    <FaCircle size={8} /> {pedido.estado}
-                                </span>
-                            </div>
-                            <div className="pedido-info">
-                                <p><FaCalendarAlt /> Fecha: <span>{formatDate(pedido.fecha)}</span></p>
-                                <p><FaDollarSign /> Total: <span>{getSimboloMoneda(pedido.monedaPedido)} {pedido.total.toFixed(2)}</span></p>
-                            </div>
-                            <div className="pedido-items">
-                                <h4>Productos:</h4>
-                                <ul>
-                                    {pedido.items.map(item => (
-                                        <li key={item.idItemPedido}>
-                                            <span>{item.cantidad}x {item.titulo}</span>
-                                            <span>{getSimboloMoneda(item.monedaProducto)} {item.precioUnitario.toFixed(2)}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
+                        <PedidoResumen key={pedido.id}
+                                       pedido={pedido}
+                                       numeroPedido={(paginaActual - 1) * pedidosPorPagina + index + 1} 
+                        
+                                       getEstadoClass={getEstadoClass}
+                                       getSimboloMoneda={getSimboloMoneda}
+                                       formatDate={formatDate}
+                        />    
                     ))}
                 </div>
             )}

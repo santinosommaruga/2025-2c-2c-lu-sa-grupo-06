@@ -15,6 +15,7 @@ import PerfilLayout from "./features/perfil/perfilLayout.jsx";
 import DatosPersonalesPage from "./features/perfil/datosPersonalesPage/datosPersonalesPage.jsx";
 import HistorialPedidosPage from "./features/perfil/historialPedidosPage/historialPedidosPage.jsx";
 import ModificarProducto from "./features/modificarProducto/modificarProducto.jsx"
+import DetallePedidoPage from "./features/perfil/detallePedidoPage/detallePedidoPage.jsx";
 
 
 const obtenerCarritoInicial = () => {
@@ -102,6 +103,7 @@ function App() {
          <Route path="/perfil" element={<PerfilLayout/>}>
             <Route index element={<DatosPersonalesPage />} />
             <Route path="historial-pedidos" element={<HistorialPedidosPage />}/>
+            <Route path="historial-pedidos/:idPedido" element={<DetallePedidoPage />} />
       </Route> 
       </Route>     
     </Routes>
