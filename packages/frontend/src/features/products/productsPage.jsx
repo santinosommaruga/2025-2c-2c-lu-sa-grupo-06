@@ -100,7 +100,7 @@ export default function ProductsPage( ) {
             newSearchParams.append('categoria', categoriaMinusculas);
         }
         setPaginaActual(1); 
-        navigate(`/productos?${newSearchParams.toString()}`);
+        navigate(`/busqueda-productos?${newSearchParams.toString()}`);
     };
     
     
@@ -117,7 +117,7 @@ export default function ProductsPage( ) {
 
         setPaginaActual(1);
 
-        navigate(`/productos?${newSearchParams.toString()}`);
+        navigate(`/busqueda-productos?${newSearchParams.toString()}`);
     }
     
 
@@ -135,7 +135,7 @@ export default function ProductsPage( ) {
                 newSearchParams.delete(filterName);
             }
 
-            navigate(`/productos?${newSearchParams.toString()}`);
+            navigate(`/busqueda-productos?${newSearchParams.toString()}`);
 
             setPaginaActual(1);
 

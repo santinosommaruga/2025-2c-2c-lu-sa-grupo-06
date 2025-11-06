@@ -15,7 +15,7 @@ import PerfilLayout from "./features/perfil/perfilLayout.jsx";
 import DatosPersonalesPage from "./features/perfil/datosPersonalesPage/datosPersonalesPage.jsx";
 import HistorialPedidosPage from "./features/perfil/historialPedidosPage/historialPedidosPage.jsx";
 import ModificarProducto from "./features/modificarProducto/modificarProducto.jsx"
-import DetallePedidoPage from "./features/perfil/detallePedidoPage/detallePedidoPage.jsx";
+//import DetallePedidoPage from "./features/perfil/detallePedidoPage/detallePedidoPage.jsx";
 import DetallePedidoPage from "./features/perfil/detallePedidoPage/detallePedidoPage.jsx";
 import { useAuth } from "./context/authContext";
 import { is } from "zod/locales";
@@ -93,7 +93,7 @@ function App() {
                                       onMiCuentaClose={()=> setMostrarMiCuenta(false)}/>} >
         <Route index element={<Home filtro={filtroBusqueda} />}/>
         <Route path="/productos" element={<Home filtro={filtroBusqueda} />}/>
-        <Route path="/busqueda-productos/:categoria" element={<ProductsPage filtro={filtroBusqueda} />}/>
+        <Route path="/busqueda-productos" element={<ProductsPage filtro={filtroBusqueda} />}/>
         <Route path="/producto/:id" element={<ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito} />} />
         <Route path="/checkout" element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} />} />
         <Route path="/post" element={<Post/>}/>
