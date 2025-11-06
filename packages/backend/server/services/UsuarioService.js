@@ -1,5 +1,5 @@
 import {UsuarioRepository} from "../models/repositories/UsuarioRepository.js"
-import {Usuario} from "../models/entities/Usuario.js"
+import bcrypt from 'bcryptjs';
 
 export class UsuarioService{
     constructor(UsuarioRepository){
@@ -8,5 +8,16 @@ export class UsuarioService{
 
     async buscarPorId(idUsuario){
         return await this.UsuarioRepository.buscarPorId(idUsuario);
+    }
+
+    async findUserByEmail(email) {
+        return await this.UsuarioRepository.findByEmail(email);
+    }
+
+    async createUser({ nombre, email, telefono, password, tipo }){
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(password, salt);
+        const nuevoUsuario = { nombre, email, telefono, password: hashedPassword, tipo };
+        return await this.UsuarioRepository.guardar(nuevoUsuario);
     }
 }

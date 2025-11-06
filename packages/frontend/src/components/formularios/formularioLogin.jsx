@@ -1,11 +1,31 @@
 import React, { useState } from 'react';
+import {useNavigate} from 'react-router-dom';
 import { FaEnvelope, FaLock, FaUser } from 'react-icons/fa';
 import "./formulario.css";
+import { useAuth } from '../../context/authContext';
 
 const Login = () => {
     
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    
+    const { login } = useAuth();
+    const navigate = useNavigate(); 
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError('');
+
+        try {
+            await login(email, password);
+            navigate('/');
+
+        } catch (err) {
+            setError(err.message || 'Error en la autenticación');
+        }
+    };
+
 
     return (
         <div className="login-container">
@@ -13,7 +33,7 @@ const Login = () => {
                 
                 <h2 className="login-title">Inicia sesión aquí</h2>
                 
-                <form className="login-form">
+                <form className="login-form" onSubmit={handleSubmit}>
                     
                     <div className="input-group">
                         <FaEnvelope className="input-icon" />
@@ -40,6 +60,8 @@ const Login = () => {
                             aria-label="Contraseña"
                         />
                     </div>
+
+                    {error && <p className="login-error-message">{error}</p>}
                     
                     <button type="submit" className="login-button" aria-label="Entrar a tu cuenta">
                         Entrar

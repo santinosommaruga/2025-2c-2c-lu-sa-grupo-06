@@ -1,7 +1,8 @@
 import React from "react";
 import "./formulario.css";
-import { TextField } from "@mui/material";
 import { useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { registrarUsuario } from "../../services/usuariosService";
 
 
 const FormularioSignUp = () => {
@@ -11,14 +12,40 @@ const FormularioSignUp = () => {
     const [nombre, setNombre] = useState("");
     const [apellido, setApellido] = useState("");
     const [telefono, setTelefono] = useState("");
+    const [tipo, setTipo] = useState("COMPRADOR");
+    const [error, setError] = useState("");
     const popupSignup = useRef(null);
+    const navigate = useNavigate();
 
 
-    const crearCuenta = () => {
-        if(popupSignup.current){
-            popupSignup.current.showModal();
+    const handleSubmit = async (e) => {
+        e.preventDefault(); 
+        setError(""); 
+
+        const userData = {
+            nombre: `${nombre} ${apellido}`, //Aca concateno el nombre y apellido porque en el back tenemos el campo nombre nada mas(y me parece bien que asi sea)
+            email,
+            password,
+            telefono,
+            tipo
+        };
+
+        try {
+            await registrarUsuario(userData);
+            
+            if(popupSignup.current){
+                popupSignup.current.showModal();
+            }
+        
+        } catch (err) {
+            setError(err.message);
         }
-    }
+    };
+    
+    const handlePopupClose = () => {
+        navigate('/login');
+    };
+
 
         return (<>
     <div className="login-container">
@@ -26,7 +53,7 @@ const FormularioSignUp = () => {
                         
                         <h2 className="login-title">Creá tu cuenta</h2>
                         
-                        <form onSubmit={null} className="login-form">
+                        <form onSubmit={handleSubmit} className="login-form">
                             
                             <div className="input-group">
                                 <input
@@ -91,7 +118,21 @@ const FormularioSignUp = () => {
                                 />
                             </div>
 
-                            <button type="submit" className="login-button" aria-label="Crear cuenta" onClick={crearCuenta}>
+                            <div className="input-group">
+                                <select
+                                    value={tipo}
+                                    onChange={(e) => setTipo(e.target.value)}
+                                    required
+                                    aria-label="Tipo de cuenta"
+                                >
+                                    <option value="COMPRADOR">Quiero comprar</option>
+                                    <option value="VENDEDOR">Quiero vender</option>
+                                </select>
+                            </div>
+                
+                            {error && <p className="login-error-message">{error}</p>}
+
+                            <button type="submit" className="login-button" aria-label="Crear cuenta">
                                 Crear
                             </button>
                             

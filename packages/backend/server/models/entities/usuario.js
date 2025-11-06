@@ -5,6 +5,7 @@ export class Usuario {
         this.nombre = nombre;
         this.email = null;
         this.telefono = null;
+        this.password = null;
         this.tipo = tipo;
         this.fechaAlta = new Date();
     }

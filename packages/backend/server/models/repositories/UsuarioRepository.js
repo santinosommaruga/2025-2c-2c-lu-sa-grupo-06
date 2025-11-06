@@ -1,5 +1,6 @@
 import { Usuario } from "../entities/Usuario.js";
 import { UsuarioModel } from "../schemas/UsuarioSchema.js"
+import mongoose from 'mongoose';
 
 export class UsuarioRepository{
     constructor(){
@@ -13,7 +14,9 @@ export class UsuarioRepository{
     async guardar(usuario) {
         const nuevoUsuario = new this.model(usuario);
         return await nuevoUsuario.save();
-        
     }
 
+    async findByEmail(email) {
+        return await this.model.findOne({ email });
+    }
 }

@@ -21,6 +21,7 @@ import { NotificacionService } from "./server/services/NotificacionService.js";
 import { FactoryNotificacion } from "./server/models/entities/Notificacion/factoryNotificacion.js";
 import { UsuarioRepository } from "./server/models/repositories/UsuarioRepository.js";
 import { CategoriaRepository } from "./server/models/repositories/CategoriaRepository.js";
+import { UsuarioController } from "./server/controllers/UsuarioController.js";
 import { ZodMiniCustomStringFormat } from "zod/mini";
 import { MongoDBClient } from "./server/config/database.js";
 
@@ -63,7 +64,8 @@ const notificacionService = new NotificacionService(notificacionRepository, fact
 const pedidoService = new PedidoService(pedidoRepository, notificacionService, usuarioService, productoService)
 const categoriaService = new CategoriaService(categoriaRepository)
 
-
+const usuarioController = new UsuarioController(usuarioService)
+server.setController(UsuarioController, usuarioController)
 const productoController = new ProductoController(productoService)
 const notificacionController = new NotificacionController(notificacionService)
 const pedidosController = new PedidoController(pedidoService)

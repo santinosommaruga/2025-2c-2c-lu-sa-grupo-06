@@ -16,6 +16,9 @@ import DatosPersonalesPage from "./features/perfil/datosPersonalesPage/datosPers
 import HistorialPedidosPage from "./features/perfil/historialPedidosPage/historialPedidosPage.jsx";
 import ModificarProducto from "./features/modificarProducto/modificarProducto.jsx"
 import DetallePedidoPage from "./features/perfil/detallePedidoPage/detallePedidoPage.jsx";
+import DetallePedidoPage from "./features/perfil/detallePedidoPage/detallePedidoPage.jsx";
+import { useAuth } from "./context/authContext";
+import { is } from "zod/locales";
 
 
 const obtenerCarritoInicial = () => {
@@ -38,12 +41,9 @@ function App() {
   const [mostrarCarrito, setMostrarCarrito] = useState(false);
   const [mostrarNotificaciones, setMostrarNotificaciones] = useState(false);
   const[numNotificacionesNoLeidas, setNumNotificacionesNoLeidas] = useState(0);
-  const [estaLogueado, setEstaLogueado] = useState(true);
   const [mostrarMiCuenta, setMostrarMiCuenta] = useState(false);
+  const { isAuthenticated, user } = useAuth();
 
-  const simularLogin = () => {
-    setEstaLogueado(prev => !prev);
-  } // mock para el inicio de sesión para poder visualizar el desplegable de Mi Cuenta
 
   const actualizarCarrito = (productoAAgregar) => {
     const productoExistente = carrito.find(p => p.id === productoAAgregar.id);
@@ -87,7 +87,7 @@ function App() {
                                       onCarritoClose={() => setMostrarCarrito(false)}
                                       limpiarCarrito={limpiarCarrito}
                                       setCarrito={setCarrito}
-                                      estaLogueado={estaLogueado} 
+                                      estaLogueado={isAuthenticated} 
                                       mostrarMiCuenta={mostrarMiCuenta}
                                       onMiCuentaOpen={()=> setMostrarMiCuenta(true)}
                                       onMiCuentaClose={()=> setMostrarMiCuenta(false)}/>} >

@@ -1,4 +1,3 @@
-import { get } from "mongoose";
 const BASE_URL = process.env.REACT_APP_BASE_URL || 'http://localhost:8000'; // Es el puerto en el que levanté el back
 
 export const getProductsSlowly = (productos) => new Promise((resolve) => {
