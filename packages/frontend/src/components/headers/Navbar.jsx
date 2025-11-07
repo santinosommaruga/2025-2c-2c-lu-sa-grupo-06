@@ -57,9 +57,9 @@ const Navbar = () => {
                     {categorias.map(categoria => (
                         <li key={categoria.id}>
                             <Link to={
-                                        search === undefined || search === ''
-                                        ? `/busqueda-productos?categoria=${categoria.nombre.toLowerCase()}`
-                                        : `/busqueda-productos?categoria=${categoria.nombre.toLowerCase()}&search=${search}`
+                                        search// === undefined || search === ''
+                                        ? `/busqueda-productos?categoria=${categoria.nombre.toLowerCase()}&search=${search}`
+                                        : `/busqueda-productos?categoria=${categoria.nombre.toLowerCase()}`
                                     }>
                                 {categoria.nombre}
                             </Link>

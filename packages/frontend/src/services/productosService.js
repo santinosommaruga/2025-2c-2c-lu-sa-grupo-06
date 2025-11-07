@@ -43,6 +43,10 @@ export const obtenerProductos = async (pagina, filtros = {}) => {
       params.append('titulo', filtros.search.trim());
     }
 
+    if (filtros.vendedor) {
+      params.append('vendedor', filtros.vendedor);
+    }
+
     // Esto crea URLs como:
     // /api/productos?pagina=1
     // /api/productos?pagina=1&categoria=remeras

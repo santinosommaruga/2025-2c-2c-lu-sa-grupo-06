@@ -8,7 +8,7 @@ import './home.css'
 import { useParams } from "react-router-dom";
 
 
-const Home = ({filtro}) => {
+const Home = ({carrito, filtro}) => {
     const { categoria } = useParams();
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
@@ -17,6 +17,13 @@ const Home = ({filtro}) => {
     const [mostrarCarousel, setMostrarCarousel] = useState(true);
 
     const cargarProductos = async (paginaActual, filtros) => {
+      const vendedor = carrito && carrito.length > 0 ? carrito[0].vendedor : undefined;
+
+      filtros = {
+          ...filtros,
+          vendedor: vendedor || undefined
+      }
+      console.log("FIltros", filtros);
       setCargando(true); 
       try {
       const productosCargados = await obtenerProductos(paginaActual, filtros);
@@ -39,11 +46,11 @@ const Home = ({filtro}) => {
 
 
     useEffect(() => {
-        const filtrosParaBackend = {
-            search: filtro ? filtro.toLowerCase().trim() : null,
-            categoria: categoria
-        };
-        cargarProductos(paginaActual, filtrosParaBackend);
+      const filtrosParaBackend = {
+          search: filtro ? filtro.toLowerCase().trim() : null,
+          categoria: categoria
+      };
+      cargarProductos(paginaActual, filtrosParaBackend);
     }, [paginaActual, filtro, categoria]); // Vuelve a cargar si CUALQUIERA de estos cambia.
 
 

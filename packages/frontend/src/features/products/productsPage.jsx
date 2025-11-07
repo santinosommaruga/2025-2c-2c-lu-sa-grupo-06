@@ -8,7 +8,7 @@ import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom"
 import { FaArrowRight } from 'react-icons/fa';
 
 
-export default function ProductsPage( ) {
+export default function ProductsPage({carrito}) {
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [productosCantidad, setProductosCantidad] = useState(0);
@@ -16,6 +16,7 @@ export default function ProductsPage( ) {
     const [categorias, setCategorias] = useState([]);
     const [filtroMinPrice, setFiltroMinPrice] = useState(0);
     const [filtroMaxPrice, setFiltroMaxPrice] = useState(0);
+
 
     
     const [searchParams] = useSearchParams();
@@ -75,13 +76,19 @@ export default function ProductsPage( ) {
 
         setFiltrosSeleccionados(categoriasEnQuery); 
 
+        const vendedor = carrito && carrito.length > 0 ? carrito[0].vendedor : undefined;
+
+        
+
         const filtrosParaBackend = {
             categoria: categoriasEnQuery, // <-- Pasamos el array
             orden: ordenQuery || undefined,
             maxPrice: maxPriceQuery || undefined,
             minPrice: minPriceQuery || undefined,
-            search: searchbarValue || undefined
+            search: searchbarValue || undefined,
+            vendedor: vendedor || undefined
         };
+
 
         cargarProductos(paginaActual, filtrosParaBackend);
         
