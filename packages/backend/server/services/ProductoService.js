@@ -49,8 +49,7 @@ export class ProductoService {
         }   
     }
 
-    async actualizarProducto(datosBody, id, user, nuevosArchivos, fotosExistentes, categorias){ 
-        //TODO: Agregar logica que sea que no se puede modificar la cantidad de ventas
+    async actualizarProducto(datosBody, id, user, nuevosArchivos, fotosExistentes, categorias){
         const producto = await this.ProductoRepository.buscarPorId(id);
 
         const esAdmin = user.rol === 'ADMIN';
@@ -62,8 +61,6 @@ export class ProductoService {
             throw error;
         }
 
-
-        // Convierte los archivos subidos a las URLs públicas 
         const nuevasFotosURLs = [];
         if (nuevosArchivos && nuevosArchivos.length > 0) {
             nuevosArchivos.forEach(file => {
