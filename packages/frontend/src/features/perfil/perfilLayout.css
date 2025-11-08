@@ -55,8 +55,30 @@
 
 
 .perfil-main {
-    flex-grow: 1; /* Permite que el contenido principal ocupe todo el espacio restante */
+    flex-grow: 1;
     padding: 0 10px;
+}
+
+.perfil-logout-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    text-decoration: none;
+    color: #333333;
+    padding: 12px 15px;
+    margin: 5px 0;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+    font-weight: 500;
+    font-size: 1rem; 
+    margin-top: auto; 
+}
+
+.perfil-logout-btn:hover {
+    background-color: #fbebee; 
+    color: #d32f2f; 
 }
 
 /* para móviles */
@@ -90,5 +112,12 @@
 
     .perfil-main {
         padding: 10px 0;
+    }
+
+    .perfil-logout-btn {
+        margin-top: 0;
+        border-right: 1px solid #f0f0f0; 
+        margin: 0;
+        width: auto; 
     }
 }

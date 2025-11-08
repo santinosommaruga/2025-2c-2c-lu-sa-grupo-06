@@ -6,6 +6,7 @@ import { obtenerCategoriaPorId } from '../../services/categoriasService.js';
 import "./productDetailPage.css";
 import { set } from 'mongoose';
 import { Flex, Skeleton } from 'antd';
+import { useAuth } from '../../context/authContext';
 
 const PLACEHOLDER_IMAGE = "/imagenes/noExiste.png";
 
@@ -35,6 +36,10 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const popupAdd = useRef(null);
   const popupDel = useRef(null);
   const popupAlt = useRef(null);
+  const { user } = useAuth();
+
+  const esPropietario = user?.id === producto?.vendedor;
+  const esAdmin = user?.rol === 'ADMIN';
 
   const obtenerProducto = async() =>{
     setCargando(true);
@@ -193,10 +198,12 @@ useEffect(() => {
             {/* habria que incluir una validacion que aparezca esto si el vendedor del producto es el mismo del que accede */}
           </div>
 
+          {(esPropietario || esAdmin) && (
           <div className="bm-producto"> 
               <Link to={`/modificarProducto/${id}`} className="modificar-producto-btn">Modificar producto</Link>
               <button className="eliminar-producto-btn" onClick={() => eliminarProductoConID(producto.id)}>Eliminar producto</button>
-          </div>  
+            </div>  
+          )}
         </div>
       </div>
 

@@ -1,9 +1,18 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import './perfilLayout.css'; 
+import { useAuth } from '../../context/authContext';
+import { useNavigate } from 'react-router-dom';
 
 const PerfilLayout = () => {
     const location = useLocation();
+    const { logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/');
+    };
 
     return (
         <div className="perfil-container">
@@ -25,6 +34,14 @@ const PerfilLayout = () => {
                     >
                         Historial de Pedidos
                     </Link>
+
+                    <button 
+                        onClick={handleLogout} 
+                        className="perfil-logout-btn"
+                        aria-label="Cerrar sesión"
+                    >
+                        Cerrar Sesión
+                    </button>
                     
                 </nav>
 
