@@ -1,5 +1,7 @@
 const BASE_URL = process.env.REACT_APP_BASE_URL || 'http://localhost:8000'; // Es el puerto en el que levanté el back
 
+const token = localStorage.getItem('authToken');
+
 export const getProductsSlowly = (productos) => new Promise((resolve) => {
   setTimeout(() => {
     resolve(productos)
@@ -80,3 +82,19 @@ export const crearProducto = async (productoData) => {
   }
   return response.json();
 };
+
+
+export const actualizarProducto = async (id, productoData) => {
+  const response = await fetch(`${BASE_URL}/productos/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    },
+    body: productoData,
+  });
+  if (!response.ok) {
+    throw new Error('Error al actualizar el producto');
+  }
+  return response.json();
+};
+

@@ -30,8 +30,17 @@ export class ProductoService {
         return productoGuardado
     }
 
-    async borrarProducto(id){
+    async borrarProducto(id, user){
         const producto = await this.ProductoRepository.buscarPorId(id);
+
+        const esAdmin = user.rol === 'ADMIN';
+        const esElDueño = producto.vendedor.toString() === user.id;
+
+        if (!esAdmin && !esElDueño) {
+            const error = new Error('No tienes permisos para realizar esta acción');
+            error.statusCode = 403; // 403 Forbidden
+            throw error;
+        }
 
         if(!producto){
             throw new Error (`No existe un producto con id: ${id}`)
@@ -40,14 +49,45 @@ export class ProductoService {
         }   
     }
 
-    async actualizarProducto(productoModificadoJSON, id){ 
+    async actualizarProducto(datosBody, id, user, nuevosArchivos, fotosExistentes, categorias){ 
         //TODO: Agregar logica que sea que no se puede modificar la cantidad de ventas
         const producto = await this.ProductoRepository.buscarPorId(id);
+
+        const esAdmin = user.rol === 'ADMIN';
+        const esElDueño = producto.vendedor._id.toString() === user.id;
+
+        if (!esAdmin && !esElDueño) {
+            const error = new Error('No tienes permisos para realizar esta acción');
+            error.statusCode = 403;
+            throw error;
+        }
+
+
+        // Convierte los archivos subidos a las URLs públicas 
+        const nuevasFotosURLs = [];
+        if (nuevosArchivos && nuevosArchivos.length > 0) {
+            nuevosArchivos.forEach(file => {
+                // 'file.filename' es el nombre que le dio multer (ej: '12345-remera.jpg')
+                // Construye la URL pública que coincide con tu servidor de medios
+                const url = `http://localhost:8000/media/${file.filename}`;
+                nuevasFotosURLs.push(url);
+            });
+        }
+        
+        // El array final de URLs para la base de datos
+        const fotosFinales = [...(fotosExistentes || []), ...nuevasFotosURLs];
+
+
+        const datosParaActualizar = {
+            ...datosBody, // Datos validados por zod
+            fotos: fotosFinales,
+            categorias: categorias 
+        };
 
         if(!producto){
             throw new Error (`No existe un producto con id: ${id}`)
         } else{
-            const productoModificado = this.ProductoRepository.actualizar(productoModificadoJSON, id);
+            const productoModificado = this.ProductoRepository.actualizar(datosParaActualizar, id);
             return productoModificado
         } 
     }

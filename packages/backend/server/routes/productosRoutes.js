@@ -1,7 +1,8 @@
 import express from "express";
-import { productosErrorHandler } from "../middlewares/productosMiddleware.js";
 import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 import { ProductoController } from "../controllers/ProductoController.js";
+import { verificarToken } from "../middlewares/AuthMiddleware.js";
+import { upload } from "../middlewares/descargaMiddleware.js";
 
 const pathProductos = "/productos";
 
@@ -18,9 +19,6 @@ export default function productosRoutes(getController) {
         getController(ProductoController).buscarProductoPorId(req, res);
     });
 
-
-    
-
     //Buscar productos puede ser por vendedor o no
     router.get(pathProductos, async (req, res, next) => {
         try {
@@ -30,7 +28,7 @@ export default function productosRoutes(getController) {
         }
     });
 
-    router.delete(pathProductos + "/:id", async (req, res, next) => {
+    router.delete(pathProductos + "/:id", verificarToken, async (req, res, next) => {
         try {
             await getController(ProductoController).borrarProducto(req,res);
         } catch (err){
@@ -38,46 +36,15 @@ export default function productosRoutes(getController) {
         }
     });
 
-    router.put(pathProductos + "/:id", async (req, res, next) => {
+    router.put(pathProductos + "/:id", verificarToken, upload.any(), async (req, res, next) => {
        try {
             await getController(ProductoController).actualizarProducto(req,res);
         } catch (err){
+            console.error("ERROR EN ROUTER (PUT PRODUCTO):", err);
             next(err);
         }
     })
 
-
-    /*
-    //Buscar productos mas caros
-    router.get(pathProductos + "/:idVendedor/mayor_precio", async (req, res, next) => {
-        try {
-            await getController(ProductoController).obtenerMasCaros(req, res);
-        } catch (err) {
-            next(err);
-        }
-    });
-
-    //Buscar productos mas baratos
-    router.get(pathProductos + "/:idVendedor/menor_precio", async (req, res, next) => {
-        try {
-            await getController(ProductoController).obtenerMasBaratos(req, res);
-        } catch (err) {
-            next(err);
-        }
-    });
-
-    //Buscar productos mas vendidos
-    router.get(pathProductos + "/:idVendedor/mas_vendido", async (req, res, next) => {
-        try {
-            await getController(ProductoController).obtenerMasVendidos(req, res);
-        } catch (err) {
-            next(err);
-        }
-    });
-    */
-
-
-    //router.use(productosErrorHandler);
 
     return router;
 }

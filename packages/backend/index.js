@@ -78,6 +78,20 @@ server.setController(CategoriaController, categoriasController)
 
 routes.forEach(route => server.addRoute(route))
 server.configureRoutes();
+
+// Este middleware se coloca DESPUÉS de configurar las rutas
+// para atrapar cualquier error que ocurra en ellas (ej. de Multer)
+app.use((err, req, res, next) => {
+    console.error("--- ¡ERROR GLOBAL CAPTURADO! ---");
+    console.error(err); 
+    console.error("-------------------------------");
+    res.status(err.statusCode || 500).json({
+        error: err.message || 'Error interno del servidor'
+    });
+});
+
+
+
 server.launch();
 
 

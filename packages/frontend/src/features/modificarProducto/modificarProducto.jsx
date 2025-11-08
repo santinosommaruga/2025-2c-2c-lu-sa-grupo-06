@@ -1,14 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import "./modificarProducto.css";
 import { obtenerCategorias } from '../../services/categoriasService.js';
 import { obtenerProductoPorId } from '../../services/productosService.js';
+import { actualizarProducto } from '../../services/productosService.js';
+import { set } from 'mongoose';
 
 const ModificarProducto = () => {
 
     const [categorias, setCategorias] = useState([]);
     const [producto, setProducto] = useState(null);
     const popupPut = useRef(null);
+
+    const [cargandoEnvio, setCargandoEnvio] = useState(false);
+    const navigate = useNavigate();
 
     const {id} = useParams();
 
@@ -112,8 +117,9 @@ const ModificarProducto = () => {
         setExistingPhotos(prevPhotos => prevPhotos.filter(photo => photo.id !== photoId));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setCargandoEnvio(true);
         const dataParaEnviar = new FormData();
 
         for (const key in formData) {
@@ -131,11 +137,19 @@ const ModificarProducto = () => {
         }
 
         dataParaEnviar.append('fotosExistentes', JSON.stringify(existingPhotos));
-        // Aquí se llamaría al servicio para actualizar el producto
-        // ej: await actualizarProducto(id, dataParaEnviar);
         
-        if(popupPut.current){
-            popupPut.current.showModal();
+        try {
+            await actualizarProducto(id, dataParaEnviar);
+            
+            if (popupPut.current) {
+                popupPut.current.showModal();
+            }
+
+        } catch (error) {
+            console.error("Error al modificar el producto:", error);
+            alert("Hubo un error al modificar el producto. Por favor, revisa los datos e intenta de nuevo.");
+        } finally {
+            setCargandoEnvio(false); 
         }
     };
 
@@ -165,7 +179,6 @@ const ModificarProducto = () => {
                             id="descripcion" 
                             name="descripcion" 
                             rows="2" 
-                            required
                             className="input-descripcion"
                             value={formData.descripcion}
                             onChange={handleChange}
@@ -296,8 +309,8 @@ const ModificarProducto = () => {
                     </div>
 
                     <div>
-                        <button type="submit" className="update">
-                            Modificar Producto
+                        <button type="submit" className="update" disabled={cargandoEnvio}>
+                                {cargandoEnvio ? 'Modificando...' : 'Modificar Producto'}
                         </button>
                     </div>
 

@@ -35,9 +35,10 @@ export class ProductoController {
 
     async borrarProducto(req, res){
         const id = req.params.id;
+        const user = req.user; // viene de verificarToken
 
             if (mongoose.Types.ObjectId.isValid(id)){
-                await this.ProductoService.borrarProducto(id);
+                await this.ProductoService.borrarProducto(id, user);
                 return res.status(200).json({ message: "ok" })
             } else{
                 return res.status(400).json({ error: error.message });
@@ -46,41 +47,76 @@ export class ProductoController {
     }
 
     async actualizarProducto(req, res){
-        const nuevoProducto = req.body;
-        const id = req.params.id;
-        const resultBody = productoSchema.safeParse(nuevoProducto);
-        if(resultBody.error){
-            res.status(400).json({ error: resultBody.error.issues });
-            return;
-        }
+        try {
+            const datosCrudos = req.body; 
+            const id = req.params.id;
+            const user = req.user; 
+            const nuevosArchivos = req.files;
 
-        const productoModificado = await this.ProductoService.actualizarProducto(nuevoProducto, id)
+            const datosTransformados = {
+                ...datosCrudos,
+                categorias: JSON.parse(datosCrudos.categorias || '[]'),
+                fotosExistentes: JSON.parse(datosCrudos.fotosExistentes || '[]'),
+                precio: Number(datosCrudos.precio),
+                stock: Number(datosCrudos.stock),
+                activo: datosCrudos.activo === 'true'
+            };
+        
+            // Extraemos antes las fotos de que zod las borre
+            const fotosExistentes = datosTransformados.fotosExistentes;
+            const categorias = datosTransformados.categorias;
 
-        if(productoModificado){
-            res.status(202).json({
-                id: productoModificado.id,
-                vendedor: productoModificado.vendedor.id,
-                nombreVendedor: productoModificado.vendedor.nombre,
-                titulo: productoModificado.titulo,
-                descripcion: productoModificado.descripcion,
-                categorias: productoModificado.categorias,
-                precio: productoModificado.precio,
-                moneda: productoModificado.moneda,
-                stock: productoModificado.stock,
-                fotos: productoModificado.fotos,
-                activo: productoModificado.activo
-            });
-        } else{
-            return res.status(400).json({ error: "No se pudo actualizar el producto" });
-        }
+            if (datosTransformados.nombre) {
+                datosTransformados.titulo = datosTransformados.nombre;
+                delete datosTransformados.nombre;
+            }
 
+            const updateSchema = productoSchema.partial();
+            const resultBody = updateSchema.safeParse(datosTransformados);
+        
+            if (resultBody.error) {
+                console.error("ERROR DE VALIDACIÓN ZOD:", resultBody.error.issues);
+                return res.status(400).json({ error: resultBody.error.issues });
+            }
+
+            const productoModificado = await this.ProductoService.actualizarProducto(
+                resultBody.data, 
+                id, 
+                user, 
+                nuevosArchivos,
+                fotosExistentes,
+                categorias 
+            );
+
+            if (productoModificado) {
+                res.status(202).json({
+                    id: productoModificado.id,
+                    vendedor: productoModificado.vendedor.id,
+                    nombreVendedor: productoModificado.vendedor.nombre,
+                    titulo: productoModificado.titulo,
+                    descripcion: productoModificado.descripcion,
+                    categorias: productoModificado.categorias,
+                    precio: productoModificado.precio,
+                    moneda: productoModificado.moneda,
+                    stock: productoModificado.stock,
+                    fotos: productoModificado.fotos,
+                    activo: productoModificado.activo
+                });
+            } else {
+                return res.status(400).json({ error: "No se pudo actualizar el producto" });
+            }
+        
+        } catch (error) {
+            console.error("Error en actualizarProducto:", error);
+            res.status(500).json({ error: error.message });
+        }   
     }
 
     async buscarProductos(req, res) {
-        try {
-            let { titulo, categoria, descripcion, vendedor, min_price, max_price, orden, pagina, limit = 10 } = req.query;
-            
-            //FILTROS
+    try {
+        let { titulo, categoria, descripcion, vendedor, min_price, max_price, orden, pagina, limit = 10 } = req.query;
+
+        //FILTROS
             if(pagina == null){
                 pagina = 1;
             }
