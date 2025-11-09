@@ -96,4 +96,9 @@ export class PedidoService{
         return pedidoActualizado;
     }
 
+    async obtenerPedidoPorId(idPedido){
+        const pedido = await this.PedidoRepository.obtenerPorId(idPedido);
+        return pedido;
+    }
+
 }

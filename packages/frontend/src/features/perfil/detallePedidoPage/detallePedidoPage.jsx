@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import './detallePedidoPage.css'; 
 import { FaCalendarAlt, FaDollarSign, FaMapMarkerAlt, FaStore, FaTimes, FaUndo, FaCircle } from 'react-icons/fa';
+import * as PedidosService from '../../../services/pedidosService';
 
 const getSimboloMoneda = (moneda) => {
     switch(moneda) {
@@ -14,7 +15,7 @@ const getSimboloMoneda = (moneda) => {
 const formatDate = (isoString) => isoString ? new Date(isoString).toLocaleDateString('es-AR', { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'N/A';
 const getEstadoClass = (estado) => estado ? `estado-${estado.toLowerCase().replace(/\s/g, '-')}` : '';
 
-const pedidoCompletoMock = {
+/*const pedidoCompletoMock = {
     id: '68e45345621ed560284518b',
     nombreVendedor: 'Luis',
     fecha: '2023-11-01T10:00:00.000Z',
@@ -30,7 +31,7 @@ const pedidoCompletoMock = {
         { titulo: 'Remera', cantidad: 1, precioUnitario: 1200, monedaProducto: 'REAL' },
         { titulo: 'Pantalón', cantidad: 1, precioUnitario: 50, monedaProducto: 'REAL' },
     ],
-};
+};*/
 
 const DetallePedidoPage = () => {
     const { idPedido } = useParams();
@@ -43,29 +44,43 @@ const DetallePedidoPage = () => {
     const estadosNoCancelables = ['Enviado', 'Entregado', 'Cancelado'];
     const puedeCancelar = pedido && !estadosNoCancelables.includes(pedido.estado);
     
-    useEffect(() => {
-        // aca despues va integración posta
-        
+    const cargarDetalle = async () => {
         setCargando(true);
-        setTimeout(() => {
-            setPedido(pedidoCompletoMock); 
+        try{
+            const data = await PedidosService.obtenerDetallePedido(idPedido);
+            setPedido(data);
+        } catch(error){
+            console.error('Error cargando detalle:', error);
+            setPedido(null);
+        } finally{
             setCargando(false);
-        }, 500);
+        }
+    };
+
+    useEffect(() => {
+        cargarDetalle();
     }, [idPedido]);
 
-    const handleCancelarPedido = () => {
+    const handleCancelarPedido = async () => {
         if (window.confirm(`¿Seguro que deseas CANCELAR el pedido #${idPedido}? Esta acción es irreversible.`)) {
-            // TODO: Llama al servicio del backend para CANCELAR el pedido
-            console.log(`Cancelando pedido ${idPedido} - Llamando a la API...`);
-            navigate('/perfil/historial-pedidos');
+            try{
+                await PedidosService.cancelarPedido(idPedido);
+
+                alert("Pedido cancelado con éxito");
+                navigate("/perfil/historial-pedidos");
+            } catch(error){
+                alert(`Error: ${error.message}`);
+                console.error(error);
+            }
+           
         }
     };
     
     if (cargando) return <p>Cargando detalles del pedido...</p>;
     if (!pedido) return <div>Pedido {idPedido} no encontrado.</div>;
     
-    const direccionStr = `${pedido.direccion.calle} ${pedido.direccion.altura}, ${pedido.direccion.ciudad} (${pedido.direccion.codigoPostal})`;
-    
+    const direccionStr = `${pedido.direccionEntrega.calle}, ${pedido.direccionEntrega.ubicacion} (${pedido.direccionEntrega.codigoPostal})`;
+    //creo q tengo que actualizar las direccciones
     return (
         <div className="detalle-pedido-page">
             <button className="btn-volver" onClick={() => navigate(-1)} aria-label="Volver al historial de pedidos">

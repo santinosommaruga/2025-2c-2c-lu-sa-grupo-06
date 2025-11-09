@@ -103,6 +103,32 @@ export class PedidoController {
 
     }
 
+    async obtenerPedidoPorId(req, res){
+        const idPedido = req.params.id;
+        const pedido = await this.PedidoService.obtenerPedidoPorId(idPedido);
+
+        if(pedido){
+            res.status(200).json({
+                id: pedido.id,
+                comprador: pedido.comprador.id,
+                nombreComprador: pedido.comprador.nombre,
+                items: pedido.items.map(item => ({
+                    productoID: item.producto.id,
+                    titulo: item.producto.titulo,
+                    cantidad: item.cantidad,
+                    precioUnitario: item.producto.precio,
+                    monedaProducto: item.producto.moneda,
+                    idItemPedido: item.id,
+                })),
+                monedaPedido: pedido.moneda,
+                estado: pedido.estado,
+                total: pedido.calcularTotal(),
+            })
+        } else {
+            res.status(404).json({ error: "Pedido no encontrado."});
+        }
+    }
+
 }
 
 

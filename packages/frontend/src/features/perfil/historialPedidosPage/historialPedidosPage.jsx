@@ -3,9 +3,10 @@ import './historialPedidosPage.css';
 import { FaCircle } from 'react-icons/fa';
 import { Flex, Skeleton } from 'antd';
 import PedidoResumen from '../../../components/pedidoResumen/pedidoResumen';
+import * as PedidosService from '../../../services/pedidosService';
 
 // Simulación de datos de pedidos 
-const pedidosMock = {
+/*const pedidosMock = {
     pagina: 1,
     porPagina: 4,
     totalPaginas: 2,
@@ -85,7 +86,7 @@ const pedidosMock = {
             total: 100,
         },
     ]
-};
+};*/
 
 const HistorialPedidosPage = () => {
     const [pedidos, setPedidos] = useState([]);
@@ -93,20 +94,26 @@ const HistorialPedidosPage = () => {
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [cargando, setCargando] = useState(true);
 
-    const pedidosPorPagina = pedidosMock.porPagina; 
+    const pedidosPorPagina = 4; //creo que lo tengo que cambiar 
+
+    const cargarPedidos = async (pagina) => {
+        setCargando(true);
+        try{
+            const data = await PedidosService.obtenerHistorialPedidos(pagina, pedidosPorPagina);
+            setPedidos(data.pedidos || []);
+            setTotalPaginas(data.totalPaginas || 1);
+        } catch(error) {
+            console.error("Error al cargar el historial de pedidos:", error);
+            setPedidos([]);
+            setTotalPaginas(1);
+        } finally {
+            setCargando(false);
+        }
+    };
 
     useEffect(() => {
-        setCargando(true);
-        setTimeout(() => {
-            const startIndex = (paginaActual - 1) * pedidosPorPagina;
-            const endIndex = startIndex + pedidosPorPagina;
-            const pedidosParaPagina = pedidosMock.data.slice(startIndex, endIndex);
-
-            setPedidos(pedidosParaPagina);
-            setTotalPaginas(pedidosMock.totalPaginas); 
-            setCargando(false);
-        }, 500); 
-    }, [paginaActual, pedidosPorPagina]);
+       cargarPedidos(paginaActual);
+    }, [paginaActual]);
 
     const handlePageChange = (nuevaPagina) => {
         if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
@@ -116,12 +123,12 @@ const HistorialPedidosPage = () => {
 
     const getEstadoClass = (estado) => {
         switch (estado) {
-            case 'Entregado': return 'estado-entregado';
-            case 'Pendiente': return 'estado-pendiente';
-            case 'Enviado': return 'estado-enviado';
-            case 'Cancelado': return 'estado-cancelado';
-            case 'Confirmado': return 'estado-confirmado';
-            case 'En Preparacion': return 'estado-en-preparacion';
+            case 'ENTREGADO': return 'estado-entregado';
+            case 'PENDIENTE': return 'estado-pendiente';
+            case 'ENVIADO': return 'estado-enviado';
+            case 'CANCELADO': return 'estado-cancelado';
+            case 'CONFIRMADO': return 'estado-confirmado';
+            case 'EN_PREPARACION': return 'estado-en-preparacion';
             default: return '';
         }
     };

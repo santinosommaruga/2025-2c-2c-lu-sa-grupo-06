@@ -37,6 +37,7 @@
   "homepage": "https://github.com/ddso-utn/2025-2c-2c-lu-sa-grupo-06#readme",
   "dependencies": {
     "antd": "^5.27.6",
+    "axios": "^1.13.2",
     "mongoose": "^8.18.3",
     "multer": "^2.0.2",
     "zod": "^4.1.11"

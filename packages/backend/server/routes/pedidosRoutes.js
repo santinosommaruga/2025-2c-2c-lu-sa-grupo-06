@@ -19,5 +19,9 @@ export default function pedidosRoutes(getController) {
         getController(PedidoController).cambiarEstadoPedido(req, res);
     });
 
+    router.get(`${pathPedido}/:id`, (req, res) => {
+        getController(PedidoController).obtenerPedidoPorId(req, res);
+    })
+
     return router;
 }
