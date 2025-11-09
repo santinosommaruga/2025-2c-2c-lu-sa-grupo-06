@@ -10,7 +10,8 @@ import { FaArrowRight } from 'react-icons/fa';
 
 export default function ProductsPage({carrito}) {
     const [productos, setProductos] = useState([]);
-    const [cargando, setCargando] = useState(true);
+    const [cargandoCategorias, setCargandoCategorias] = useState(true);
+    const [cargandoProductos, setCargandoProductos] = useState(true);
     const [productosCantidad, setProductosCantidad] = useState(0);
     const [paginaActual, setPaginaActual] = useState(1);
     const [categorias, setCategorias] = useState([]);
@@ -33,7 +34,7 @@ export default function ProductsPage({carrito}) {
     const otrosFiltros = ["max_price", "min_price"];
 
     const cargarProductos = async (pagina, filtros) => {
-        setCargando(true);
+        setCargandoProductos(true);
         try {
             const productosCargados = await obtenerProductos(pagina, filtros); 
             const productosTardan = await getProductsSlowly(productosCargados); 
@@ -43,19 +44,19 @@ export default function ProductsPage({carrito}) {
             console.error("Error al cargar productos en ProductsPage:", error);
             setProductos([]);
         } finally {
-            setCargando(false);
+            setCargandoProductos(false);
         }
     };
 
     const cargarCategorias = async () => {
-        setCargando(true);
+        setCargandoCategorias(true);
         try {
             const categoriasCargadas = await obtenerCategorias();
             setCategorias(categoriasCargadas.data || []);
         } catch (error) {
              console.error("Error al cargar categorías en ProductsPage:", error);
         } finally {
-            setCargando(false);
+            setCargandoCategorias(false);
         }
     }
 
@@ -156,7 +157,7 @@ export default function ProductsPage({carrito}) {
     };
 
 
-    if (cargando) {
+    if (cargandoProductos || cargandoCategorias) {
         return (
             <div>
                 <Flex justify="center" gap="large" style={{ height: '100vh', paddingTop: '5rem' }}>
