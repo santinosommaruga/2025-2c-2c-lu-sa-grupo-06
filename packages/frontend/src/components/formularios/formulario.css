@@ -48,7 +48,7 @@
 
 .input-icon {
     color: #aaa;
-    margin-right: 10px;
+    margin-right: 0px;
     font-size: 1.1em;
 }
 /*
@@ -143,6 +143,11 @@
     box-shadow: none;
 }
 
+.input-group [type="email"],
+.input-group [type="password"],
+.input-group [type="tel"] {
+    padding: 15px;
+}
 .no-account{
     font-size: 0.8rem;
     color: rgb(84, 92, 133);
