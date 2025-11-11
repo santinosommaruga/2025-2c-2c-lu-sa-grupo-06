@@ -79,10 +79,6 @@ const ModificarProducto = () => {
 
     const handleCategoryChange = (e, categoryId) => {
 
-        console.log('--- Checkbox Change ---');
-        console.log('ID del checkbox (tipo):', categoryId, typeof categoryId);
-
-
         const { checked } = e.target;
 
         setFormData(prevData => {

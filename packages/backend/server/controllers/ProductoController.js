@@ -7,30 +7,53 @@ export class ProductoController {
         this.ProductoService = ProductoService;
     }
 
+
     async crearProducto(req, res){
-        const nuevoProducto = req.body;
-        const resultBody = productoSchema.safeParse(nuevoProducto);
-        if(resultBody.error){
-            res.status(400).json({ error: resultBody.error.issues });
-            return;
-        }
+        try {
+            const datosCrudos = req.body;
+            const user = req.user; // viene de verificarToken
+            const fotos = req.files; 
 
-        const productoCreado = await this.ProductoService.crearProducto(resultBody.data);
+            const datosTransformados = {
+                ...datosCrudos,
+                titulo: datosCrudos.titulo, 
+                precio: Number(datosCrudos.precio),
+                stock: Number(datosCrudos.stock),
+                categorias: JSON.parse(datosCrudos.categorias || '[]')
+            };
 
-        if(productoCreado){
-            res.status(201).json({
-                id: productoCreado.id,
-                vendedor: productoCreado.vendedor.id,
-                nombreVendedor: productoCreado.vendedor.nombre,
-                titulo: productoCreado.titulo,
-                precio: productoCreado.precio,
-                moneda: productoCreado.moneda,
-                stock: productoCreado.stock
-            });
-        } else{
+            const resultBody = productoSchema.safeParse(datosTransformados);
+
+            if(resultBody.error){
+                console.error("ERROR DE VALIDACIÓN ZOD:", resultBody.error.issues);
+                res.status(400).json({ error: resultBody.error.issues });
+                return;
+            }
+
+            const productoCreado = await this.ProductoService.crearProducto(
+                resultBody.data, 
+                user, 
+                fotos 
+            );
+
+            if(productoCreado){
+                res.status(201).json({
+                    id: productoCreado.id,
+                    vendedor: productoCreado.vendedor.id,
+                    nombreVendedor: productoCreado.vendedor.nombre,
+                    titulo: productoCreado.titulo,
+                    precio: productoCreado.precio,
+                    moneda: productoCreado.moneda,
+                    stock: productoCreado.stock
+                });
+            } else{
             return res.status(400).send({ error: "No se pudo crear el producto" });
-        }
+            }
 
+            } catch (error) {
+            console.error("Error en crearProducto:", error);
+            res.status(500).json({ error: error.message });
+        }
     }
 
     async borrarProducto(req, res){
@@ -184,9 +207,11 @@ export class ProductoController {
 
 
 const productoSchema = z.object({
-  vendedor: z.string(),
   titulo: z.string(),
+  descripcion: z.string().optional(), 
   precio: z.number().min(0),
   moneda: z.string(),
-  stock: z.number().min(0)
+  stock: z.number().min(0),
+  categorias: z.array(z.string()).optional(),
+  fotos: z.array(z.string()).optional(), 
 });

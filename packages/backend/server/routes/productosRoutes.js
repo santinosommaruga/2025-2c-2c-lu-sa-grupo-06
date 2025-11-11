@@ -11,8 +11,13 @@ export default function productosRoutes(getController) {
 
     router.use(loggerMiddleware);
 
-    router.post(pathProductos, (req,res) => {
-        getController(ProductoController).crearProducto(req, res);
+    router.post(pathProductos, verificarToken, upload.any(), async (req, res, next) => {
+        try {
+            await getController(ProductoController).crearProducto(req, res);
+        } catch (err) {
+            console.error("ERROR EN ROUTER (POST PRODUCTO):", err);
+            next(err);
+        }
     });
 
     router.get(pathProductos + "/:id", (req, res) => {

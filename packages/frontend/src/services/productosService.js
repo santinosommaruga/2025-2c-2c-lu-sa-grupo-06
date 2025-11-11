@@ -61,6 +61,9 @@ export const obtenerProductos = async (pagina, filtros = {}) => {
 export const eliminarProducto = async (id) => {
   const response = await fetch(`${BASE_URL}/productos/${id}`, {
     method: 'DELETE',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    },
   });
   if (!response.ok) {
     throw new Error('Error al eliminar el producto');
@@ -73,9 +76,9 @@ export const crearProducto = async (productoData) => {
   const response = await fetch(`${BASE_URL}/productos`, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
     },
-    body: JSON.stringify(productoData),
+    body: productoData,
   });
   if (!response.ok) {
     throw new Error('Error al crear el producto');

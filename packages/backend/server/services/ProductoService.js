@@ -2,7 +2,6 @@ import { Producto } from "../models/entities/Producto/producto.js";
 import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
 import { UsuarioService } from "./UsuarioService.js"
 
-
 export class ProductoService {
 
     constructor(ProductoRepository, UsuarioService){
@@ -10,35 +9,47 @@ export class ProductoService {
         this.UsuarioService = UsuarioService
     }
 
-    async crearProducto(nuevoProductoJSON){
-        const vendedor = await this.UsuarioService.buscarPorId(nuevoProductoJSON.vendedor);
 
-        if (!vendedor || vendedor.tipo !== "VENDEDOR") {
-            throw new Error(`El vendedor con id ${nuevoProductoJSON.vendedor} no existe o no es un vendedor`);
+    async crearProducto(nuevoProductoJSON, user, fotos) {
+        const vendedor = user.tipo === 'VENDEDOR';
+
+        if (!vendedor) {
+            throw new Error(`No sos un vendedor registrado`);
         }
 
-        const nuevoProducto = new Producto(
-            vendedor,
-            nuevoProductoJSON.titulo,
-            nuevoProductoJSON.precio,
-            nuevoProductoJSON.moneda,
-            nuevoProductoJSON.stock
-        )
+        let rutasDeFotos = []; 
 
-        const productoGuardado = await this.ProductoRepository.guardar(nuevoProducto)
+        if (fotos && fotos.length > 0) {
+            rutasDeFotos = fotos.map(file => {
+            
+                // Obtenemos el nombre del archivo (ej: "170123-mi-foto.jpg")
+                const filename = file.filename;
 
-        return productoGuardado
+                // Construimos la URL pública
+                return `${process.env.BASE_URL}/media/${filename}`;
+            });
+        }
+    
+        const datosDelProducto = {
+            ...nuevoProductoJSON, 
+            vendedor: user.id,   
+            fotos: rutasDeFotos 
+        };
+        const productoGuardado = await this.ProductoRepository.guardar(datosDelProducto);
+
+        return productoGuardado;
     }
 
     async borrarProducto(id, user){
         const producto = await this.ProductoRepository.buscarPorId(id);
 
-        const esAdmin = user.rol === 'ADMIN';
-        const esElDueño = producto.vendedor.toString() === user.id;
+        const esAdmin = user.tipo === 'ADMIN';
+        const esElDueño = producto.vendedor._id.toString() === user.id;
+        
 
         if (!esAdmin && !esElDueño) {
             const error = new Error('No tienes permisos para realizar esta acción');
-            error.statusCode = 403; // 403 Forbidden
+            error.statusCode = 403; 
             throw error;
         }
 
@@ -52,7 +63,7 @@ export class ProductoService {
     async actualizarProducto(datosBody, id, user, nuevosArchivos, fotosExistentes, categorias){
         const producto = await this.ProductoRepository.buscarPorId(id);
 
-        const esAdmin = user.rol === 'ADMIN';
+        const esAdmin = user.tipo === 'ADMIN';
         const esElDueño = producto.vendedor._id.toString() === user.id;
 
         if (!esAdmin && !esElDueño) {
