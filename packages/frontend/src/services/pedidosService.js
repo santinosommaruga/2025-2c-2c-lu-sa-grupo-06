@@ -62,3 +62,16 @@ export const cancelarPedido = async (idPedido, motivo = "Cancelado por comprador
     throw new Error('Fallo al intentar cancelar el pedido.');
     }
 }
+
+export const cambiarEstadoPedido = async (pedidoId, estado, motivo) => {
+
+    const endpoint = `${BASE_URL}/pedidos/${pedidoId}/${estado}`;
+
+    try{
+        const respuesta = await axios.put(endpoint, {motivo: motivo});
+        return respuesta.data;
+    } catch (error){
+        console.error(`Error al actualizar el estado del pedido ${pedidoId}:`, error);
+    }
+
+}

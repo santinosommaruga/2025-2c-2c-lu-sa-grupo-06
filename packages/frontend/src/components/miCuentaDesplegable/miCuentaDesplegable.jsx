@@ -1,9 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaUser, FaHistory, FaSignOutAlt } from 'react-icons/fa';
+import { FaUser, FaHistory, FaSignOutAlt, FaTasks } from 'react-icons/fa';
 import './miCuentaDesplegable.css'; 
+import { useAuth } from '../../context/authContext';
+import { useNavigate } from 'react-router-dom';
+
 
 const MiCuentaDesplegable = ({ visible, onClose }) => {
+
+    const {user, logout} = useAuth();
+    const isVendedor = user?.tipo === "VENDEDOR";
+
+    const pathPedidos = isVendedor ? '/perfil/gestionar-pedidos' : '/perfil/historial-pedidos';
+    const linkText = isVendedor ? 'Gestionar Pedidos' : 'Historial de Pedidos';
+    const linkIcon = isVendedor ? <FaTasks /> : <FaHistory />;
+
     return (
         <div className={`mi-cuenta-desplegable ${visible ? 'open' : ''}`} onMouseLeave={onClose} aria-label='Menú desplegable del perfil'>
             <ul className="mi-cuenta-menu">
@@ -13,13 +24,12 @@ const MiCuentaDesplegable = ({ visible, onClose }) => {
                     </Link>
                 </li>
                 <li onClick={onClose}>
-                    <Link to="/perfil/historial-pedidos" aria-label='Historial de pedidos'>
-                        <FaHistory/> Historial de pedidos
+                    <Link to={pathPedidos}>
+                        {linkIcon} {linkText}
                     </Link>
                 </li>
                 <li className="divider"></li>
-                <li onClick={() => { onClose(); /* Lógica de logout acá */ }}>
-                    {/* Enlace para cerrar sesión (simulación), todavía falta implementarlo creo */}
+                <li onClick={() => { onClose(); logout();}}>
                     <Link to="/"> 
                         <FaSignOutAlt/> Salir 
                     </Link>
