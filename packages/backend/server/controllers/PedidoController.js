@@ -68,6 +68,8 @@ export class PedidoController {
                     })),
                     monedaPedido: pedido.moneda,
                     estado: pedido.estado,
+                    vendedor: pedido.obtenerVendedor().id,
+                    nombreVendedor: pedido.obtenerVendedor().nombre,
                     total: pedido.calcularTotal(),
                 }))
             });

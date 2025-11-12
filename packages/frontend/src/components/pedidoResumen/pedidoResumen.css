@@ -80,3 +80,29 @@
 .btn-ver-detalle:hover {
     background-color: #1a2e73;
 }
+
+.btn-accion-vendedor {
+    padding: 8px 12px;
+    background-color: var(--primary-color); /* Verde para la gestión positiva */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-accion-vendedor:hover {
+    background-color: #10136c;
+}
+
+.estado-finalizado {
+    font-weight: bold;
+    color: #6c757d; /* Gris para indicar finalización */
+    font-size: 0.9em;
+    padding: 8px 12px; /* Mismo padding para que no salte el layout */
+}

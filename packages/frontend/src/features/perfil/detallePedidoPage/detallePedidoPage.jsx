@@ -15,35 +15,39 @@ const getSimboloMoneda = (moneda) => {
 const formatDate = (isoString) => isoString ? new Date(isoString).toLocaleDateString('es-AR', { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'N/A';
 const getEstadoClass = (estado) => estado ? `estado-${estado.toLowerCase().replace(/\s/g, '-')}` : '';
 
-/*const pedidoCompletoMock = {
-    id: '68e45345621ed560284518b',
-    nombreVendedor: 'Luis',
-    fecha: '2023-11-01T10:00:00.000Z',
-    estado: 'Confirmado', 
-    total: 100.00,
-    monedaPedido: 'REAL',
-    direccion: { calle: 'Av. Libertador', altura: '500', ciudad: 'CABA', codigoPostal: 'C1000' },
-    historialEstados: [
-        { estado: 'Pendiente', fecha: '2023-10-25T14:30:00.000Z' },
-        { estado: 'Confirmado', fecha: '2023-10-25T15:00:00.000Z' }
-    ],
-    items: [
-        { titulo: 'Remera', cantidad: 1, precioUnitario: 1200, monedaProducto: 'REAL' },
-        { titulo: 'Pantalón', cantidad: 1, precioUnitario: 50, monedaProducto: 'REAL' },
-    ],
-};*/
-
 const DetallePedidoPage = () => {
     const { idPedido } = useParams();
     const navigate = useNavigate();
 
     const [pedido, setPedido] = useState(null);
     const [cargando, setCargando] = useState(true);
+    const [mostrarMotivo, setMostrarMotivo] = useState(false);
+    const [motivoCancelacion, setMotivoCancelacion] = useState('');
 
     // Estados que NO permiten la cancelación (no sé si también tienen que validarse acá)
-    const estadosNoCancelables = ['Enviado', 'Entregado', 'Cancelado'];
-    const puedeCancelar = pedido && !estadosNoCancelables.includes(pedido.estado);
+    const estadosNoCancelables = ['ENVIADO', 'ENTREGADO', 'CANCELADO'];
+    const puedeCancelar = pedido && !estadosNoCancelables.includes(pedido.estado.toUpperCase());
     
+    const handleCerrarMotivo = () => {
+        setMotivoCancelacion('');
+        setMostrarMotivo(false);
+    };
+
+    const confirmarCancelacion = async () => {
+        if(motivoCancelacion.trim().length < 5){
+            alert("Por favor, ingrese un motivo de cancelación de al menos 5 caracteres");
+            return;
+        }
+        try{
+            await PedidosService.cancelarPedido(idPedido, motivoCancelacion);
+            alert("Pedido cancelado con éxito");
+            navigate("/perfil/historial-pedidos");
+        } catch(error){
+            alert(`Error: ${error.message}`);
+            console.error(error);
+        }
+    }
+
     const cargarDetalle = async () => {
         setCargando(true);
         try{
@@ -62,33 +66,22 @@ const DetallePedidoPage = () => {
     }, [idPedido]);
 
     const handleCancelarPedido = async () => {
-        if (window.confirm(`¿Seguro que deseas CANCELAR el pedido #${idPedido}? Esta acción es irreversible.`)) {
-            try{
-                await PedidosService.cancelarPedido(idPedido);
-
-                alert("Pedido cancelado con éxito");
-                navigate("/perfil/historial-pedidos");
-            } catch(error){
-                alert(`Error: ${error.message}`);
-                console.error(error);
-            }
-           
-        }
+        setMostrarMotivo(true);
     };
     
     if (cargando) return <p>Cargando detalles del pedido...</p>;
     if (!pedido) return <div>Pedido {idPedido} no encontrado.</div>;
     
-    const direccionStr = `${pedido.direccionEntrega.calle}, ${pedido.direccionEntrega.ubicacion} (${pedido.direccionEntrega.codigoPostal})`;
-    //creo q tengo que actualizar las direccciones
+    //const direccionStr = `${pedido.direccionEntrega.calle.calle}, ${pedido.direccionEntrega.calle.altura}, ${pedido.direccionEntrega.ubicacion.ciudad} (${pedido.direccionEntrega.codigoPostal})`;
+  
     return (
         <div className="detalle-pedido-page">
             <button className="btn-volver" onClick={() => navigate(-1)} aria-label="Volver al historial de pedidos">
                 &larr; Volver al Historial
             </button>
             
-            <h1 className="main-title-detalle">Detalle del Pedido #{pedido.id.split('-')[1]}</h1>
-            
+            <h1 className="main-title-detalle">Detalle del Pedido #{pedido.id.split('-')[1]}</h1> 
+            {/* tengo que ver si dejo ese id (creo que está bien que esté en la url), o en esa parte usar el nroPedido*/}
             <div className="detalle-secciones">
                 
                 <div className="detalle-info-card">
@@ -104,7 +97,7 @@ const DetallePedidoPage = () => {
                     </div>
 
                     <p><FaDollarSign /> Total Pagado: <span>{getSimboloMoneda(pedido.monedaPedido)} {pedido.total.toFixed(2)}</span></p>
-                    <p><FaMapMarkerAlt /> Dirección de Envío: <span>{direccionStr}</span></p>
+                    {/*<p><FaMapMarkerAlt /> Dirección de Envío: <span>{direccionStr}</span></p>*/}
                    
                     <div className="detalle-actions">
                         {puedeCancelar && (
@@ -117,12 +110,34 @@ const DetallePedidoPage = () => {
                             <button className="btn-opcional"><FaUndo /> Repetir Pedido</button>
                         )}
                     </div>
+
+                    {mostrarMotivo && (
+                        <div className='modal-motivo-cancelacion'>
+                            <div className='modal-content'>
+                                <h3>Ingresa el motivo de la cancelación</h3>
+                                <textarea
+                                    rows= "4"
+                                    value={motivoCancelacion}
+                                    onChange={(e)=> setMotivoCancelacion(e.target.value)}
+                                    placeholder='Escribir al menos 5 caracteres...'
+                                />
+                                <div className='modal-actions'>
+                                    <button onClick={confirmarCancelacion} className='btn-guardar-motivo' disabled={motivoCancelacion.trim().length < 5}>
+                                        Confirmar Cancelación
+                                    </button> 
+                                     <button onClick={handleCerrarMotivo} className="btn-cancelar">
+                                         Volver
+                                    </button> 
+                                </div>
+                            </div>
+                        </div>            
+                    )}
                 </div>
             
                 <div className="detalle-items-timeline-card">
                     <h2>Productos</h2>
                     <ul className="detalle-items-lista">
-                        {pedido.items.map((item, index) => (
+                        {pedido.items?.map((item, index) => (
                             <li key={index}>
                                 <span>{item.cantidad}x {item.titulo}</span>
                                 <span>{getSimboloMoneda(item.monedaProducto)} {item.precioUnitario.toFixed(2)}</span>
@@ -132,7 +147,7 @@ const DetallePedidoPage = () => {
                     
                     <h2>Historial de Estados</h2>
                     <ul className="detalle-timeline">
-                        {pedido.historialEstados.map((h, index) => (
+                        {pedido.historialEstados?.map((h, index) => (
                             <li key={index}>
                                 <strong>{h.estado}</strong>: {formatDate(h.fecha)}
                             </li>
