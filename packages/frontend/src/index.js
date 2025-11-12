@@ -4,14 +4,17 @@ import './index.css';
 import App from './App';
 import { AuthProvider } from './context/authContext';
 import { BrowserRouter } from 'react-router-dom';
+import { CartProvider } from './context/cartContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
+    <CartProvider>
     <BrowserRouter>
       <AuthProvider>
         <App />
       </AuthProvider>
     </BrowserRouter>
+    </CartProvider>
   </React.StrictMode>
 );

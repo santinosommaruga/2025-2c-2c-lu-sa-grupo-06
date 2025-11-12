@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useState, useRef } from "react";
 
 import './checkout.css';
+import { useCartContext } from "../../context/cartContext";
 
 // Podriamos mover esta función a un archivo 'utils.js' e importarla ya que la usamos mucho
 const formatCurrency = (amount, currencyCode) => {
@@ -19,9 +20,11 @@ const formatCurrency = (amount, currencyCode) => {
 };
 
 
-const Checkout = ({ carrito, limpiarCarrito }) => {
+const Checkout = () => {
   const inicializarCampo = (requerido = true) => ({ valor: '', requerido });
   const navigate = useNavigate();
+
+  const {carrito, limpiarCarrito} = useCartContext();
 
   const inicializarCampos = () => ({
     nombre: inicializarCampo(),

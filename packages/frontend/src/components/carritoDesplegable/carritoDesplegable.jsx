@@ -2,32 +2,36 @@ import React, { act } from "react";
 import "./carritoDesplegable.css";
 import { useNavigate } from "react-router-dom";
 import { set } from "mongoose";
+import { useCartContext } from "../../context/cartContext";
 
 const formatCurrency = (amount) =>
   new Intl.NumberFormat("es-AR", {
     style: "currency",
     currency: "ARS",
   }).format(amount);
+//{ visible, onClose, carrito, limpiarCarrito, setCarrito } los parametros
+const CarritoDesplegable = () => {
+  
+  const {open, esconderCarrito, carrito, limpiarCarrito, cantidadTotalProductos, eliminarDelCarrito } = useCartContext();
+  
+  // const total = carrito.reduce(
+  //   (acc, item) => acc + item.precio * (item.cantidad || 1),
+  //   0
+  // ); //moviendo a cart context
 
-const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito, setCarrito }) => {
-  const total = carrito.reduce(
-    (acc, item) => acc + item.precio * (item.cantidad || 1),
-    0
-  );
-
-  const eliminarDelCarrito = (id) => {
-    const nuevoCarrito = carrito.filter((item) => item.id !== id);
-    limpiarCarrito();
-    setCarrito(nuevoCarrito);
-  };
+  // const eliminarDelCarrito = (id) => {
+  //   const nuevoCarrito = carrito.filter((item) => item.id !== id);
+  //   limpiarCarrito();
+  //   setCarrito(nuevoCarrito);
+  // }; //moviendo a cart context
 
   const navegar = useNavigate();
 
   return (
-    <div className={`cart-drawer ${visible ? "open" : ""}`}>
+    <div className={`cart-drawer ${open ? "open" : ""}`}>
       <div className="cart-header">
         <h2>CARRITO DE COMPRAS</h2>
-        <button aria-label="Cerrar carrito" className="close-btn" onClick={onClose}>
+        <button aria-label="Cerrar carrito" className="close-btn" onClick={esconderCarrito}>
           ✕
         </button>
       </div>
@@ -59,7 +63,7 @@ const CarritoDesplegable = ({ visible, onClose, carrito, limpiarCarrito, setCarr
             ))}
 
             <div className="cart-summary">
-              <h3>Total: {formatCurrency(total)}</h3>
+              <h3>Total: {formatCurrency(cantidadTotalProductos)}</h3>
               <button className="btn-confirm" onClick={() => navegar("/checkout")}>Finalizar compra</button>
               <button className="btn-clear" onClick={() => { limpiarCarrito(); navegar("/"); }}>
                 Vaciar carrito

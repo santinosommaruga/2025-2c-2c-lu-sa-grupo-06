@@ -5,17 +5,23 @@ import Navbar from "../../components/headers/Navbar.jsx";
 import Footer from "../../components/footer/footer.jsx";
 import CarritoDesplegable from "../../components/carritoDesplegable/carritoDesplegable.jsx";
 import './layout.css';
+import { useCartContext } from "../../context/cartContext.js";
 
-
-const Layout = ({onSearch, carrito, onCarritoClick, carritoVisible, onCarritoClose, limpiarCarrito, setCarrito,onNotificacionesClick, numNotificacionesNoLeidas, estaLogueado, mostrarMiCuenta, onMiCuentaOpen, onMiCuentaClose}) => {
+//parametros originales onSearch, carrito1, onCarritoClick, carritoVisible, onCarritoClose, limpiarCarrito, setCarrito,onNotificacionesClick, numNotificacionesNoLeidas, estaLogueado, mostrarMiCuenta, onMiCuentaOpen, onMiCuentaClose
+const Layout = ({onSearch, onNotificacionesClick, numNotificacionesNoLeidas, estaLogueado, mostrarMiCuenta, onMiCuentaOpen, onMiCuentaClose}) => {
   const location = useLocation(); 
   const pathsToHide = ['/login', '/signup', '/busqueda-productos']; 
   const hideNavbar = pathsToHide.includes(location.pathname);
+  const {carrito, 
+         mostrarCarrito,
+         esconderCarrito,
+         open,
+         limpiarCarrito
+  } = useCartContext();
+
 
   const headerProps = {
     onSearch,
-    carrito,
-    onCarritoClick,
     onNotificacionesClick,
     numNotificacionesNoLeidas,
     estaLogueado,
@@ -29,13 +35,7 @@ const Layout = ({onSearch, carrito, onCarritoClick, carritoVisible, onCarritoClo
         <>
         <div className="app-container">
         
-        <CarritoDesplegable
-          visible={carritoVisible}
-          onClose={onCarritoClose}
-          carrito={carrito}
-          limpiarCarrito={limpiarCarrito}
-          setCarrito={setCarrito}
-        />
+        <CarritoDesplegable/>
 
         <Header {...headerProps} />
         

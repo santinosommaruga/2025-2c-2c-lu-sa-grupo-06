@@ -7,11 +7,10 @@ import { Link } from "react-router-dom";
 import { useLocation } from "react-router";
 import MiCuentaDesplegable from '../miCuentaDesplegable/miCuentaDesplegable.jsx';
 import { useAuth } from '../../context/authContext';
+import { useCartContext } from '../../context/cartContext.js';
 
 
 const Header = ({
-    onCarritoClick,
-    carrito, 
     onNotificacionesClick,
     numNotificacionesNoLeidas = 0, 
     estaLogueado,
@@ -19,6 +18,7 @@ const Header = ({
     onMiCuentaOpen,
     onMiCuentaClose
     }) => {
+    const {mostrarCarrito,carrito} = useCartContext();
     const location = useLocation(); 
     const pathsToHide = ['/login', '/signup']; 
     const hideSearchbar = pathsToHide.includes(location.pathname);
@@ -62,7 +62,7 @@ const Header = ({
                                 }
                             
                         </div>
-                        <div className="carrito" title="Mi carrito" aria-label='Tu carrito' onClick={onCarritoClick}>
+                        <div className="carrito" title="Mi carrito" aria-label='Tu carrito' onClick={mostrarCarrito}>
                             <a href="#"><FaShoppingCart/></a>
                             {cantidadTotal > 0 && <span className="badge">{cantidadTotal}</span>}
                         </div>

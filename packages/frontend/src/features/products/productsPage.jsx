@@ -6,9 +6,10 @@ import { Flex, Skeleton, Pagination } from 'antd';
 import { obtenerCategorias } from '../../services/categoriasService.js';
 import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { FaArrowRight } from 'react-icons/fa';
+import { useCartContext } from '../../context/cartContext.js';
 
 
-export default function ProductsPage({carrito}) {
+export default function ProductsPage() {
     const [productos, setProductos] = useState([]);
     const [cargandoCategorias, setCargandoCategorias] = useState(true);
     const [cargandoProductos, setCargandoProductos] = useState(true);
@@ -18,6 +19,7 @@ export default function ProductsPage({carrito}) {
     const [filtroMinPrice, setFiltroMinPrice] = useState(0);
     const [filtroMaxPrice, setFiltroMaxPrice] = useState(0);
 
+    const {carrito} = useCartContext();
 
     
     const [searchParams] = useSearchParams();

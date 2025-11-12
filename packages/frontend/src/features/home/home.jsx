@@ -5,15 +5,17 @@ import React, {useState, useEffect} from "react";
 import ProductoCard from "../../components/productoCard/productoCard.jsx";
 import './home.css'
 import { useParams } from "react-router-dom";
+import { useCartContext } from "../../context/cartContext.js";
 
 
-const Home = ({carrito, filtro}) => {
+const Home = ({filtro}) => {
     const { categoria } = useParams();
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [paginaActual, setPaginaActual] = useState(1);
     const [productosCantidad, setProductosCantidad] = useState(0);
     const [mostrarCarousel, setMostrarCarousel] = useState(true);
+    const {carrito} = useCartContext();
 
     const cargarProductos = async (paginaActual, filtros) => {
       const vendedor = carrito && carrito.length > 0 ? carrito[0].vendedor : undefined;

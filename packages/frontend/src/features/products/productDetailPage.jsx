@@ -7,6 +7,7 @@ import "./productDetailPage.css";
 import { set } from 'mongoose';
 import { Flex, Skeleton } from 'antd';
 import { useAuth } from '../../context/authContext';
+import { useCartContext } from '../../context/cartContext.js';
 
 const PLACEHOLDER_IMAGE = "/imagenes/noExiste.png";
 
@@ -25,7 +26,7 @@ const formatCurrency = (amount, currencyCode) => {
 
 const conCantidad = (cantidad, producto) => ({ ...producto, cantidad });
 
-const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
+const ProductoDetailPage = () => {
   const navigate = useNavigate();
   const { id } = useParams(); 
 
@@ -37,6 +38,8 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const popupDel = useRef(null);
   const popupAlt = useRef(null);
   const { user } = useAuth();
+
+  const {carrito, actualizarCarrito} = useCartContext();
 
   const esPropietario = user?.id === producto?.vendedor;
   const esAdmin = user?.tipo === 'ADMIN';
