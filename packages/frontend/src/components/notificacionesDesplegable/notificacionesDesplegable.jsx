@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './notificacionesDesplegable.css'; 
 import { FaCheckCircle, FaFilter } from 'react-icons/fa';
 import { obtenerNotificaciones, marcarComoLeida } from '../../services/notificacionesService';
@@ -11,6 +11,33 @@ const NotificacionesDesplegable = ({
   const [notificaciones, setNotificaciones] = useState([]);
   const [filtroNotificaciones, setFiltroNotificaciones] = useState('todas');
   const [isLoading, setIsLoading] = useState(false);
+
+  const filtroSelectRef = useRef(null);
+
+
+  // useEffect para manejar el FOCO y la tecla 'Escape'
+  useEffect(() => {
+    // Solo si el panel está visible
+    if (visible) {
+      const timer = setTimeout(() => {
+        filtroSelectRef.current?.focus(); // Mueve el foco al panel  
+      }, 100); 
+
+      // Función para manejar la tecla 'Escape'
+      const handleEsc = (event) => {
+      if (event.key === 'Escape') {
+        onClose(); // Cierra el desplegable
+      }
+      };
+
+      window.addEventListener('keydown', handleEsc);
+      // Limpieza: quitamos el timer y el listener cuando se cierra
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('keydown', handleEsc);
+      };
+      }  
+  }, [visible, onClose]); // Este efecto se ejecuta cada vez que 'visible' cambia
 
 
   const recargarNotificaciones = async (filtro) => {
@@ -51,10 +78,11 @@ const NotificacionesDesplegable = ({
   return (
     <div className={`notificaciones-desplegable ${visible ? 'open' : ''}`}>
       <div className="notificaciones-header">
-        <h3>Notificaciones</h3>
+        <h3 id="notif-title">Notificaciones</h3>
         <div className="filtro-container">
           <FaFilter className="filtro-icon" />
           <select 
+            ref={filtroSelectRef} 
             value={filtroNotificaciones} 
             onChange={(e) => setFiltroNotificaciones(e.target.value)}
             className="filtro-select"

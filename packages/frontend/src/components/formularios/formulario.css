@@ -51,15 +51,6 @@
     margin-right: 0px;
     font-size: 1.1em;
 }
-/*
-.input-group input {
-    flex-grow: 1;
-    border: none; 
-    background-color: transparent; 
-    outline: none;
-    padding: 5px 0;
-    font-size: 1em;
-}*/
 
 .input-group input {
     width: 100%;
@@ -76,20 +67,6 @@
     appearance: none;
 }
 
-
-/*
-.input-group input {
-    flex-grow: 1;
-    border: none;                 
-    background: transparent;      
-    outline: none;                
-    box-shadow: none;             
-    padding: 5px 0;
-    font-size: 1em;
-    color: #333;
-    appearance: none;             
-}
-*/
 
 
 .login-button {
@@ -129,10 +106,6 @@
     text-decoration: underline;
 }
 
-/*
-.input-group [type="email"], [type="password"], [type= "text"], [type= "tel"]{
-    background-color: #EEEEEE;
-}*/
 
 .input-group [type="email"],
 .input-group [type="password"],
