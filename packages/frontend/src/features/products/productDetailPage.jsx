@@ -39,7 +39,7 @@ const ProductoDetailPage = ({ carrito, actualizarCarrito }) => {
   const { user } = useAuth();
 
   const esPropietario = user?.id === producto?.vendedor;
-  const esAdmin = user?.rol === 'ADMIN';
+  const esAdmin = user?.tipo === 'ADMIN';
 
   const obtenerProducto = async() =>{
     setCargando(true);

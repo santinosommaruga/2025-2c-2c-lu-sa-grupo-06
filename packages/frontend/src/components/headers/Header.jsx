@@ -4,8 +4,10 @@ import foto from './fotoPrincipal2.png';
 import { FaUser, FaShoppingCart, FaBell, FaPlus } from 'react-icons/fa';
 import Searchbar from './Searchbar.jsx';
 import { Link } from "react-router-dom";
-import { Outlet, useLocation } from "react-router";
+import { useLocation } from "react-router";
 import MiCuentaDesplegable from '../miCuentaDesplegable/miCuentaDesplegable.jsx';
+import { useAuth } from '../../context/authContext';
+
 
 const Header = ({
     onCarritoClick,
@@ -21,6 +23,11 @@ const Header = ({
     const pathsToHide = ['/login', '/signup']; 
     const hideSearchbar = pathsToHide.includes(location.pathname);
     const cantidadTotal = carrito.reduce((acc, item) => acc + (item.cantidad || 1), 0);
+
+    const { user } = useAuth();
+    
+    const esPropietario = user?.tipo === 'VENDEDOR';
+    const esAdmin = user?.tipo === 'ADMIN';
     
     return (
         <>
@@ -43,9 +50,11 @@ const Header = ({
                     <div className="top-bar-right">
                         <a href="#"><i className="fa-solid fa-store"></i> Sucursales</a>
                         <a href="#"><i className="fa-regular fa-circle-question"></i> Contáctanos</a>
+                        {(esPropietario || esAdmin) && (
                         <div className="nuevo" title="Publica un producto" aria-label='Publica un producto'>
                             <Link to ="/post"><FaPlus></FaPlus></Link>
                         </div>
+                        )}
                         <div className="notificaciones" title="Notificaciones" aria-label= "Tus notificaciones" onClick={onNotificacionesClick}>
                             <a href="#"><FaBell/></a>
                                 {numNotificacionesNoLeidas > 0 && 
