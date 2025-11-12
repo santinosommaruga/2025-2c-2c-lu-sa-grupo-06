@@ -7,8 +7,7 @@ import { Link } from "react-router-dom";
 import { Outlet, useLocation } from "react-router";
 import MiCuentaDesplegable from '../miCuentaDesplegable/miCuentaDesplegable.jsx';
 
-const Header = ({ 
-    onSearch, 
+const Header = ({
     onCarritoClick,
     carrito, 
     onNotificacionesClick,
@@ -37,7 +36,7 @@ const Header = ({
                     
 
                     { !hideSearchbar ? <div className="top-bar-center">
-                        <Searchbar filtrarProductos={onSearch} />
+                        <Searchbar />
                     </div> : <></> }
                     
 

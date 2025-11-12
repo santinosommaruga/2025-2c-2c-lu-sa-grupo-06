@@ -1,4 +1,3 @@
-
 .searchbar {
   max-width: 800px;
   width: 50%;
@@ -18,7 +17,11 @@
 
 .search-container {
   display: flex; 
-  align-items: stretch; 
+  /* * CAMBIO 1: De 'stretch' a 'center'
+   * Esto centra el input y el botón verticalmente y 
+   * evita que el contenedor blanco se "estire" para rellenar.
+   */
+  align-items: center; 
   border: 1px solid #ddd;
   border-radius: 10px;
   background-color: #fff;
@@ -33,11 +36,22 @@
   flex: 1;
   font-size: 1rem;
   color: #333;
-  padding: 0.75rem 1rem; 
-  padding-left: 1rem !important;
+  padding: 0 !important; 
   background-color: transparent;
-
 }
+
+
+
+.search-input .MuiInput-input {
+  padding: 0.75rem 1rem;
+  padding-left: 1rem !important; 
+}
+
+.search-input.MuiInput-underline::before,
+.search-input.MuiInput-underline::after {
+    border-bottom: none !important;
+}
+
 
 .search-button {
   color: var(--primary-color); 
@@ -51,12 +65,11 @@
   align-items: center;
   justify-content: center;
   padding: 0 1rem;
-   
+
 }
 
 .search-button:hover {
   background-color: #eee; 
-
 }
 
 .button-icon {
@@ -66,30 +79,28 @@
 
 @media (max-width: 768px) {
 
-  .top-bar .container{
-    flex-wrap: wrap;
-    justify-content: space-between;
+.top-bar .container{
+  flex-wrap: wrap;
+  justify-content: space-between;
   }
 
-  .top-bar-center{
-    width: 100%;
-    order: 3;
-    padding: 0;
-    margin-top: 0.5rem;
-  }
+.top-bar-center{
+  width: 100%;
+  order: 3;
+  padding: 0;
+  margin-top: 0.5rem;
+}
 
-  .top-bar-left{
-    order: 1;
-  }
+.top-bar-left{
+  order: 1;
+}
 
-  .top-bar-right{
-    order: 2;
-  }
+.top-bar-right{
+  order: 2;
+}
 
-  .top-bar-center .searchbar {
-    width: 50rem;
-    max-width: none; 
-  }
-
-
+.top-bar-center .searchbar {
+  width: 50rem;
+  max-width: none; 
+}
 }

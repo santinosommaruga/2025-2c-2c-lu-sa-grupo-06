@@ -78,8 +78,7 @@ function App() {
         onUpdateBadge={setNumNotificacionesNoLeidas}
       />
     <Routes>
-      <Route path="/" element={<Layout onSearch={setFiltroBusqueda} 
-                                      carrito={carrito} 
+      <Route path="/" element={<Layout carrito={carrito} 
                                       onCarritoClick={() => setMostrarCarrito(true)}
                                       onNotificacionesClick={()=> setMostrarNotificaciones(true)}
                                       numNotificacionesNoLeidas={numNotificacionesNoLeidas}
@@ -91,9 +90,9 @@ function App() {
                                       mostrarMiCuenta={mostrarMiCuenta}
                                       onMiCuentaOpen={()=> setMostrarMiCuenta(true)}
                                       onMiCuentaClose={()=> setMostrarMiCuenta(false)}/>} >
-        <Route index element={<Home carrito={carrito} filtro={filtroBusqueda} />}/>
-        <Route path="/productos" element={<Home carrito={carrito} filtro={filtroBusqueda} />}/>
-        <Route path="/busqueda-productos" element={<ProductsPage carrito={carrito} filtro={filtroBusqueda} />}/>
+        <Route index element={<Home carrito={carrito} />}/>
+        <Route path="/productos" element={<Home carrito={carrito} />}/>
+        <Route path="/busqueda-productos" element={<ProductsPage carrito={carrito} />}/>
         <Route path="/producto/:id" element={<ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito} />} />
         <Route path="/checkout" element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} />} />
         <Route path="/post" element={<Post/>}/>

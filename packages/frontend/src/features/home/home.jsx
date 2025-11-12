@@ -1,4 +1,3 @@
-//import SearchBar from "../../components/headers/Searchbar";
 import ProductoCarousel from "../../components/productoCarousel/productoCarousel.jsx";
 import { obtenerProductos, getProductsSlowly } from "../../services/productosService.js";
 import { Flex, Skeleton, Pagination } from 'antd';
@@ -47,17 +46,16 @@ const Home = ({carrito, filtro}) => {
 
     useEffect(() => {
       const filtrosParaBackend = {
-          search: filtro ? filtro.toLowerCase().trim() : null,
           categoria: categoria
       };
       cargarProductos(paginaActual, filtrosParaBackend);
-    }, [paginaActual, filtro, categoria]); // Vuelve a cargar si CUALQUIERA de estos cambia.
+    }, [paginaActual, categoria]); // Vuelve a cargar si CUALQUIERA de estos cambia.
 
 
     useEffect(() => {
         setPaginaActual(1); 
         setMostrarCarousel(true); // Vuelve a mostrarlo al resetear
-    }, [filtro, categoria]);   // Si cambia el filtro o la categoría, volvemos a la página 1
+    }, [categoria]);   // Si cambia la categoría, volvemos a la página 1
 
 
     if (cargando) {
@@ -76,7 +74,7 @@ const Home = ({carrito, filtro}) => {
       <>
         {productos.length > 0 ? (
           <>
-            {!filtro && !categoria && mostrarCarousel && (
+            {!categoria && mostrarCarousel && (
               <div>
                 <ProductoCarousel productos={productos.slice(0, 5)} /> {/* 0 es el indice donde empieza y 5 es el limite */}
               </div>

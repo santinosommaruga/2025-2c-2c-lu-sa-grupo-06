@@ -2,25 +2,33 @@ import React, {useState} from 'react'
 import './Searchbar.css';
 import { FaSearch } from 'react-icons/fa';
 import {Button,TextField} from "@mui/material"
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 
+const Searchbar = () => {
+    const [searchText, setSearchText] = useState("");
+    const navigate = useNavigate();
+    const location = useLocation();
+    const [searchParams] = useSearchParams(); // Hook para leer la URL
 
-const Searchbar = ({filtrarProductos}) => {
-const [searchText, setSearchText] = useState("");
-const [searchParams, setSearchParams] = useSearchParams([])
-
-const handleChange = () => { 
+    const handleChange = () => {
+        const trimmedText = searchText.trim();
         const newParams = new URLSearchParams(searchParams);
-        
-         if (searchText.trim()) {
-            newParams.set('search', searchText.trim()); // Agregar parámetro search
+
+        if (trimmedText) {
+            newParams.set('search', trimmedText); 
         } else {
-            newParams.delete('search'); //Remover si está vacío
+            newParams.delete('search'); 
         }
-        
-        setSearchParams(newParams);
-        filtrarProductos(searchText);
-}
+
+        const newQueryString = newParams.toString();
+        const targetPath = '/busqueda-productos';
+
+        if (location.pathname === targetPath) {
+            navigate({ search: newQueryString });
+        } else {
+            navigate(`${targetPath}?${newQueryString}`);
+        }
+    }
 
   return (
     <div className="searchbar">
