@@ -7,7 +7,7 @@ export class NotificacionController{
 
     
     async obtenerNotificaciones(req, res) {
-        const idUsuario = req.params.id
+        const idUsuario = req.user.id
         const validacionLeidas = marcarComoLeidaSchema.safeParse(req.query)
         if (!validacionLeidas.success) {
             return res.status(400).json({ errores: boolLeidas.error.errors }) //en caso de error de formato

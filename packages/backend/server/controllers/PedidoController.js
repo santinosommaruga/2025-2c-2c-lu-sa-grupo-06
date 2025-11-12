@@ -43,8 +43,8 @@ export class PedidoController {
     }
 
     async listarPedidos(req, res){
-        const idUsuario = req.params.idUsuario;
-        const { page = 1, limit = 10} = req.query
+        const idUsuario = req.user.id;
+        const { page = 1, limit = 4} = req.query
         const pedidos = await this.PedidoService.listarPedidos(page, limit, idUsuario);
 
         if(pedidos){

@@ -1,6 +1,7 @@
 import { notificaciones } from "../mockdata/notificaciones";
+import axios from 'axios';
 const BASE_URL = process.env.REACT_APP_BASE_URL || 'http://localhost:8000';
-const ID_USUARIO_ACTUAL = process.env.REACT_APP_ID_USUARIO_ACTUAL; //Esto está re hardcodeado, pero no sé si vamos a implementar ahora lo de los usuarios o no (o si cambia la route del Get notif)
+//const ID_USUARIO_ACTUAL = process.env.REACT_APP_ID_USUARIO_ACTUAL; //Esto está re hardcodeado, pero no sé si vamos a implementar ahora lo de los usuarios o no (o si cambia la route del Get notif)
 
 export const getProductsSlowly = () => new Promise((resolve) => {
   setTimeout(() => {
@@ -10,7 +11,10 @@ export const getProductsSlowly = () => new Promise((resolve) => {
 
 
 export const obtenerNotificaciones = async (filtro) => {  // 'todas' | 'leidas' | 'noLeidas'
-    const endpoint = `${BASE_URL}/notificaciones/usuario/${ID_USUARIO_ACTUAL}`;
+    const token = localStorage.getItem('authToken');
+    if(!token) throw new Error("Usuario no autenticado");
+
+    const endpoint = `${BASE_URL}/notificaciones`;
     let queryString = '';
 
     if (filtro === 'leidas') {
@@ -20,7 +24,11 @@ export const obtenerNotificaciones = async (filtro) => {  // 'todas' | 'leidas' 
     }
 
     try {
-        const response = await fetch(endpoint + queryString);
+        const response = await axios.get(endpoint + queryString, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+            }
+        });
         
         if (response.status === 204) {
             console.log("No hay notificaciones para el usuario.");

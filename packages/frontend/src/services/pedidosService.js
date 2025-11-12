@@ -1,16 +1,22 @@
 import axios from 'axios'
 
 const BASE_URL = process.env.REACT_APP_BASE_URL || 'http://localhost:8000';
-const ID_USUARIO_ACTUAL = process.env.REACT_APP_ID_USUARIO_ACTUAL; //por ahora lo hago así, después veo cómo lo cambio con tema autenticación
+//const ID_USUARIO_ACTUAL = process.env.REACT_APP_ID_USUARIO_ACTUAL; //por ahora lo hago así, después veo cómo lo cambio con tema autenticación
 
 export const obtenerHistorialPedidos = async (pagina = 1, limite = 4) => {
-    const endpoint = `${BASE_URL}/pedidos/usuario/${ID_USUARIO_ACTUAL}`;
+    const token = localStorage.getItem("authToken");
+    if(!token) throw new Error("Usuario no autenticado");
+
+    const endpoint = `${BASE_URL}/pedidos`;
 
     try{
         const respuesta = await axios.get(endpoint, {
             params: {
                 page: pagina,
                 limit: limite
+            },
+            headers: {
+                'Authorization': `Bearer ${token}`,
             }
         });
 

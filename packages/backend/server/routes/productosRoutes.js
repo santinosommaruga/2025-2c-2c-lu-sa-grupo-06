@@ -1,7 +1,7 @@
 import express from "express";
 import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 import { ProductoController } from "../controllers/ProductoController.js";
-import { verificarToken } from "../middlewares/AuthMiddleware.js";
+import { verificarToken } from "../middlewares/authMiddleware.js";
 import { upload } from "../middlewares/descargaMiddleware.js";
 
 const pathProductos = "/productos";
