@@ -9,21 +9,10 @@ const formatCurrency = (amount) =>
     style: "currency",
     currency: "ARS",
   }).format(amount);
-//{ visible, onClose, carrito, limpiarCarrito, setCarrito } los parametros
 const CarritoDesplegable = () => {
   
   const {open, esconderCarrito, carrito, limpiarCarrito, cantidadTotalProductos, eliminarDelCarrito } = useCartContext();
-  
-  // const total = carrito.reduce(
-  //   (acc, item) => acc + item.precio * (item.cantidad || 1),
-  //   0
-  // ); //moviendo a cart context
 
-  // const eliminarDelCarrito = (id) => {
-  //   const nuevoCarrito = carrito.filter((item) => item.id !== id);
-  //   limpiarCarrito();
-  //   setCarrito(nuevoCarrito);
-  // }; //moviendo a cart context
 
   const navegar = useNavigate();
 

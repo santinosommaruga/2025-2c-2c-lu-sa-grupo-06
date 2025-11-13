@@ -22,24 +22,8 @@ import { is } from "zod/locales";
 import { CartProvider, useCartContext } from "./context/cartContext.js";
 
 
-// const obtenerCarritoInicial = () => {
-//   const guardado = localStorage.getItem('carrito-compras');
-//   if (guardado) {
-//     try {
-//       return JSON.parse(guardado); // Si hay algo guardado, lo parseamos (convertimos de texto a array)
-//     } catch (e) {
-//       console.error("Error al parsear el carrito de localStorage", e);
-//       return [];  // Si hay un error, empezamos de cero
-//     }
-//   }
-//   return [];   // Si no hay nada guardado, empezamos de cero
-// };
-
-
 function App() {
   const [filtroBusqueda, setFiltroBusqueda] = useState('');
-  // const [carrito, setCarrito] = useState(obtenerCarritoInicial);
-  // const [mostrarCarrito, setMostrarCarrito] = useState(false);
   const [mostrarNotificaciones, setMostrarNotificaciones] = useState(false);
   const[numNotificacionesNoLeidas, setNumNotificacionesNoLeidas] = useState(0);
   const [mostrarMiCuenta, setMostrarMiCuenta] = useState(false);
@@ -51,29 +35,6 @@ function App() {
         } = useCartContext();
 
 
-  // const actualizarCarrito = (productoAAgregar) => {
-  //   const productoExistente = carrito.find(p => p.id === productoAAgregar.id);
-
-  //   if (productoExistente) {    // Si existe, actualizamos la cantidad para que no agregue otro igual
-  //     setCarrito(carrito.map(p => 
-  //       p.id === productoAAgregar.id
-  //         ? { ...p, cantidad: p.cantidad + productoAAgregar.cantidad } 
-  //         : p
-  //     ));
-  //   } else {
-  //     setCarrito([...carrito, productoAAgregar]); // Si es un producto nuevo, lo agregamos al array
-  //   }
-  // }
-
-  // const limpiarCarrito = () => {
-  //   setCarrito([]);
-  // };
-
-  // useEffect(() => {
-  //   const carritoJSON = JSON.stringify(carrito); // Convertimos el array del carrito a un string JSON
-  //   localStorage.setItem('carrito-compras', carritoJSON);    // Guardamos ese string en localStorage
-  // }, [carrito]); 
-
 
   return (
     <>
@@ -82,7 +43,6 @@ function App() {
         onClose={()=> setMostrarNotificaciones(false)}
         onUpdateBadge={setNumNotificacionesNoLeidas}
         />
-        {/* <CartProvider> */}
     <Routes>
       <Route path="/" element={<Layout onNotificacionesClick={()=> setMostrarNotificaciones(true)}
                                        numNotificacionesNoLeidas={numNotificacionesNoLeidas}
@@ -107,7 +67,6 @@ function App() {
       </Route> 
       </Route>     
     </Routes>
-    {/* </CartProvider> */}
     </>
   );
 }

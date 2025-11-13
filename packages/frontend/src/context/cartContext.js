@@ -20,13 +20,8 @@ const obtenerCarritoInicial = () => {
 
 export const CartProvider = ({ children }) => {
     const [open, setOpen] = useState(false);
-    const [carrito, setCarrito] = useState([]); 
-    const [cantidadTotalProductos, setCantidadTotalProductos] = useState(0);
-
-    useEffect(() => {
-      const carritoInicial = obtenerCarritoInicial();
-      setCarrito(carritoInicial);
-    }, []);
+    const [carrito, setCarrito] = useState(obtenerCarritoInicial);
+    const [precioTotalProductos, setPrecioTotalProductos] = useState(0);
 
     const limpiarCarrito = () => setCarrito([]);
     
@@ -60,7 +55,7 @@ export const CartProvider = ({ children }) => {
         (acc, item) => acc + (item.precio * (item.cantidad || 1)),
         0
       );
-      setCantidadTotalProductos(total);
+      setPrecioTotalProductos(total);
     }, [carrito]);
 
     // Persistir en localStorage cuando cambie el carrito
@@ -79,7 +74,7 @@ export const CartProvider = ({ children }) => {
                 mostrarCarrito,
                 esconderCarrito,
                 actualizarCarrito,
-                cantidadTotalProductos,
+                precioTotalProductos,
                 eliminarDelCarrito,
                 setCarrito
             }}
