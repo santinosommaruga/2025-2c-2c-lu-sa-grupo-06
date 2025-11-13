@@ -2,6 +2,7 @@ import { z } from "zod";
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import { id } from "zod/locales";
 
 export class UsuarioController {
 
@@ -48,6 +49,20 @@ export class UsuarioController {
 
         } catch (error) {
             res.status(500).json({ message: 'Error al iniciar sesión', error });
+        }
+    }
+
+    async obtenerPerfil(req, res) {
+        const idUsuario = req.user.id;
+
+        try {
+            const usuario = await this.UsuarioService.buscarPorId(idUsuario);
+            if (!usuario) {
+                return res.status(404).json({ message: 'Usuario no encontrado' });
+            }
+            res.json({ usuario });
+        } catch (error) {
+            res.status(500).json({ message: 'Error al obtener el perfil', error });
         }
     }
 }

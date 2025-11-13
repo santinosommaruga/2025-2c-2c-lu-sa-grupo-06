@@ -2,6 +2,8 @@ import React from "react";
 import { Button, Card, TextField, Typography, Divider } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useState, useRef } from "react";
+import { crearPedido } from "../../services/pedidosService";
+import { obtenerPerfilUsuario } from "../../services/usuariosService";
 
 import './checkout.css';
 import { useCartContext } from "../../context/cartContext";
@@ -24,15 +26,14 @@ const Checkout = () => {
   const inicializarCampo = (requerido = true) => ({ valor: '', requerido });
   const navigate = useNavigate();
 
-  const {carrito, limpiarCarrito} = useCartContext();
+  const {carrito, limpiarCarrito, precioTotalProductos} = useCartContext();
 
   const inicializarCampos = () => ({
-    nombre: inicializarCampo(),
-    apellido: inicializarCampo(),
-    email: inicializarCampo(),
-    telefono: inicializarCampo(),
-    direccion: inicializarCampo(), // Ej: "Av. Santa Fe 1234"
-    pisoDepto: inicializarCampo(false), // Ej: "Piso 5, Depto B"
+    numero: inicializarCampo(), // Ej: "1234"
+    direccion: inicializarCampo(), // Ej: "Av. Santa Fe"
+    pisoDepto: inicializarCampo(false), 
+    pais: inicializarCampo(),
+    provincia: inicializarCampo(),
     ciudad: inicializarCampo(),
     codigoPostal: inicializarCampo(),
   });
@@ -40,39 +41,88 @@ const Checkout = () => {
   const [campos, setCampos] = useState(inicializarCampos());
   const popupCompra = useRef(null);
 
+  const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState(null);
+
   const camposCompletos = Object.values(campos)
     .filter(campo => campo.requerido)
     .every(campo => campo.valor.trim() !== '');
 
   const setValorDe = (campo) => (event) => {
+    if (error) setError(null); 
     setCampos(prev => ({
       ...prev,
       [campo]: { ...prev[campo], valor: event.target.value }
     }));
   };
 
-  const calcularTotal = () => {
-    if (!carrito || carrito.length === 0) return 0;
-    
-    const total = carrito.reduce((acc, producto) => {
-      return acc + (producto.precio * (producto.cantidad || 1));
-    }, 0);
-    
-    // Asumimos que todos los productos tienen la misma moneda
-    return formatCurrency(total, carrito[0].moneda || 'PESO_ARG');
-  };
+  const handleObtenerIdUsuario = async () => {
+   try {
+      const token = localStorage.getItem("authToken"); 
+      if (!token) {
+        throw new Error('Debe iniciar sesión para hacer una compra');
+      }
+      const perfil = await obtenerPerfilUsuario(token);
+      console.log('Perfil del usuario:', perfil);
+      console.log('ID del usuario:', perfil.usuario._id);
+      return perfil.usuario._id;
+    } catch (error) {
+    console.error('Error al obtener el perfil del usuario:', error);
+    throw error; 
+    } 
+};
 
-  const handleComprar = () => {
-    if(popupCompra.current){
-      popupCompra.current.showModal();
+  const handleComprar = async () => {
+    setCargando(true);
+    setError(null);
+    try{
+      const userID = await handleObtenerIdUsuario();
+        const payload = {
+          comprador: userID,
+          moneda: carrito[0]?.moneda || 'PESO_ARG',
+          direccionEntrega: {
+            calle: {
+              calle: campos.direccion.valor,
+              altura: parseInt(campos.numero.valor, 10),
+            },
+            ubicacion: {
+              pais: campos.pais.valor,
+              provincia: campos.provincia.valor,
+              ciudad: campos.ciudad.valor,
+            },
+            codigoPostal: campos.codigoPostal.valor,
+            piso: campos.pisoDepto.valor || undefined,
+            departamento: undefined
+          },
+          items: carrito.map(item => ({
+            producto: item.id, 
+            cantidad: item.cantidad
+          }))
+        };
+
+        if (isNaN(payload.direccionEntrega.calle.altura) || payload.direccionEntrega.calle.altura <= 0) {
+          setError("El 'Número (Altura)' de la calle debe ser un número válido.");
+          setCargando(false);
+          return;
+        }
+
+          console.log("Enviando pedido:", payload);
+          await crearPedido(payload); 
+      
+          if(popupCompra.current){
+            popupCompra.current.showModal();
+          }
+          limpiarCarrito();
+
+    } catch (err) {
+      console.error("Error al crear el pedido:", err);
+      setError(err.message || "No se pudo procesar el pedido. Intente nuevamente más tarde.");
+    } finally {
+      setCargando(false);
     }
-    //alert('¡Compra realizada exitosamente!'); 
-    limpiarCarrito();
-    //navigate("/");
   };
   
   const handleCancelar = () => {
-    // Navega a la página anterior
     navigate(-1);
   };
 
@@ -94,82 +144,46 @@ const Checkout = () => {
           <Divider style={{ margin: '1rem 0' }} />
           <div className="resumen-total">
             <Typography variant="h6">Total:</Typography>
-            <Typography variant="h6">{calcularTotal()}</Typography>
+            <Typography variant="h6">{formatCurrency(precioTotalProductos, carrito[0]?.moneda)}</Typography>
           </div>
         </div>
         
         <Divider style={{ margin: '2rem 0' }} />
 
         <p className="info">Ya casi estamos! Por favor, complete sus datos personales para finalizar la compra.</p>
+
+        {error && (
+          <Typography color="error" variant="body1" style={{ textAlign: 'center', margin: '1rem 0', fontWeight: 'bold' }}>
+            {error}
+          </Typography>
+        )}
+
         <form>
           <TextField
-            placeholder="Nombre" 
-            aria-label="Nombre"
+            placeholder="Pais"
+            aria-label="Pais"
             aria-required="true"
             required
             fullWidth
             margin="normal"
             type="text"
-            value={campos.nombre.valor}
-            onChange={setValorDe('nombre')}
+            value={campos.pais.valor}
+            onChange={setValorDe('pais')}
             className="campo"
+            disabled={cargando}
           />
-
           <TextField
-            placeholder="Apellido"
-            aria-label="Apellido"
+            placeholder="Provincia"
+            aria-label="Provincia"
             aria-required="true"
             required
             fullWidth
             margin="normal"
             type="text"
-            value={campos.apellido.valor}
-            onChange={setValorDe('apellido')}
+            value={campos.provincia.valor}
+            onChange={setValorDe('provincia')}
             className="campo"
-          />
-          <TextField
-            placeholder="Email"
-            aria-label="Email de contacto"
-            aria-required="true"
-            required
-            fullWidth
-            margin="normal"
-            type="email"
-            value={campos.email.valor}
-            onChange={setValorDe('email')}
-            className="campo"
-          />
-          <TextField
-            placeholder="Teléfono"
-            aria-label="Telefono de contacto"
-            aria-required="true"
-            required
-            fullWidth
-            margin="normal"
-            type="tel"
-            value={campos.telefono.valor}
-            onChange={setValorDe('telefono')}
-            className="campo"
-          />
-          <TextField
-            placeholder="Dirección (Calle y número)"
-            aria-label="Tu direccion, con calle y numero incluidos"
-            aria-required="true"
-            required
-            fullWidth
-            margin="normal"
-            value={campos.direccion.valor}
-            onChange={setValorDe('direccion')}
-            className="campo"
-          />
-          <TextField
-            placeholder="Piso / Departamento (Opcional)"
-            aria-label="Piso y departamento, campo opcional"
-            fullWidth
-            margin="normal"
-            value={campos.pisoDepto.valor}
-            onChange={setValorDe('pisoDepto')}
-            className="campo"
+            disabled={cargando}
           />
           <TextField
             placeholder="Ciudad"
@@ -182,6 +196,42 @@ const Checkout = () => {
             value={campos.ciudad.valor}
             onChange={setValorDe('ciudad')}
             className="campo"
+            disabled={cargando}
+          />
+          <TextField
+            placeholder="Dirección (Calle)"
+            aria-label="La calle en donde queres recibir el pedido"
+            aria-required="true"
+            required
+            fullWidth
+            margin="normal"
+            value={campos.direccion.valor}
+            onChange={setValorDe('direccion')}
+            className="campo" 
+            disabled={cargando}
+          />
+          <TextField
+            placeholder="Numero (Altura)"
+            aria-label="La altura de la calle"
+            aria-required="true"
+            required
+            fullWidth
+            margin="normal"
+            type="text"
+            value={campos.numero.valor}
+            onChange={setValorDe('numero')}
+            className="campo"
+            disabled={cargando}
+          />
+          <TextField
+            placeholder="Piso / Departamento (Opcional)"
+            aria-label="Piso y departamento, campo opcional"
+            fullWidth
+            margin="normal"
+            value={campos.pisoDepto.valor}
+            onChange={setValorDe('pisoDepto')}
+            className="campo"
+            disabled={cargando}
           />
           <TextField
             placeholder="Código Postal"
@@ -193,13 +243,14 @@ const Checkout = () => {
             value={campos.codigoPostal.valor}
             onChange={setValorDe('codigoPostal')}
             className="campo"
+            disabled={cargando}
           />
 
           <div className="actions">
-            <Button onClick={handleCancelar}>Cancelar</Button>
+            <Button onClick={handleCancelar} disabled={cargando}>Cancelar</Button>
             <Button 
               variant="contained" 
-              disabled={!camposCompletos || carrito.length === 0} // Deshabilitado si no hay items
+              disabled={!camposCompletos || carrito.length === 0 || cargando} // Deshabilitado si no hay items o si está cargando
               onClick={handleComprar}
             >
               Confirmar Compra

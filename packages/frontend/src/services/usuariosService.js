@@ -38,3 +38,19 @@ export const registrarUsuario = async (userData) => {
     const data = await response.json();
     return data;
 };
+
+export const obtenerPerfilUsuario = async (token) => {
+    const response = await fetch(`${BASE_URL}/usuarios/perfil`, {
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error('Error al obtener el perfil del usuario');
+    }
+
+    const data = await response.json();
+    return data;
+};

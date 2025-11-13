@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const BASE_URL = process.env.REACT_APP_BASE_URL || 'http://localhost:8000';
-//const ID_USUARIO_ACTUAL = process.env.REACT_APP_ID_USUARIO_ACTUAL; //por ahora lo hago así, después veo cómo lo cambio con tema autenticación
+
 
 export const obtenerHistorialPedidos = async (pagina = 1, limite = 4) => {
     const token = localStorage.getItem("authToken");
@@ -74,4 +74,23 @@ export const cambiarEstadoPedido = async (pedidoId, estado, motivo) => {
         console.error(`Error al actualizar el estado del pedido ${pedidoId}:`, error);
     }
 
+}
+
+export const crearPedido = async (datosPedido) => {
+
+    const token = localStorage.getItem("authToken");
+    if(!token) throw new Error("Usuario no autenticado");
+    const endpoint = `${BASE_URL}/pedidos`;
+
+    try{
+        const respuesta = await axios.post(endpoint, datosPedido, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+            }
+        });
+        return respuesta.data;
+    } catch (error){
+        console.error("Error al crear el pedido:", error);
+        throw new Error('Fallo al crear el pedido.');
+    }
 }

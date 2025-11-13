@@ -9,6 +9,7 @@ export class PedidoController {
     }
 
     async crearPedido(req, res){
+      try {
         const nuevoPedido = req.body;
         const resultBody = pedidoSchema.safeParse(nuevoPedido);
         if(resultBody.error){
@@ -19,7 +20,7 @@ export class PedidoController {
         const pedidoCreado = await this.PedidoService.crearPedido(resultBody.data);
 
         if(pedidoCreado){
-            res.status(201).json({
+            return res.status(201).json({
                 id: pedidoCreado.id,
                 comprador: pedidoCreado.comprador.id,
                 nombreComprador: pedidoCreado.comprador.nombre,
@@ -38,15 +39,20 @@ export class PedidoController {
             return res.status(400).send({ error: "No se pudo crear el pedido" }); 
         }
 
-
-        res.status(201).json(pedidoCreado);
-    }
+        } catch (error) {
+             console.error("Error en PedidoController.crearPedido:", error);
+            if (!res.headersSent) {
+                return res.status(400).json({ error: error.message || "Error interno del servidor" });
+            }
+}
+}
 
     async listarPedidos(req, res){
         const idUsuario = req.user.id;
         const tipoUsuario = req.user.tipo;
         const { page = 1, limit = 4} = req.query
         const pedidos = await this.PedidoService.listarPedidos(page, limit, idUsuario, tipoUsuario);
+
 
         if(pedidos){
             res.status(200).json({
@@ -69,8 +75,6 @@ export class PedidoController {
                     })),
                     monedaPedido: pedido.moneda,
                     estado: pedido.estado,
-                    vendedor: pedido.obtenerVendedor().id,
-                    nombreVendedor: pedido.obtenerVendedor().nombre,
                     total: pedido.calcularTotal(),
                 }))
             });

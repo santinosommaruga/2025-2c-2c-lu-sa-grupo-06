@@ -36,7 +36,7 @@ export class PedidoService{
             const producto = await this.ProductoService.buscarPorId(item.producto); //Buscar producto en BD por id
 
             if (!producto) {
-                throw new Error(`El producto con id ${item.idProducto} no existe`);
+                throw new Error(`El producto con id ${item.producto} no existe`);
             }
 
             const itemPedido = new ItemPedido(producto, item.cantidad);
@@ -51,12 +51,16 @@ export class PedidoService{
 
         } //verificar stock por item. Si no hay stock, tirar error. Si hay, agregar item.
 
+        nuevoPedido.actualizarEstado(EstadoPedido.Pendiente, comprador, "Crear pedido");
+
         const pedidoGuardado = await this.PedidoRepository.guardar(nuevoPedido)
 
         // ENVIAR NOTIFICACION AL VENDEDOR
 
-        await this.NotificacionService.enviarNotificacion(pedidoGuardado)
-        
+        this.NotificacionService.enviarNotificacion(pedidoGuardado)
+                .catch(err => {
+            console.error("Error al enviar notificación:", err);
+            });
         return pedidoGuardado
     }
 
@@ -110,6 +114,9 @@ export class PedidoService{
         // ENVIAR NOTIFICACION SI EL ESTADO ES ENTREGADO O CANCELADO
         if(nuevoEstado === EstadoPedido.Entregado || nuevoEstado === EstadoPedido.Cancelado){
             this.NotificacionService.enviarNotificacion(pedidoActualizado)
+                .catch(err => {
+                        console.error("Error al enviar notificación:", err);
+                        });
         }
         return pedidoActualizado;
     }
