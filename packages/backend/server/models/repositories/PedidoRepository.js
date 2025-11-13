@@ -24,10 +24,10 @@ export class PedidoRepository{
         .populate('items.producto');
     }
 
-    async listarTodosPorPagina(page, limit, idUsuario) {
+    async listarTodosPorPagina(page, limit, filtroSegunUsuario) {
         const skip = (page - 1) * limit;
 
-        return await this.model.find({ comprador: idUsuario }) // filtra por usuario
+        return await this.model.find(filtroSegunUsuario) // filtra por usuario
         .skip(skip)
         .limit(limit)
         .populate('comprador')
@@ -39,8 +39,8 @@ export class PedidoRepository{
     .populate('comprador');
     }
 
-    async contarTodos(idUsuario){
-        return await this.model.countDocuments({ comprador: idUsuario }); //para la paginacion, cuenta total de pedidos para ese usuario
+    async contarTodos(filtroSegunUsuario){
+        return await this.model.countDocuments(filtroSegunUsuario); //para la paginacion, cuenta total de pedidos para ese usuario
     }
 
 

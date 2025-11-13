@@ -61,13 +61,31 @@ export class PedidoService{
     }
 
 
-    async listarPedidos(page, limit, idUsuario){
+    async listarPedidos(page, limit, idUsuario, tipoUsuario){
         const numeroPagina = Math.max(Number(page), 1);
         const elementosXPagina = Math.min(Math.max(Number(limit), 1), 100);
+        let filtroSegunUsuario = {}; 
 
-        const pedidos = await this.PedidoRepository.listarTodosPorPagina(numeroPagina, elementosXPagina, idUsuario)
+        if (tipoUsuario === "COMPRADOR"){
 
-        const total = await this.PedidoRepository.contarTodos(idUsuario);
+            filtroSegunUsuario = { comprador: idUsuario }
+
+        } else if(tipoUsuario === "VENDEDOR"){
+
+            const productosVendedor = await this.ProductoService.buscarPorVendedor(idUsuario);
+            const productosIds = productosVendedor.map(p => p.id); // como los productos están por referencia en la bd, tengo que hacer todo esto para buscar los ids de los productos que corresponden al vendedor y recién ahí le pido al repo de pedidos que matchee con los que tienen esos productos (por id)
+
+            filtroSegunUsuario = { items: { $elemMatch: { producto: { $in: productosIds } } } };
+
+        } else {
+
+             throw new Error('Tipo de usuario no válido para esta acción');
+
+        }
+    
+        const pedidos = await this.PedidoRepository.listarTodosPorPagina(numeroPagina, elementosXPagina, filtroSegunUsuario)
+
+        const total = await this.PedidoRepository.contarTodos(filtroSegunUsuario);
         const totalPaginas = Math.ceil(total / elementosXPagina);
 
         return{

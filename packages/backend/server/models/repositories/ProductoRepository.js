@@ -19,6 +19,10 @@ export class ProductoRepository{
        return await this.model.findById(id).populate('vendedor');
     }
 
+    async buscarPorVendedor(idVendedor){
+        return await this.model.find({vendedor: idVendedor}).populate('vendedor');
+    }
+
     async actualizar(productoModificado, id) {
         return await this.model.findByIdAndUpdate(id, productoModificado, { new: true }).populate('vendedor');
     }

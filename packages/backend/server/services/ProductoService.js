@@ -104,6 +104,10 @@ export class ProductoService {
         return await this.ProductoRepository.buscarPorId(idProducto);
     }
 
+    async buscarPorVendedor(idVendedor){
+        return await this.ProductoRepository.buscarPorVendedor(idVendedor);
+    }
+
     async buscarTodos(page, limit, filtros = {}, orden){
         const numeroPagina = Math.max(Number(page), 1);
         const elementosXPagina = Math.min(Math.max(Number(limit), 1), 100);
