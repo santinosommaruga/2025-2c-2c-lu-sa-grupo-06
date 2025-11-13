@@ -8,7 +8,7 @@ const pathNotificacion = '/notificaciones'
 export default function notificacionesRoutes(getController) {
     const router = express.Router();
 
-    router.get(pathNotificacion, verificarToken, async (req,res) => {  // /notificaciones/usuario/:id?leidas=true o false
+    router.get(pathNotificacion, verificarToken, async (req,res) => {  // /notificaciones?leidas=true o false
         await getController(NotificacionController).obtenerNotificaciones(req,res);
     });
 

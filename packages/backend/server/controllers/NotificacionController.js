@@ -10,7 +10,7 @@ export class NotificacionController{
         const idUsuario = req.user.id
         const validacionLeidas = marcarComoLeidaSchema.safeParse(req.query)
         if (!validacionLeidas.success) {
-            return res.status(400).json({ errores: boolLeidas.error.errors }) //en caso de error de formato
+            return res.status(400).json({ errores: validacionLeidas.error.errors }) //en caso de error de formato
         }
 
         const boolLeidas = validacionLeidas.data.leidas;

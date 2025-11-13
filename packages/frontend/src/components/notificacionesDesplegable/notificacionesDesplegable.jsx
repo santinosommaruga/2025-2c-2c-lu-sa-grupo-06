@@ -44,7 +44,7 @@ const NotificacionesDesplegable = ({
     setIsLoading(true);
     try {
       const data = await obtenerNotificaciones(filtro);
-      
+      console.log('Notificaciones obtenidas:', data);
       const numNoLeidas = data.filter(n => !n.leida).length;
       onUpdateBadge(numNoLeidas); 
 

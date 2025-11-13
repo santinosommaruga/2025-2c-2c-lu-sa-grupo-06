@@ -35,16 +35,7 @@ export const obtenerNotificaciones = async (filtro) => {  // 'todas' | 'leidas' 
             return [];
         }
         
-        if (!response.ok) {
-            // Puedes intentar leer el body si el error tiene un body JSON
-            const errorBody = await response.json().catch(() => ({}));
-            console.error(`Error ${response.status}:`, errorBody.error);
-            throw new Error(`Fallo en la petición: ${response.status}`);
-        }
-        
-        const responseJson = await response.json();
-        
-        return responseJson.data; 
+        return response.data.data;
 
     } catch (error) {
         console.error("Error crítico de red o parsing:", error);
