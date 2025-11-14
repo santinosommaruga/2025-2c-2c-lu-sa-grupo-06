@@ -102,6 +102,32 @@
   color: var(--third-color); /* Un color para destacar el precio */
 }
 
+
+.producto-vendedor {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #555;
+  margin-top: 4px;
+}
+
+.price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.producto-moneda {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #777;
+}
+
+.price-details {
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 0.25rem;
+}
+
 .price-details {
   font-size: 0.9rem;
   color: #777;

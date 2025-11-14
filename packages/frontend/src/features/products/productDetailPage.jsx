@@ -168,6 +168,7 @@ useEffect(() => {
       <div className="producto-header">
         <h1 className="producto-nombre">{titulo}</h1>
         <div className="producto-categorias">{categorias.join(', ')}</div>
+        {nombreVendedor && <div className="producto-vendedor">Vendido por: {nombreVendedor}</div>}
       </div>
 
       <div className="producto-content">
@@ -188,9 +189,16 @@ useEffect(() => {
           </div>
 
           <div className="producto-price-section">
-            <div className="producto-precio">{displayPrice}</div>
+            <div className="price-line">
+              <div className="producto-precio">{displayPrice}</div>
+              {moneda && (
+                <div className="producto-moneda">
+                  {moneda === 'PESO_ARG' ? 'ARS' : moneda}
+                </div>
+              )}
+            </div>
             <div className="price-details">Impuestos incluidos</div>
-          </div>          
+          </div>   
 
           <div className="producto-stock-section">
             {stockDisponible ? (
