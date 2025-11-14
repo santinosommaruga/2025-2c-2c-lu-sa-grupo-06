@@ -202,7 +202,9 @@ useEffect(() => {
 
           <div className="producto-stock-section">
             {stockDisponible ? (
-              <></>
+              <div className="stock-disponible">
+                Stock disponible: <strong>{stock}</strong> {stock === 1 ? 'unidad' : 'unidades'}
+              </div>
             ) : (
               <div className="stock-agotado">AGOTADO</div>
             )}
