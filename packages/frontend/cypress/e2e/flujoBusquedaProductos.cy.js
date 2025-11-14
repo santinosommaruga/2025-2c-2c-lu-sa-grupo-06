@@ -1,3 +1,5 @@
+const { get } = require("mongoose");
+
 describe('Flujo busqueda productos', () => {
   it('Flujo busqueda productos', () => {
     cy.visit('http://localhost:3000')
@@ -58,18 +60,25 @@ describe('Flujo busqueda productos', () => {
     cy.get('.filter-item svg').eq(1).click()
     cy.wait(2000);
 
+    cy.url().should('include','max_price=40000');
+    cy.url().should('include','min_price=10000');
+
     const botonMasVendidos = cy.get(
       ".filter-item input[value='ventas_desc']"
     );
     botonMasVendidos.click();
 
+    cy.url().should('include','orden=ventas_desc');
+
     //Se agrega el producto al carrito
     const botonVerDetalle = cy.get(
       ".product-grid .carousel-card:nth-child(1) .producto-card .producto-info .ver-detalles-container .ver-detalles a"
     )
+    
     cy.wait(1500);
     botonVerDetalle.click();
     cy.wait(2000);
+
     const botonAumentarCantidad = cy.get(
       ".MuiButtonGroup-root button:nth-child(3)"
     );
@@ -97,6 +106,15 @@ describe('Flujo busqueda productos', () => {
     );
     cy.wait(1500);
     botonCarrito.click();
+
+    cy.get(
+      ".cart-content .cart-item:nth-child(1) .cart-item-info h4"
+    ).should('have.text', 'Auriculares Xiaomi Mi True Wireless');
+
+    cy.get(
+      ".cart-summary h3"
+    ).should('contain.text', '74.700');
+
 
   })
 })

@@ -99,6 +99,18 @@ describe('Flujo creacion pedido', () => {
     );
     cy.wait(1500);
     botonCarrito.click();
+
+    cy.get(
+      ".cart-content .cart-item:nth-child(1) .cart-item-info h4"
+    ).should('have.text', 'Auriculares Bluetooth JBL Tune 510BT');
+    cy.get(
+      ".cart-content .cart-item:nth-child(2) .cart-item-info h4"
+    ).should('have.text', 'Auriculares Sony WH-CH520');
+    
+    cy.get(
+      ".cart-summary h3"
+    ).should('contain.text', '93.500');
+
     const botonFinalizarCompra = cy.get(
       ".btn-confirm"
     );
@@ -181,6 +193,11 @@ describe('Flujo creacion pedido', () => {
       ".filtro-select"
     ).select("noLeidas");
     cy.wait(3000);
+
+    cy.get(
+      ".notificaciones-list .notificacion-item:nth-child(1) .notificacion-content p"
+    ).should('have.text', 'El pedido está pendiente. Comprador: Cristian Perez, Productos: Auriculares Bluetooth JBL Tune 510BT, Auriculares Sony WH-CH520, Precio: 93500, Dirección: Zapiola 1530 , Bahia Blanca, Buenos Aires, Argentina.')
+
 
   })
 })
