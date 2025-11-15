@@ -24,7 +24,7 @@ export class PedidoService{
             throw new Error(`El comprador con id ${nuevoPedidoJSON.comprador} no existe o no es un comprador`);
         }
         
-        const direccionEntrega = new DireccionEntrega(nuevoPedidoJSON.direccionEntrega.ubicacion, nuevoPedidoJSON.direccionEntrega.calle, nuevoPedidoJSON.direccionEntrega.codigoPostal);
+        const direccionEntrega = new DireccionEntrega(nuevoPedidoJSON.direccionEntrega.ubicacion, nuevoPedidoJSON.direccionEntrega.calle, nuevoPedidoJSON.direccionEntrega.codigoPostal, nuevoPedidoJSON.direccionEntrega.piso, nuevoPedidoJSON.direccionEntrega.departamento);
         
         const nuevoPedido = new Pedido(
             comprador,

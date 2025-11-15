@@ -11,10 +11,15 @@ export class PedidoController {
     async crearPedido(req, res){
       try {
         const nuevoPedido = req.body;
+        const tipoUsuario = req.user.tipo;
         const resultBody = pedidoSchema.safeParse(nuevoPedido);
         if(resultBody.error){
             res.status(400).json({ error: resultBody.error.issues });
             return;
+        }
+
+        if(tipoUsuario !== 'COMPRADOR'){
+            return  res.status(403).json({ error: "Solo los usuarios de tipo COMPRADOR pueden crear pedidos" });
         }
 
         const pedidoCreado = await this.PedidoService.crearPedido(resultBody.data);
@@ -152,8 +157,8 @@ const pedidoSchema = z.object({
             provincia: z.string(),
             ciudad: z.string(),            
         }),
-        codigoPostal: z.string(),
-        piso: z.string().optional(),
+        codigoPostal: z.number(),
+        piso: z.number().optional(),
         departamento: z.string().optional()
     }),
     items: z.array(

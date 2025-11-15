@@ -1,12 +1,12 @@
 
 export class DireccionEntrega{
-    constructor(ubicacion, calle, codigoPostal) {
+    constructor(ubicacion, calle, codigoPostal, piso, departamento) {
         this.ubicacion = ubicacion
         this.calle = calle
         this.codigoPostal = codigoPostal;        
         //this.coordenadas = coordenadas;  // { lat, lon }
-        this.piso = null;
-        this.departamento = null;
+        this.piso = piso || null;
+        this.departamento = departamento || null;
     }
 
     agregarPiso(piso){

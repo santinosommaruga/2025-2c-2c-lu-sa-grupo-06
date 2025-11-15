@@ -11,8 +11,8 @@ export const direccionEntregaSchema = new mongoose.Schema({
         provincia: { type: String, required: true },
         ciudad: { type: String, required: true }
     },
-    codigoPostal: { type: String, required: true },
-    piso: { type: String },
+    codigoPostal: { type: Number, required: true },
+    piso: { type: Number },
     departamento: { type: String },
     
 });

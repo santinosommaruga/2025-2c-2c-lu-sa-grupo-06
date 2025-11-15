@@ -8,7 +8,7 @@ const pathPedido = '/pedidos'
 export default function pedidosRoutes(getController) {
     const router = express.Router();
     
-    router.post(pathPedido, async (req,res) => {
+    router.post(pathPedido, verificarToken ,async (req,res) => {
         await getController(PedidoController).crearPedido(req,res);
     });
 

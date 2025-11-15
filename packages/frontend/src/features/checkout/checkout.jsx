@@ -32,6 +32,7 @@ const Checkout = () => {
     numero: inicializarCampo(), // Ej: "1234"
     direccion: inicializarCampo(), // Ej: "Av. Santa Fe"
     pisoDepto: inicializarCampo(false), 
+    letraDepto: inicializarCampo(false),
     pais: inicializarCampo(),
     provincia: inicializarCampo(),
     ciudad: inicializarCampo(),
@@ -90,9 +91,9 @@ const Checkout = () => {
               provincia: campos.provincia.valor,
               ciudad: campos.ciudad.valor,
             },
-            codigoPostal: campos.codigoPostal.valor,
-            piso: campos.pisoDepto.valor || undefined,
-            departamento: undefined
+            codigoPostal: parseInt(campos.codigoPostal.valor, 10),
+            piso: parseInt(campos.pisoDepto.valor, 10) || undefined,
+            departamento: campos.letraDepto.valor || undefined
           },
           items: carrito.map(item => ({
             producto: item.id, 
@@ -102,6 +103,18 @@ const Checkout = () => {
 
         if (isNaN(payload.direccionEntrega.calle.altura) || payload.direccionEntrega.calle.altura <= 0) {
           setError("El 'Número (Altura)' de la calle debe ser un número válido.");
+          setCargando(false);
+          return;
+        }
+
+        if (isNaN(payload.direccionEntrega.codigoPostal) || payload.direccionEntrega.codigoPostal <= 0) {
+          setError("El 'Código Postal' debe ser un número válido.");
+          setCargando(false);
+          return;
+        }
+
+        if (isNaN(payload.direccionEntrega.piso) || payload.direccionEntrega.piso <= 0) {
+          setError("El 'Piso' debe ser un número válido.");
           setCargando(false);
           return;
         }
@@ -224,12 +237,22 @@ const Checkout = () => {
             disabled={cargando}
           />
           <TextField
-            placeholder="Piso / Departamento (Opcional)"
-            aria-label="Piso y departamento, campo opcional"
+            placeholder="Piso (Opcional)"
+            aria-label="Piso del departamento, campo opcional"
             fullWidth
             margin="normal"
             value={campos.pisoDepto.valor}
             onChange={setValorDe('pisoDepto')}
+            className="campo"
+            disabled={cargando}
+          />
+          <TextField
+            placeholder="Departamento letra (Opcional)"
+            aria-label="Departamento letra, campo opcional"
+            fullWidth
+            margin="normal"
+            value={campos.letraDepto.valor}
+            onChange={setValorDe('letraDepto')}
             className="campo"
             disabled={cargando}
           />
