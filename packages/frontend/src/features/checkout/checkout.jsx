@@ -113,7 +113,7 @@ const Checkout = () => {
           return;
         }
 
-        if (isNaN(payload.direccionEntrega.piso) || payload.direccionEntrega.piso <= 0) {
+        if (payload.direccionEntrega.piso !== undefined && (isNaN(payload.direccionEntrega.piso) || payload.direccionEntrega.piso <= 0)) {
           setError("El 'Piso' debe ser un número válido.");
           setCargando(false);
           return;
