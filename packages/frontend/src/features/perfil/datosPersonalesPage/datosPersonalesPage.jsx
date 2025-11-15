@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './datosPersonalesPage.css'; 
 import { FaEdit, FaSave, FaTimes } from 'react-icons/fa'; 
-import { obtenerPerfilUsuario } from '../../../services/usuariosService';
+import { obtenerPerfilUsuario, actualizarPerfilUsuario } from '../../../services/usuariosService';
 
 
 const DatosPersonalesPage = () => {
@@ -45,22 +45,49 @@ const DatosPersonalesPage = () => {
         }));
     };
 
-    const handleGuardar = () => {
+    const handleGuardar = async () => {
         console.log("Guardando datos:", datosPersonales);
-        setDatosOriginales(datosPersonales); 
-        setModoEdicion(false);
-    }; //mock para "guardar" los cambios
+        
+        try {
+            const token = localStorage.getItem('authToken');
+            const datosAActualizar = {
+                nombre: datosPersonales.usuario.nombre,
+                email: datosPersonales.usuario.email,
+                telefono: datosPersonales.usuario.telefono
+            };
+
+            if (!datosPersonales.usuario.nombre || typeof datosPersonales.usuario.nombre !== 'string' || datosPersonales.usuario.nombre.trim() === '') {
+                setError('El nombre es obligatorio y debe ser un texto.');
+                return; 
+            }
+
+            if (!datosPersonales.usuario.email || typeof datosPersonales.usuario.email !== 'string' || !datosPersonales.usuario.email.includes('@')) {
+                setError('Por favor, ingrese un email válido (debe contener "@").');
+                return; 
+            }
+            if (datosPersonales.usuario.telefono && !/^\d{10}$/.test(datosPersonales.usuario.telefono)) {
+                setError('El teléfono debe contener exactamente 10 dígitos numéricos.');
+                return; 
+            }
+            const perfilActualizado = await actualizarPerfilUsuario(token, datosAActualizar);
+            setDatosOriginales(perfilActualizado);
+            setDatosPersonales(perfilActualizado);
+            setModoEdicion(false);
+        } catch (error) {
+            console.error("Error al guardar:", error);
+            if (error.message) {
+                setError(error.message);
+            } else {
+                setError("No se pudo guardar. Intente de nuevo.");
+            }
+        }
+    }
 
     const handleCancelar = () => {
         setDatosPersonales(datosOriginales); 
         setModoEdicion(false);
     };
 
-    const formatDate = (dateString) => {
-        if (!dateString) return '';
-        const date = new Date(dateString);
-        return date.toLocaleDateString('es-AR', { year: 'numeric', month: '2-digit', day: '2-digit' });
-    };
 
     if (cargando) {
         return <div className="datos-personales-page"><p>Cargando datos...</p></div>;

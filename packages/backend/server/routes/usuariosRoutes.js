@@ -19,6 +19,10 @@ export default function usuariosRoutes(getController) {
         getController(UsuarioController).obtenerPerfil(req, res);
     });
 
+    router.put(`${pathUsuario}/perfil`, verificarToken ,(req, res) => {
+        getController(UsuarioController).actualizarPerfil(req, res);
+    });
+
 
     return router;
 }

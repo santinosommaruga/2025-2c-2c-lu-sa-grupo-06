@@ -20,4 +20,8 @@ export class UsuarioService{
         const nuevoUsuario = { nombre, email, telefono, password: hashedPassword, tipo };
         return await this.UsuarioRepository.guardar(nuevoUsuario);
     }
+
+    async actualizarUsuario(idUsuario, datosActualizados) {
+        return await this.UsuarioRepository.actualizar(idUsuario, datosActualizados);
+    }
 }

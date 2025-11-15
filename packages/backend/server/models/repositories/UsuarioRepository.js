@@ -19,4 +19,8 @@ export class UsuarioRepository{
     async findByEmail(email) {
         return await this.model.findOne({ email });
     }
+
+    async actualizar(idUsuario, datosActualizados) {
+        return await this.model.findByIdAndUpdate(idUsuario, datosActualizados, { new: true });
+    }
 }

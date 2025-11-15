@@ -65,5 +65,26 @@ export class UsuarioController {
             res.status(500).json({ message: 'Error al obtener el perfil', error });
         }
     }
-}
 
+    async actualizarPerfil(req, res) {
+        const idUsuario = req.user.id;
+        const {nombre, email, telefono} = req.body;
+
+        try {
+            const usuario = await this.UsuarioService.buscarPorId(idUsuario);
+            if (!usuario) {
+                return res.status(404).json({ message: 'Usuario no encontrado' });
+            }
+
+            const emailExistente = await this.UsuarioService.findUserByEmail(email);
+            if (emailExistente && emailExistente._id.toString() !== idUsuario) {
+                return res.status(400).json({ message: 'El email ya está en uso por otro usuario' });
+            }
+
+            const usuarioActualizado = await this.UsuarioService.actualizarUsuario(idUsuario, { nombre, email, telefono });
+            res.json({ message: 'Perfil actualizado exitosamente', usuario: usuarioActualizado });
+        } catch (error) {
+            res.status(500).json({ message: 'Error al actualizar el perfil', error });
+        }
+    }
+}
