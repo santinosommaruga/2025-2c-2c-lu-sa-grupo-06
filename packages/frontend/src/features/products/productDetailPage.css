@@ -139,7 +139,7 @@
 }
 
 .stock-disponible {
-  color: #5659AC;
+  color: var(--primary-color);
 }
 
 .stock-agotado {
