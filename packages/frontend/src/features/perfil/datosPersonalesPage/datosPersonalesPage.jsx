@@ -1,29 +1,47 @@
 import React, { useState, useEffect } from 'react';
 import './datosPersonalesPage.css'; 
 import { FaEdit, FaSave, FaTimes } from 'react-icons/fa'; 
+import { obtenerPerfilUsuario } from '../../../services/usuariosService';
 
-const datosUsuarioMock = {
-    nombre: 'Luis',
-    apellido: 'Rodríguez',
-    email: 'luis.rodriguez@gmail.com',
-    telefono: '1123456789',
-    tipoUsuario: 'Vendedor',
-};
 
 const DatosPersonalesPage = () => {
     const [modoEdicion, setModoEdicion] = useState(false);
-    const [datosPersonales, setDatosPersonales] = useState(datosUsuarioMock);
-    const [datosOriginales, setDatosOriginales] = useState(datosUsuarioMock); 
+    const [datosPersonales, setDatosPersonales] = useState(null);
+    const [datosOriginales, setDatosOriginales] = useState(null); 
+    const [cargando, setCargando] = useState(true); 
+    const [error, setError] = useState(null); 
+
 
     useEffect(() => {
-       // después hay que integrar con el back
+       const obtenerPerfil = async () => {
+           try {
+               const token = localStorage.getItem('authToken');
+               if (token) {
+                   const perfil = await obtenerPerfilUsuario(token);
+                   console.log('Perfil obtenido:', perfil);
+                   setDatosPersonales(perfil);
+                   setDatosOriginales(perfil);
+               }
+           } catch (error) {
+                console.error('Error al obtener el perfil del usuario:', error);
+                setError('No se pudieron cargar los datos. Intente más tarde.');
+            } finally {
+                setCargando(false);
+            }
+       };
+       obtenerPerfil();
     }, []);
 
     const handleInputChange = (e) => {
         const { name, value, type, checked } = e.target;
+        const valorInput = type === 'checkbox' ? checked : value;
+
         setDatosPersonales(prev => ({
             ...prev,
-            [name]: type === 'checkbox' ? checked : value
+            usuario: { 
+                ...prev.usuario,
+                [name]: valorInput 
+            }
         }));
     };
 
@@ -44,6 +62,18 @@ const DatosPersonalesPage = () => {
         return date.toLocaleDateString('es-AR', { year: 'numeric', month: '2-digit', day: '2-digit' });
     };
 
+    if (cargando) {
+        return <div className="datos-personales-page"><p>Cargando datos...</p></div>;
+    }
+
+    if (error) {
+        return <div className="datos-personales-page"><p style={{ color: 'red' }}>{error}</p></div>;
+    }
+
+    if (!datosPersonales || !datosPersonales.usuario) {
+         return <div className="datos-personales-page"><p>No se encontraron datos del usuario.</p></div>;
+    }
+
     return (
         <div className="datos-personales-page">
             <h2>Mis Datos Personales</h2>
@@ -55,11 +85,11 @@ const DatosPersonalesPage = () => {
                             <input
                                 type="text"
                                 name="nombre"
-                                value={datosPersonales.nombre}
+                                value={datosPersonales.usuario.nombre}
                                 onChange={handleInputChange}
                             />
                         ) : (
-                            <p>{datosPersonales.nombre}</p>
+                            <p>{datosPersonales.usuario.nombre}</p>
                         )}
                     </div>
                     <div className="datos-item">
@@ -68,11 +98,11 @@ const DatosPersonalesPage = () => {
                             <input
                                 type="email"
                                 name="email"
-                                value={datosPersonales.email}
+                                value={datosPersonales.usuario.email}
                                 onChange={handleInputChange}
                             />
                         ) : (
-                            <p>{datosPersonales.email}</p>
+                            <p>{datosPersonales.usuario.email}</p>
                         )}
                     </div>
                 </div>
@@ -84,11 +114,11 @@ const DatosPersonalesPage = () => {
                             <input
                                 type="tel"
                                 name="telefono"
-                                value={datosPersonales.telefono}
+                                value={datosPersonales.usuario.telefono}
                                 onChange={handleInputChange}
                             />
                         ) : (
-                            <p>{datosPersonales.telefono}</p>
+                            <p>{datosPersonales.usuario.telefono}</p>
                         )}
                     </div>
                 </div>
