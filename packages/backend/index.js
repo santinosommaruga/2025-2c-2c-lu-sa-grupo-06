@@ -30,7 +30,7 @@ const rutaFisicaImagenes = process.env.RUTA_IMAGENES;
 const app = express();
 app.use(express.json());
 app.use(cors());
-app.use('/media', express.static(rutaFisicaImagenes));
+//app.use('/media', express.static(rutaFisicaImagenes));
 
 const port = process.env.PORT || 8000;
 dotenv.config()
@@ -41,13 +41,14 @@ app.get("/health", (req,res) => {
   res.send("ok")
 })
 
+/*
 if (!rutaFisicaImagenes) {
   console.error(
     "Error: La variable de entorno IMAGENES_TP_RUTA no está definida."
   );
   process.exit(1);
 }
-
+*/
 
 const usuarioRepository = new UsuarioRepository()
 const categoriaRepository = new CategoriaRepository()
