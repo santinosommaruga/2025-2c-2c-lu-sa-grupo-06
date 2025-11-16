@@ -7,8 +7,8 @@ const pathCategoria = '/categorias'
 export default function categoriasRoutes(getController) {
     const router = express.Router();
 
-    router.get(pathCategoria, (req,res) => {
-        getController(CategoriaController).obtenerCategorias(req,res);
+    router.get(pathCategoria, (req,res, next) => {
+        getController(CategoriaController).obtenerCategorias(req,res, next);
     });
 
     router.get(`${pathCategoria}/:id`, (req,res) => {
