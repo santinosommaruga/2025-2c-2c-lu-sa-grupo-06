@@ -180,3 +180,11 @@
 .btn-cerrar:hover{
   color: var(--secondary-color)
 }
+
+#error[open]{
+    color:rgb(255, 0, 0);
+}
+
+#error .btn-cerrar{
+    color: #000;
+}

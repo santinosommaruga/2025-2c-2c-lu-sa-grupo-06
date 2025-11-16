@@ -95,14 +95,11 @@ useEffect(() => {
       if(popupDel.current){
         popupDel.current.showModal();
       }
-      // alert("Producto eliminado correctamente");
-      //navigate("/");
     } catch (error) {
       console.error("Error al eliminar el producto:", error);
       if(popupAlt.current){
         popupAlt.current.showModal();
       }
-      //alert("Error al eliminar el producto");
     }
   };
 
@@ -129,9 +126,9 @@ useEffect(() => {
   const agregarAlCarrito = () => {
     actualizarCarrito(conCantidad(cantidad, producto));
     if (popupAdd.current) {
-      popupAdd.current.showModal(); // muestro el pop up sin manipularlo del dom directamente
+      popupAdd.current.showModal(); 
     }
-    //navigate("/"); 
+
   };
 
   if (cargando) {
@@ -208,7 +205,6 @@ useEffect(() => {
             ) : (
               <div className="stock-agotado">AGOTADO</div>
             )}
-            {/* habria que incluir una validacion que aparezca esto si el vendedor del producto es el mismo del que accede */}
           </div>
 
           {(esPropietario || esAdmin) && (
