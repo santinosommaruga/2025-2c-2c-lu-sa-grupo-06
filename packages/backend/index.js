@@ -27,9 +27,27 @@ import { MongoDBClient } from "./server/config/database.js";
 
 const rutaFisicaImagenes = process.env.RUTA_IMAGENES;
 
+const whitelist = ['https://mellow-horse-efbc39.netlify.app'];
+
+const corsOptions = {
+  origin: function (origin, callback) {
+    // 'origin' es la URL que te está llamando (tu Netlify)
+
+    // Permite la URL de la whitelist.
+    // El `!origin` permite peticiones sin origen (como Postman o pruebas del servidor)
+    if (whitelist.indexOf(origin) !== -1 || !origin) {
+      callback(null, true);
+    } else {
+      callback(new Error('No permitido por CORS'));
+    }
+  },
+  optionsSuccessStatus: 200 
+};
+
+
 const app = express();
 app.use(express.json());
-app.use(cors());
+app.use(cors(corsOptions));
 //app.use('/media', express.static(rutaFisicaImagenes));
 
 const port = process.env.PORT || 8000;

@@ -258,7 +258,7 @@ const Checkout = () => {
           />
           <TextField
             placeholder="Código Postal"
-            aria-abel="Código Postal"
+            aria-label="Código Postal"
             aria-required="true"
             required
             fullWidth
