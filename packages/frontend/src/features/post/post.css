@@ -191,3 +191,11 @@ textarea {
 .btn-cerrar:hover{
   color: var(--secondary-color)
 }
+
+#error2[open]{
+    color: rgb(255,0,0);
+}
+
+#error2 .btn-cerrar{
+    color: #000;
+}

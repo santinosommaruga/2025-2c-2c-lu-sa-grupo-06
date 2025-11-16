@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {useNavigate} from 'react-router-dom';
 import { FaEnvelope, FaLock, FaUser } from 'react-icons/fa';
 import "./formulario.css";
@@ -9,9 +9,10 @@ const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
-    
+
     const { login } = useAuth();
     const navigate = useNavigate(); 
+    const popupErrorLogin = useRef(null);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -22,7 +23,10 @@ const Login = () => {
             navigate('/');
 
         } catch (err) {
-            setError(err.message || 'Error en la autenticación');
+            // setError(err.message || 'Error en la autenticación');
+            if(popupErrorLogin.current){
+            popupErrorLogin.current.showModal();
+          }
         }
     };
 
@@ -72,6 +76,14 @@ const Login = () => {
                     </div>
 
                 </form>
+
+                <dialog className = "pop-up" id="error" ref={popupErrorLogin}>
+                <p>Email o contraseña inválida. Por favor, inténtelo de nuevo</p>
+                <form method="dialog">
+                <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+                </form>
+                </dialog>
+    
             </div>
         </div>
     );

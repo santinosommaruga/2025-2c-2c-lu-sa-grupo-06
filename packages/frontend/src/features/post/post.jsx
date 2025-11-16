@@ -8,6 +8,7 @@ const Post = () => {
     const requiredAsterisk = <span className="asterisk">*</span>;
 
     const popupPost = useRef(null);
+    const popupPostError = useRef(null);
     const [categorias, setCategorias] = useState([]);
     const [cargandoEnvio, setCargandoEnvio] = useState(false);
 
@@ -104,7 +105,10 @@ const Post = () => {
             }
         } catch (error) {
             console.error("Error al crear el producto:", error);
-            alert("Hubo un error al crear el producto.");
+            if (popupPostError.current) {
+                popupPostError.current.showModal();
+            }
+            //alert("Hubo un error al crear el producto.");
         } finally {
             setCargandoEnvio(false);
         }
@@ -263,6 +267,13 @@ const Post = () => {
 
                 <dialog className = "pop-up" ref={popupPost}>
                 <p>Producto publicado correctamente!</p>
+                <form method="dialog">
+                <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
+                </form>
+                </dialog>
+
+                <dialog className = "pop-up" id="error2" ref={popupPostError}>
+                <p>Hubo un error al crear el producto. Inténtelo de nuevo</p>
                 <form method="dialog">
                 <button aria-label="cerrar alerta" className='btn-cerrar'>Cerrar</button>
                 </form>
