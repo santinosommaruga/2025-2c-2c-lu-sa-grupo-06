@@ -7,20 +7,12 @@ export class CategoriaController{
         this.CategoriaService = CategoriaService;
     }
 
-    async obtenerCategorias(req, res, next) {
-    console.log("--- INTENTO DE GET /api/categorias ---"); 
-    
-    try {
+    async obtenerCategorias(req, res) {
         const categorias = await this.CategoriaService.obtenerCategorias();
         res.status(200).json({ data: categorias.map(categoria => ({
             id: categoria.id,
             nombre: categoria.nombre
         }))});
-
-    } catch (error) {
-        console.error("ERROR FATAL EN GET /api/categorias:", error); 
-        next(error); 
-    }
 }
 
     async obtenerCategoriaPorId(req, res) {
