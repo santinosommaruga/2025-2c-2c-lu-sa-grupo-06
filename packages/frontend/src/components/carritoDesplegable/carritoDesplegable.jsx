@@ -1,7 +1,7 @@
 import React, { act } from "react";
 import "./carritoDesplegable.css";
 import { useNavigate } from "react-router-dom";
-import { set } from "mongoose";
+import { useEffect, useRef } from "react";
 import { useCartContext } from "../../context/cartContext";
 
 const formatCurrency = (amount) =>
@@ -16,11 +16,37 @@ const CarritoDesplegable = () => {
 
   const navegar = useNavigate();
 
+  const closeButtonRef = useRef(null);
+
+  useEffect(() => {
+    // Solo si el panel está visible (abierto)
+    if (open) {
+      const timer = setTimeout(() => {
+        closeButtonRef.current?.focus(); // Mueve el foco al botón de cerrar
+      }, 100); // El delay ayuda a esperar que la transición CSS termine
+
+      // Función para manejar la tecla 'Escape'
+      const handleEsc = (event) => {
+        if (event.key === "Escape") {
+          esconderCarrito(); // Cierra el desplegable
+        }
+      };
+
+      window.addEventListener("keydown", handleEsc);
+      
+      // Quitamos el timer y el listener cuando se cierra
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener("keydown", handleEsc);
+      };
+    }
+  }, [open, esconderCarrito]); // Dependencias: se ejecuta cuando 'open' cambia
+
   return (
     <div className={`cart-drawer ${open ? "open" : ""}`}>
       <div className="cart-header">
         <h2>CARRITO DE COMPRAS</h2>
-        <button aria-label="Cerrar carrito" className="close-btn" onClick={esconderCarrito}>
+        <button aria-label="Cerrar carrito" ref={closeButtonRef} className="close-btn" onClick={esconderCarrito}>
           ✕
         </button>
       </div>
