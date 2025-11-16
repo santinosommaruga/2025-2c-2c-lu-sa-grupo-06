@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { Usuario } from "../server/models/entities/Usuario";
+import { Usuario } from "../server/models/entities/usuario.js";
 import { TipoUsuario } from "../server/models/entities/enum.js";
 
 describe("Metodos para un Usuario", () => {

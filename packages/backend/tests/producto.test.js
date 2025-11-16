@@ -1,6 +1,6 @@
-import { Moneda, TipoUsuario } from "../server/models/entities/enum"
+import { Moneda, TipoUsuario } from "../server/models/entities/enum.js"
 import { Producto } from "../server/models/entities/Producto/producto.js"
-import { Usuario } from "../server/models/entities/Usuario.js"
+import { Usuario } from "../server/models/entities/usuario.js"
 
 describe("Metodos para producto", ()=>{
     const usuarioBase = () =>{ return new Usuario("Ramon",TipoUsuario.Vendedor)};

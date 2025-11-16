@@ -1,11 +1,10 @@
 import { expect, jest } from "@jest/globals";
 import { Pedido } from "../server/models/entities/Pedido/pedido.js";
 import { EstadoPedido, TipoUsuario } from "../server/models/entities/enum.js";
-import { Usuario } from "../server/models/entities/Usuario.js";
+import { Usuario } from "../server/models/entities/usuario.js";
 import { Moneda } from "../server/models/entities/enum.js";
 import { PedidoService } from "../server/services/PedidoService.js";
-import { DireccionEntrega } from "../server/models/entities/Pedido/DireccionEntrega.js";
-import { CambioEstadoPedido } from "../server/models/entities/Pedido/cambioEstadoPedido.js";
+import { DireccionEntrega } from "../server/models/entities/Pedido/direccionEntrega.js";
 
 describe("PedidoService.listarPedidos", () => {
     const mockRepoPedido = {

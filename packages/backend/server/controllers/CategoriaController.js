@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { CategoriaService } from "../services/CategoriaService.js";
 import express from "express";
 import { id } from "zod/locales";
 

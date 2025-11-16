@@ -1,6 +1,3 @@
-import { Producto } from "../models/entities/Producto/producto.js"; 
-import { ProductoRepository } from "../models/repositories/ProductoRepository.js"
-import { UsuarioService } from "./UsuarioService.js"
 
 export class ProductoService {
 

@@ -1,4 +1,3 @@
-import { CategoriaRepository } from "../models/repositories/CategoriaRepository.js";
 
 export class CategoriaService {
     constructor(CategoriaRepository) {

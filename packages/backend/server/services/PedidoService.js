@@ -1,12 +1,7 @@
-import { PedidoRepository } from "../models/repositories/PedidoRepository.js"
-import { ProductoService } from "./ProductoService.js"
-import { Pedido } from "../models/entities/Pedido/Pedido.js"
-import { ItemPedido } from "../models/entities/Pedido/ItemPedido.js"
-import { Producto } from "../models/entities/Producto/producto.js"
+import { Pedido } from "../models/entities/Pedido/pedido.js"
+import { ItemPedido } from "../models/entities/Pedido/itemPedido.js"
 import { EstadoPedido, TipoUsuario } from "../models/entities/enum.js"
-import { NotificacionService } from "./NotificacionService.js"
-import { UsuarioService } from "./UsuarioService.js"
-import { DireccionEntrega } from "../models/entities/Pedido/DireccionEntrega.js"
+import { DireccionEntrega } from "../models/entities/Pedido/direccionEntrega.js"
 
 export class PedidoService{
 

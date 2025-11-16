@@ -1,6 +1,3 @@
-import { Notificacion } from "../models/entities/Notificacion/notificacion.js";
-import { FactoryNotificacion } from "../models/entities/Notificacion/factoryNotificacion.js";
-import { NotificacionRepository } from "../models/repositories/NotificacionRepository.js";
 
 export class NotificacionService {
     constructor(NotificacionRepository, FactoryNotificacion) {

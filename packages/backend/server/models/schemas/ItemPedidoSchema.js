@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { ItemPedido } from '../entities/Pedido/ItemPedido.js';
+import { ItemPedido } from '../entities/Pedido/itemPedido.js';
 
 export const itemPedidoSchema = new mongoose.Schema({
     producto: { type: mongoose.Schema.Types.ObjectId, ref: 'Producto', required: true },

@@ -1,4 +1,3 @@
-import { Producto } from "../entities/Producto/producto.js";
 import { ProductoModel} from "../schemas/ProductoSchema.js";
 import mongoose from 'mongoose';
 import { CategoriaModel } from "../schemas/CategoriaSchema.js";
@@ -64,20 +63,6 @@ export class ProductoRepository{
             filtrosArmados.titulo = { $regex: filtros.titulo, $options: 'i' };
         }
                 
-        // --- Filtro por Categoría (Nombre) ---
-        /*
-        if (filtros.categoria) {
-            const regex = new RegExp(filtros.categoria, 'i');
-            const categoriaDoc = await CategoriaModel.findOne({ nombre: regex });
-            if (categoriaDoc) {
-                filtrosArmados.categorias = categoriaDoc._id;
-            } else {
-                filtrosArmados.categorias = new mongoose.Types.ObjectId(); 
-            }
-        }
-        */
-
-        // --- Filtro por Categorías (Tiene en cuenta si son varias las categorias) ---
         if (filtros.categoria) {
         
             const arrayFiltros = filtros.categoria.split(",")
@@ -139,32 +124,4 @@ export class ProductoRepository{
         return ordenArmado 
     }
 
-
-    /*
-    //creo que estos de acá abajo ya no hacen falta??
-    async buscarMasCarosPorPagina(numeroPagina, elementosXPagina, filtros){
-        const productos = this.buscarTodos()
-        const productosOrdenados = productos.sort((a, b) => b.precio - a.precio);
-
-        const offset = (numeroPagina - 1) * elementosXPagina;
-        return productosOrdenados.slice(offset, offset + elementosXPagina);
-    }
-    
-    async buscarMasBaratosPorPagina(numeroPagina, elementosXPagina, filtros){
-        const productos = this.buscarTodos()
-        const productosOrdenados = productos.sort((a, b) => a.precio - b.precio);
-
-        const offset = (numeroPagina - 1) * elementosXPagina;
-        return productosOrdenados.slice(offset, offset + elementosXPagina);
-    }
-    
-    async buscarMasVendidosPorPagina(numeroPagina, elementosXPagina, filtros){
-        const productos = this.buscarTodos()
-        const productosOrdenados = productos.sort((a, b) => b.cantidadVentas - a.cantidadVentas);
-
-        const offset = (numeroPagina - 1) * elementosXPagina;
-        return productosOrdenados.slice(offset, offset + elementosXPagina);
-    }    
-    */
-    
 }   

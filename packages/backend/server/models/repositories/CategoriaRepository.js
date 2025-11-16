@@ -1,4 +1,3 @@
-import { Categoria } from "../entities/Producto/Categoria.js"
 import { CategoriaModel } from "../schemas/CategoriaSchema.js"
 
 export class CategoriaRepository {

@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { DireccionEntrega } from '../entities/Pedido/DireccionEntrega.js';
+import { DireccionEntrega } from '../entities/Pedido/direccionEntrega.js';
 
 export const direccionEntregaSchema = new mongoose.Schema({
     calle: {

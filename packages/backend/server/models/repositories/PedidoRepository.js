@@ -1,4 +1,3 @@
-import { Pedido } from "../entities/Pedido/Pedido.js";
 import {PedidoModel} from "../schemas/PedidoSchema.js"
 
 export class PedidoRepository{

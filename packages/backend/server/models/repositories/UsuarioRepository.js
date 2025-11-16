@@ -1,4 +1,3 @@
-import { Usuario } from "../entities/Usuario.js";
 import { UsuarioModel } from "../schemas/UsuarioSchema.js"
 import mongoose from 'mongoose';
 

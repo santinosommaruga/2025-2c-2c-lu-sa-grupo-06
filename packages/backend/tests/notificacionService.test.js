@@ -1,8 +1,8 @@
 import { expect, jest } from "@jest/globals";
-import { NotificacionService } from "../server/services/NotificacionService";
-import { TipoUsuario } from "../server/models/entities/enum";
-import { Usuario } from "../server/models/entities/Usuario";
-import { Notificacion } from "../server/models/entities/Notificacion/notificacion";
+import { NotificacionService } from "../server/services/NotificacionService.js";
+import { TipoUsuario } from "../server/models/entities/enum.js";
+import { Usuario } from "../server/models/entities/usuario.js";
+import { Notificacion } from "../server/models/entities/Notificacion/notificacion.js";
 
 describe("NotificacionService.enviarNotificacion", () => {
 

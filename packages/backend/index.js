@@ -16,7 +16,6 @@ import { ProductoController } from "./server/controllers/ProductoController.js";
 import { NotificacionRepository } from "./server/models/repositories/NotificacionRepository.js";
 import { NotificacionController } from "./server/controllers/NotificacionController.js";
 import { CategoriaController } from "./server/controllers/CategoriaController.js";
-import { Notificacion } from "./server/models/entities/Notificacion/notificacion.js";
 import { NotificacionService } from "./server/services/NotificacionService.js";
 import { FactoryNotificacion } from "./server/models/entities/Notificacion/factoryNotificacion.js";
 import { UsuarioRepository } from "./server/models/repositories/UsuarioRepository.js";

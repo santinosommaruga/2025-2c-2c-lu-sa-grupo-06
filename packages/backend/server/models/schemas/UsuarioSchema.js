@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { Usuario } from '../entities/Usuario.js';
+import { Usuario } from '../entities/usuario.js';
 
 export const usuarioSchema = new mongoose.Schema({
     nombre: { type: String, required: true },

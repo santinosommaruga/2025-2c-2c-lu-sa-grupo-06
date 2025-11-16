@@ -1,4 +1,3 @@
-import {UsuarioRepository} from "../models/repositories/UsuarioRepository.js"
 import bcrypt from 'bcryptjs';
 
 export class UsuarioService{

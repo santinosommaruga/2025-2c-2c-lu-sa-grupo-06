@@ -1,4 +1,3 @@
-import { Notificacion } from "../entities/Notificacion/notificacion.js"
 import { NotificacionModel } from "../schemas/NotificacionSchema.js"
 
 export class NotificacionRepository {

@@ -1,6 +1,5 @@
 import { expect, jest } from "@jest/globals";
 import { ProductoService } from "../server/services/ProductoService.js";
-import { Producto } from "../server/models/entities/Producto/producto.js";
 
 describe("ProductoService.crearProducto", () => {
 

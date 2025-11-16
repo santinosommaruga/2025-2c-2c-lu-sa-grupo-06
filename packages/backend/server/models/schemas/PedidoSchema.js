@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { Pedido } from '../entities/Pedido/Pedido.js'
+import { Pedido } from '../entities/Pedido/pedido.js'
 import { direccionEntregaSchema } from './DireccionEntregaSchema.js';
 import { itemPedidoSchema } from './ItemPedidoSchema.js';
 import { cambioEstadoPedidoSchema} from './CambioEstadoPedidoSchema.js';

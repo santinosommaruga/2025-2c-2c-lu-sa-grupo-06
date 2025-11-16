@@ -1,7 +1,7 @@
 import { expect, jest } from "@jest/globals";
 import { Pedido } from "../server/models/entities/Pedido/pedido.js";
-import { DireccionEntrega } from "../server/models/entities/Pedido/DireccionEntrega.js";
-import { Usuario } from "../server/models/entities/Usuario.js";
+import { DireccionEntrega } from "../server/models/entities/Pedido/direccionEntrega.js";
+import { Usuario } from "../server/models/entities/usuario.js";
 import { ItemPedido } from "../server/models/entities/Pedido/itemPedido.js";
 import { EstadoPedido, TipoUsuario } from "../server/models/entities/enum.js";
 import { Moneda } from "../server/models/entities/enum.js";
