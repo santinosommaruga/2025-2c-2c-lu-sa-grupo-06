@@ -27,7 +27,7 @@ import { MongoDBClient } from "./server/config/database.js";
 
 const rutaFisicaImagenes = process.env.RUTA_IMAGENES;
 
-const whitelist = ['https://mellow-horse-efbc39.netlify.app'];
+const whitelist = ['https://mellow-horse-efbc39.netlify.app','http://localhost:3000'];
 
 const corsOptions = {
   origin: function (origin, callback) {
