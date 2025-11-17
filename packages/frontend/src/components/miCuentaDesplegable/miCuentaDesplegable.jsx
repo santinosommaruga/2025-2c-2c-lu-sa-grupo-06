@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaUser, FaHistory, FaSignOutAlt, FaTasks } from 'react-icons/fa';
+import { FaUser, FaHistory, FaSignOutAlt, FaTasks, FaBox } from 'react-icons/fa';
 import './miCuentaDesplegable.css'; 
 import { useAuth } from '../../context/authContext';
 import { useNavigate } from 'react-router-dom';
@@ -28,6 +28,13 @@ const MiCuentaDesplegable = ({ visible, onClose }) => {
                         {linkIcon} {linkText}
                     </Link>
                 </li>
+                {isVendedor && (
+                    <li onClick={onClose}>
+                        <Link to="/perfil/mis-productos">
+                            <FaBox /> Mis Productos
+                        </Link>
+                    </li>
+                )}
                 <li className="divider"></li>
                 <li onClick={() => { onClose(); logout();}}>
                     <Link to="/"> 

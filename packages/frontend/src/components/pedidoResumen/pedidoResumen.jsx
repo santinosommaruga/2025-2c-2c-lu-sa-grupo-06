@@ -41,7 +41,9 @@ const PedidoResumen = ({
             </div>
 
             <div className="card-actions">
-                {isVendedor && siguienteEstado ? (
+                {isVendedor && (
+                    <>
+                    {siguienteEstado ? (
                     <button
                         className="btn-accion-vendedor"
                         onClick={() => onCambiarEstado(pedidoId, siguienteEstado)}
@@ -49,16 +51,28 @@ const PedidoResumen = ({
                     >
                         <FaCheck /> {siguienteEstado.etiqueta}
                     </button>    
-                ) : isVendedor && isGestionFinalizada ? (
-                    <span className='estado-finalizado'>Gestión Finalizada</span>
                 ) : (
-                    <button 
+                    isGestionFinalizada && (
+                    <span className='estado-finalizado'>Gestión Finalizada</span>
+                    )
+                )}    
+                <button 
                     className="btn-ver-detalle" 
                     onClick={() => handleVerDetalle(pedido.id)}
                     aria-label={`Ver detalles del pedido #${numeroPedido}`}
                 >
                     <FaEye /> Ver Detalle
                 </button>
+                </>
+                )}
+
+                {!isVendedor && (
+                    <button
+                        className='btn-ver-detalle'
+                        onClick={() => handleVerDetalle(pedido.id)}
+                    >
+                        <FaEye /> Ver Detalle
+                    </button>    
                 )} 
             </div>
         </div>

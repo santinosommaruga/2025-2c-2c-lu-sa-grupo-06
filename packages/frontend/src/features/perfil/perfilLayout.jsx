@@ -6,8 +6,16 @@ import { useNavigate } from 'react-router-dom';
 
 const PerfilLayout = () => {
     const location = useLocation();
-    const { logout } = useAuth();
+    const { logout, user } = useAuth();
     const navigate = useNavigate();
+
+    const isVendedor = user?.tipo === "VENDEDOR";
+
+    //Según el tipo de usuario, van a variar los titulos y la ruta 
+    const rutaPedidos = isVendedor ? '/perfil/gestionar-pedidos' : '/perfil/historial-pedidos';
+    const titulo = isVendedor ? "Gestionar Pedidos" : "Historial de Pedidos"
+
+    const isLinkActive = (path) => location.pathname.includes(path)
 
     const handleLogout = () => {
         logout();
@@ -28,12 +36,20 @@ const PerfilLayout = () => {
                         Mis Datos Personales
                     </Link>
                     <Link 
-                        to="/perfil/historial-pedidos" 
-                        className={`perfil-link ${location.pathname.includes('/historial-pedidos') ? 'active' : ''}`}
-                        aria-label='Tu historial de pedidos'
+                        to={rutaPedidos}
+                        className={`perfil-link ${isLinkActive(rutaPedidos) ? 'active' : ''}`}
                     >
-                        Historial de Pedidos
+                       {titulo}
                     </Link>
+
+                    {isVendedor && (
+                        <Link 
+                            to="/perfil/mis-productos"
+                            className={`perfil-link ${isLinkActive('/perfil/mis-productos') ? 'active' : ''}`}
+                        >
+                            Mis Productos
+                        </Link>    
+                    )}
 
                     <button 
                         onClick={handleLogout} 

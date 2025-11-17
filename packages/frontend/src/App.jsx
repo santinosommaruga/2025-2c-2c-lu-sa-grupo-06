@@ -64,6 +64,7 @@ function App() {
             <Route path="historial-pedidos" element={<PedidosPage />}/>
             <Route path="gestionar-pedidos" element={<PedidosPage />}/>
             <Route path="historial-pedidos/:idPedido" element={<DetallePedidoPage />} />
+            <Route path="mis-productos" element={<ProductsPage />} />
       </Route> 
       </Route>     
     </Routes>

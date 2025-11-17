@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import './detallePedidoPage.css'; 
 import { FaCalendarAlt, FaDollarSign, FaMapMarkerAlt, FaStore, FaTimes, FaUndo, FaCircle } from 'react-icons/fa';
 import * as PedidosService from '../../../services/pedidosService';
+import { useAuth } from '../../../context/authContext';
 
 const getSimboloMoneda = (moneda) => {
     switch(moneda) {
@@ -18,6 +19,9 @@ const getEstadoClass = (estado) => estado ? `estado-${estado.toLowerCase().repla
 const DetallePedidoPage = () => {
     const { idPedido } = useParams();
     const navigate = useNavigate();
+    const { user } = useAuth();
+
+    const isComprador = user?.tipo === "COMPRADOR";
 
     const [pedido, setPedido] = useState(null);
     const [cargando, setCargando] = useState(true);
@@ -26,7 +30,9 @@ const DetallePedidoPage = () => {
 
     // Estados que NO permiten la cancelación (no sé si también tienen que validarse acá)
     const estadosNoCancelables = ['ENVIADO', 'ENTREGADO', 'CANCELADO'];
-    const puedeCancelar = pedido && !estadosNoCancelables.includes(pedido.estado.toUpperCase());
+    const puedeCancelar = pedido &&
+                          !estadosNoCancelables.includes(pedido.estado.toUpperCase()) &&
+                          isComprador;
     
     const handleCerrarMotivo = () => {
         setMotivoCancelacion('');

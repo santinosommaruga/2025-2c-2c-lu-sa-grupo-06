@@ -4,10 +4,10 @@ import './productsPage.css';
 import { obtenerProductos, getProductsSlowly } from "../../services/productosService.js"; 
 import { Flex, Skeleton, Pagination } from 'antd';
 import { obtenerCategorias } from '../../services/categoriasService.js';
-import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { FaArrowRight } from 'react-icons/fa';
 import { useCartContext } from '../../context/cartContext.js';
-
+import { useAuth } from '../../context/authContext.js';
 
 export default function ProductsPage() {
     const [productos, setProductos] = useState([]);
@@ -20,7 +20,8 @@ export default function ProductsPage() {
     const [filtroMaxPrice, setFiltroMaxPrice] = useState(0);
 
     const {carrito} = useCartContext();
-
+    const { user } = useAuth();
+    const location = useLocation();
     
     const [searchParams] = useSearchParams();
     const search  = searchParams.get('search');
@@ -34,6 +35,9 @@ export default function ProductsPage() {
 
     const tiposDeOrdenes = ["precio_asc", "precio_desc", "ventas_desc"];
     const otrosFiltros = ["max_price", "min_price"];
+
+    const esPagMisProductos = location.pathname.includes('/perfil/mis-productos');
+    const isVendedor = user?.tipo === "VENDEDOR";
 
     const cargarProductos = async (pagina, filtros) => {
         setCargandoProductos(true);
@@ -92,10 +96,15 @@ export default function ProductsPage() {
             vendedor: vendedor || undefined
         };
 
+        // para la pag mis productos reutilizo esta feature, entonces acá "fuerzo" a que el vendedor logueado sea parte del filtro
+        if(esPagMisProductos && isVendedor){
+            filtrosParaBackend.vendedor = user.id;
+        }
+
 
         cargarProductos(paginaActual, filtrosParaBackend);
         
-    }, [paginaActual, searchParams]);
+    }, [paginaActual, searchParams, user, esPagMisProductos, isVendedor]);
 
 
 
@@ -174,7 +183,9 @@ export default function ProductsPage() {
     return (
         <div className="products-page-container" aria-label="Listado de productos">
             <div className="content-layout">
-                
+
+              {!esPagMisProductos && ( 
+
                 <aside className="filter-sidebar">
                     <h2>Filtros</h2>
                     <div className="filter-group">
@@ -291,13 +302,21 @@ export default function ProductsPage() {
                             </div>
                     </div>
                 </aside>
+              )}
 
                 
                 <main className="products-main-area">
-                    
+
+                    {esPagMisProductos && (
+                        <h2 className="products-mis-productos-title">Mis Productos</h2>
+                    )}
+
                     {productos.length > 0 ? (
                         <>
-                            <ProductoCard productos={productos} />
+                            <ProductoCard
+                             productos={productos}
+                             mostrarTitulo={!esPagMisProductos}
+                            />
                             
                             <br/>
                             
