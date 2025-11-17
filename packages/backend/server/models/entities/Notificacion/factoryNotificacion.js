@@ -6,8 +6,6 @@ import { Traductor } from '../Traductor/traductor.js';
 import mensajesES from "../Traductor/mensajes/es.json" with { type: "json" };
 import mensajesEN from "../Traductor/mensajes/en.json" with { type: "json" };
 
-/*const mensajes = {es: mensajesES, en: mensajesEN};
-let lang = 'en';*/
 const traductor = new Traductor({ es: mensajesES, en: mensajesEN });
 let lang = 'es';
 
@@ -38,6 +36,12 @@ export class FactoryNotificacion {
       receptor = pedido.comprador;
     } else if (receptor === TipoUsuario.Vendedor) {
       receptor = pedido.obtenerVendedor();
+    }
+
+    if(pedido.estado === EstadoPedido.Pendiente){
+      const notifVendedor= new Notificacion(receptor._id ?? receptor, mensajePersonalizado);
+      const notifComprador = new Notificacion(pedido.comprador._id ?? pedido.comprador, mensajePersonalizado);
+      return [notifVendedor, notifComprador];
     }
 
     return new Notificacion(receptor._id ?? receptor, mensajePersonalizado);

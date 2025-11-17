@@ -15,7 +15,7 @@ import PerfilLayout from "./features/perfil/perfilLayout.jsx";
 import DatosPersonalesPage from "./features/perfil/datosPersonalesPage/datosPersonalesPage.jsx";
 import PedidosPage from "./features/perfil/pedidosPage/pedidosPage.jsx";
 import ModificarProducto from "./features/modificarProducto/modificarProducto.jsx"
-//import DetallePedidoPage from "./features/perfil/detallePedidoPage/detallePedidoPage.jsx";
+import RutaProtegida from "./components/rutaProtegida/rutaProtegida.jsx";
 import DetallePedidoPage from "./features/perfil/detallePedidoPage/detallePedidoPage.jsx";
 import { useAuth } from "./context/authContext";
 import { is } from "zod/locales";
@@ -55,10 +55,14 @@ function App() {
         <Route path="/busqueda-productos" element={<ProductsPage/>}/>
         <Route path="/producto/:id" element={<ProductDetail/>} />
         <Route path="/checkout" element={<Checkout/>} />
-        <Route path="/post" element={<Post/>}/>
+        <Route path="/post" element={ <RutaProtegida user={user} rolesPermitidos={['VENDEDOR']}>
+                                      <Post />
+                                      </RutaProtegida> } />
         <Route path="/login" element={<Login/>}/>
         <Route path="/signup" element={<SignUp/>}/>
-        <Route path="/modificarProducto/:id" element ={<ModificarProducto/>}/>
+        <Route path="/modificarProducto/:id" element ={<RutaProtegida user={user} rolesPermitidos={['VENDEDOR']}>
+                                                       <ModificarProducto />
+                                                       </RutaProtegida>} />
          <Route path="/perfil" element={<PerfilLayout/>}>
             <Route index element={<DatosPersonalesPage />} />
             <Route path="historial-pedidos" element={<PedidosPage />}/>
