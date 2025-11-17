@@ -12,8 +12,8 @@ const Post = () => {
     const [categorias, setCategorias] = useState([]);
     const [cargandoEnvio, setCargandoEnvio] = useState(false);
 
-    const CLOUDINARY_CLOUD_NAME = "dxv1ko6sb"; 
-    const CLOUDINARY_UPLOAD_PRESET = "tienda_sol";
+    const CLOUDINARY_CLOUD_NAME = process.env.REACT_APP_CLOUDINARY_CLOUD_NAME; 
+    const CLOUDINARY_UPLOAD_PRESET = process.env.REACT_APP_CLOUDINARY_UPLOAD_PRESET;
 
 
     const [formData, setFormData] = useState({

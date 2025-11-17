@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import "./modificarProducto.css";
 import { obtenerCategorias } from '../../services/categoriasService.js';
 import { obtenerProductoPorId } from '../../services/productosService.js';
@@ -13,9 +13,11 @@ const ModificarProducto = () => {
     const popupPut = useRef(null);
 
     const [cargandoEnvio, setCargandoEnvio] = useState(false);
-    const navigate = useNavigate();
 
     const {id} = useParams();
+
+    const CLOUDINARY_CLOUD_NAME = process.env.REACT_APP_CLOUDINARY_CLOUD_NAME; 
+    const CLOUDINARY_UPLOAD_PRESET = process.env.REACT_APP_CLOUDINARY_UPLOAD_PRESET;
 
 
     const [formData, setFormData] = useState({
@@ -109,32 +111,53 @@ const ModificarProducto = () => {
     };
 
     // Función para simular la eliminación de una foto existente
-    const handleRemoveExistingPhoto = (photoId) => {
-        setExistingPhotos(prevPhotos => prevPhotos.filter(photo => photo.id !== photoId));
+    const handleRemoveExistingPhoto = (urlToDelete) => {
+        setExistingPhotos(prevPhotos => prevPhotos.filter(url => url !== urlToDelete));
+    };
+
+    const subirImagenACloudinary = async (file) => {
+        const data = new FormData();
+        data.append("file", file);
+        data.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+        data.append("cloud_name", CLOUDINARY_CLOUD_NAME);
+
+        try {
+            const response = await fetch(
+                `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+                { method: "POST", body: data }
+            );
+            const fileData = await response.json();
+            return fileData.secure_url; 
+        } catch (error) {
+            console.error("Error subiendo imagen:", error);
+            throw error;
+        }
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setCargandoEnvio(true);
-        const dataParaEnviar = new FormData();
 
-        for (const key in formData) {
-            if (key === 'categorias') {
-                dataParaEnviar.append(key, JSON.stringify(formData[key]));
-            } else {
-                dataParaEnviar.append(key, formData[key]);
-            }
-        }
-
-        if (newPhotos) {
-            for (let i = 0; i < newPhotos.length; i++) {
-                dataParaEnviar.append('fotosNuevas', newPhotos[i]);
-            }
-        }
-
-        dataParaEnviar.append('fotosExistentes', JSON.stringify(existingPhotos));
-        
         try {
+            let nuevasUrls = [];
+            if (newPhotos && newPhotos.length > 0) {
+                const promesas = Array.from(newPhotos).map(foto => subirImagenACloudinary(foto));
+                nuevasUrls = await Promise.all(promesas);
+            }
+
+            const fotosFinales = [...existingPhotos, ...nuevasUrls];
+
+            const dataParaEnviar = {
+                titulo: formData.nombre,
+                descripcion: formData.descripcion,
+                categorias: formData.categorias,
+                precio: Number(formData.precio),
+                moneda: formData.moneda,
+                stock: Number(formData.stock),
+                activo: formData.activo,
+                fotos: fotosFinales 
+            };
+        
             await actualizarProducto(id, dataParaEnviar);
             
             if (popupPut.current) {
@@ -143,7 +166,7 @@ const ModificarProducto = () => {
 
         } catch (error) {
             console.error("Error al modificar el producto:", error);
-            alert("Hubo un error al modificar el producto. Por favor, revisa los datos e intenta de nuevo.");
+            alert("Hubo un error al modificar.");
         } finally {
             setCargandoEnvio(false); 
         }
@@ -267,15 +290,17 @@ const ModificarProducto = () => {
 
 
                     <div>
-                        <label className="label-fotos" style={{ marginTop: '1.5rem' }}>Fotos existentes</label>
-                        <div className="existing-photos-container" >
-                            {existingPhotos.length > 0 ? existingPhotos.map(photo => (
-                                <div key={photo.id} className="photo-preview" >
-                                    <img src={photo.url} alt="Foto existente" />
+                        <label className="label-fotos" style={{ marginTop: '1.5rem' }}>Fotos actuales</label>
+                        <div className="existing-photos-container" style={{display: 'flex', gap: '10px', flexWrap: 'wrap'}}>
+                            {existingPhotos.length > 0 ? existingPhotos.map((url, index) => (
+                                // Usamos URL + index como key porque son strings simples
+                                <div key={`${url}-${index}`} className="photo-preview" style={{position: 'relative', width: '100px'}}>
+                                    <img src={url} alt="Foto existente" style={{width: '100%', borderRadius: '5px'}} />
                                     <button 
                                         type="button"
-                                        onClick={() => handleRemoveExistingPhoto(photo.id)}
+                                        onClick={() => handleRemoveExistingPhoto(url)}
                                         className="photo-remove-btn"
+                                        style={{position: 'absolute', top: 0, right: 0, background: 'red', color: 'white', border: 'none', borderRadius: '50%', width: '20px', height: '20px', cursor: 'pointer'}}
                                     >
                                         X
                                     </button>
@@ -291,17 +316,9 @@ const ModificarProducto = () => {
                             Agrega nuevas fotos
                         </label>
                         <input 
-                            type="file" 
-                            id="photos" 
-                            name="photos" 
-                            accept="image/*" 
-                            multiple
-                            className="input-fotos"
-                            onChange={handleFileChange} 
+                            type="file" id="photos" name="photos" accept="image/*" multiple
+                            className="input-fotos" onChange={handleFileChange} 
                         />
-                        <p className="m-p-fotos">
-                            Puedes seleccionar una o más imágenes nuevas.
-                        </p>
                     </div>
 
                     <div>

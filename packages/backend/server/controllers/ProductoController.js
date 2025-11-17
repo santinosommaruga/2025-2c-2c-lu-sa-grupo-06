@@ -77,70 +77,56 @@ export class ProductoController {
 
     }
 
-    async actualizarProducto(req, res){
+    async actualizarProducto(req, res, next) {
         try {
-            const datosCrudos = req.body; 
             const id = req.params.id;
-            const user = req.user; 
-            const nuevosArchivos = req.files;
+            const datos = req.body; 
+            const user = req.user;
 
             const datosTransformados = {
-                ...datosCrudos,
-                categorias: JSON.parse(datosCrudos.categorias || '[]'),
-                fotosExistentes: JSON.parse(datosCrudos.fotosExistentes || '[]'),
-                precio: Number(datosCrudos.precio),
-                stock: Number(datosCrudos.stock),
-                activo: datosCrudos.activo === 'true'
+                titulo: datos.nombre || datos.titulo, 
+                descripcion: datos.descripcion,
+                precio: Number(datos.precio),
+                stock: Number(datos.stock),
+                moneda: datos.moneda,
+                activo: datos.activo, 
+                categorias: datos.categorias || [], 
+                fotos: datos.fotos || [] 
             };
-        
-            // Extraemos antes las fotos de que zod las borre
-            const fotosExistentes = datosTransformados.fotosExistentes;
-            const categorias = datosTransformados.categorias;
-
-            if (datosTransformados.nombre) {
-                datosTransformados.titulo = datosTransformados.nombre;
-                delete datosTransformados.nombre;
-            }
 
             const updateSchema = productoSchema.partial();
             const resultBody = updateSchema.safeParse(datosTransformados);
-        
+
             if (resultBody.error) {
                 console.error("ERROR DE VALIDACIÓN ZOD:", resultBody.error.issues);
                 return res.status(400).json({ error: resultBody.error.issues });
             }
 
             const productoModificado = await this.ProductoService.actualizarProducto(
-                resultBody.data, 
-                id, 
-                user, 
-                nuevosArchivos,
-                fotosExistentes,
-                categorias 
+                id,
+                resultBody.data,
+                user
             );
 
             if (productoModificado) {
-                res.status(202).json({
+                res.status(200).json({
                     id: productoModificado.id,
-                    vendedor: productoModificado.vendedor.id,
-                    nombreVendedor: productoModificado.vendedor.nombre,
                     titulo: productoModificado.titulo,
-                    descripcion: productoModificado.descripcion,
-                    categorias: productoModificado.categorias,
                     precio: productoModificado.precio,
-                    moneda: productoModificado.moneda,
                     stock: productoModificado.stock,
-                    fotos: productoModificado.fotos,
-                    activo: productoModificado.activo
+                    fotos: productoModificado.fotos, 
+                    activo: productoModificado.activo,
+                    categorias: productoModificado.categorias,
+                    vendedor: productoModificado.vendedor
                 });
             } else {
-                return res.status(400).json({ error: "No se pudo actualizar el producto" });
+                return res.status(404).json({ error: "Producto no encontrado o no autorizado" });
             }
-        
+
         } catch (error) {
             console.error("Error en actualizarProducto:", error);
-            res.status(500).json({ error: error.message });
-        }   
+            next(error); // Usamos next para evitar el error 502
+        }
     }
 
     async buscarProductos(req, res) {

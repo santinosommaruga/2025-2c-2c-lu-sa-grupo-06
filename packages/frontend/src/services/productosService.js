@@ -92,9 +92,10 @@ export const actualizarProducto = async (id, productoData) => {
   const response = await fetch(`${BASE_URL}/productos/${id}`, {
     method: 'PUT',
     headers: {
+      'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`,
     },
-    body: productoData,
+    body: JSON.stringify(productoData),
   });
   if (!response.ok) {
     throw new Error('Error al actualizar el producto');
