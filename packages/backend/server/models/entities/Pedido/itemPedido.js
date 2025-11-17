@@ -1,9 +1,9 @@
 
 export class ItemPedido{
-    constructor(producto, cantidad){
+    constructor(producto, cantidad, precioUnitario){
         this.producto = producto
         this.cantidad = cantidad
-        this.precioUnitario = producto.obtenerPrecio()
+        this.precioUnitario = precioUnitario
     }
 
     subTotal(){ return this.cantidad * this.precioUnitario }

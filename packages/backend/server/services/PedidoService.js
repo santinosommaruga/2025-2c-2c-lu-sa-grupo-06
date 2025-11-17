@@ -2,6 +2,7 @@ import { Pedido } from "../models/entities/Pedido/pedido.js"
 import { ItemPedido } from "../models/entities/Pedido/itemPedido.js"
 import { EstadoPedido, TipoUsuario } from "../models/entities/enum.js"
 import { DireccionEntrega } from "../models/entities/Pedido/direccionEntrega.js"
+import axios from "axios"
 
 export class PedidoService{
 
@@ -34,7 +35,9 @@ export class PedidoService{
                 throw new Error(`El producto con id ${item.producto} no existe`);
             }
 
-            const itemPedido = new ItemPedido(producto, item.cantidad);
+            const precioUnitario = await this.calcularPrecioUnitario(producto.precio, producto.moneda, nuevoPedido.moneda);
+
+            const itemPedido = new ItemPedido(producto, item.cantidad, precioUnitario);
 
             if (!nuevoPedido.validarStock(itemPedido)) {
                 throw new Error(`El stock es insuficiente para el producto ${itemPedido.producto.titulo}`);
@@ -120,5 +123,60 @@ export class PedidoService{
         const pedido = await this.PedidoRepository.obtenerPorId(idPedido);
         return pedido;
     }
+    //funciones aux
+
+
+
+
+    async calcularPrecioUnitario(precio, monedaProducto, monedaPedido) {
+        try {
+            const response = await axios.get('https://api.exchangerate-api.com/v4/latest/USD');
+            const rates = response.data.rates;
+
+            const usdToARS = rates.ARS; 
+            const usdToBRL = rates.BRL;
+
+            let precioUSD;
+
+            switch (monedaProducto) {
+                case "DOLAR_USA":
+                    precioUSD = precio;
+                    break;
+                case "PESO_ARG":
+                    precioUSD = precio / usdToARS;
+                    break;
+                case "REAL":
+                    precioUSD = precio / usdToBRL;
+                    break;
+                default:
+                    throw new Error("Moneda del producto no soportada: " + monedaProducto);
+            }
+
+            let precioFinal;
+
+            switch (monedaPedido) {
+                case "DOLAR_USA":
+                    precioFinal = precioUSD;
+                    break;
+                case "PESO_ARG":
+                    precioFinal = precioUSD * usdToARS;
+                    break;
+                case "REAL":
+                    precioFinal = precioUSD * usdToBRL;
+                    break;
+                default:
+                    throw new Error("Moneda del pedido no soportada: " + monedaPedido);
+            }
+
+            return precioFinal;
+
+        } catch (error) {
+            console.error("Error al obtener cotizaciones:", error);
+            throw new Error("No se pudieron obtener las cotizaciones");
+        }
+    }
+
+    
+
 
 }
