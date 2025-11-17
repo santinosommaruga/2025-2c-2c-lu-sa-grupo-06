@@ -39,7 +39,7 @@ const ProductoDetailPage = () => {
   const popupAlt = useRef(null);
   const { user } = useAuth();
 
-  const {carrito, actualizarCarrito} = useCartContext();
+  const {carrito, actualizarCarrito, ponerFacheroMoneda } = useCartContext();
 
   const esPropietario = user?.id === producto?.vendedor;
   const esAdmin = user?.tipo === 'ADMIN';
@@ -190,7 +190,7 @@ useEffect(() => {
               <div className="producto-precio">{displayPrice}</div>
               {moneda && (
                 <div className="producto-moneda">
-                  {moneda === 'PESO_ARG' ? 'ARS' : moneda}
+                  {ponerFacheroMoneda(moneda)}
                 </div>
               )}
             </div>

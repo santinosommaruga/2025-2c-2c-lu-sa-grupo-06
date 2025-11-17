@@ -15,7 +15,7 @@ export async function obtenerProductoPorId(id) {
     throw new Error('Error al obtener el producto');
   }
   return response.json();
-}
+} 
 
 
 export const obtenerProductos = async (pagina, filtros = {}) => {
@@ -100,4 +100,3 @@ export const actualizarProducto = async (id, productoData) => {
   }
   return response.json();
 };
-

@@ -120,3 +120,22 @@
 .btn-cerrar:hover{
   color: var(--secondary-color)
 }
+
+.select-y-total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px; 
+  width: 100%; 
+}
+
+
+.select-moneda {
+  margin-right: 6px;
+  width: 80px;       
+  padding: 5px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: --var(--secondary-color);
+}

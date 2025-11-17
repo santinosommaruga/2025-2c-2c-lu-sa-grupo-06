@@ -11,7 +11,7 @@ const formatCurrency = (amount) =>
   }).format(amount);
 const CarritoDesplegable = () => {
   
-  const {open, esconderCarrito, carrito, limpiarCarrito, precioTotalProductos, eliminarDelCarrito } = useCartContext();
+  const {open, esconderCarrito, carrito, limpiarCarrito, precioTotalProductos, eliminarDelCarrito, ponerFacheroMoneda, moneda } = useCartContext();
 
 
   const navegar = useNavigate();
@@ -65,7 +65,7 @@ const CarritoDesplegable = () => {
                 <div className="cart-item-info">
                   <h4>{item.titulo}</h4>
                   <p>
-                    {item.cantidad || 1} x {formatCurrency(item.precio)}
+                    {item.cantidad || 1} x {ponerFacheroMoneda(item.moneda)} {formatCurrency(item.precio)}
                   </p>
                   <p className="subtotal">
                     {formatCurrency(item.precio * (item.cantidad || 1))}
@@ -78,7 +78,7 @@ const CarritoDesplegable = () => {
             ))}
 
             <div className="cart-summary">
-              <h3>Total: {formatCurrency(precioTotalProductos)}</h3>
+              <h3>Total: {moneda} {formatCurrency(precioTotalProductos, carrito[0].moneda)}</h3>
               <button className="btn-confirm" onClick={() => navegar("/checkout")}>Finalizar compra</button>
               <button className="btn-clear" onClick={() => { limpiarCarrito(); navegar("/"); }}>
                 Vaciar carrito

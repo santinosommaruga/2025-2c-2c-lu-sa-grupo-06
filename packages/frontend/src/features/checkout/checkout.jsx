@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, Card, TextField, Typography, Divider } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { crearPedido } from "../../services/pedidosService";
 import { obtenerPerfilUsuario } from "../../services/usuariosService";
 
@@ -26,7 +26,8 @@ const Checkout = () => {
   const inicializarCampo = (requerido = true) => ({ valor: '', requerido });
   const navigate = useNavigate();
 
-  const {carrito, limpiarCarrito, precioTotalProductos} = useCartContext();
+  const {carrito, limpiarCarrito, precioTotalProductos, ponerFacheroMoneda, calcularCotizaciones, pasarCarritoADolares,pasarCarritoAReales, setMoneda} = useCartContext();
+
 
   const inicializarCampos = () => ({
     numero: inicializarCampo(), // Ej: "1234"
@@ -37,6 +38,7 @@ const Checkout = () => {
     provincia: inicializarCampo(),
     ciudad: inicializarCampo(),
     codigoPostal: inicializarCampo(),
+    moneda: 'ARS',
   });
 
   const [campos, setCampos] = useState(inicializarCampos());
@@ -44,6 +46,15 @@ const Checkout = () => {
 
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+      calcularCotizaciones();
+    }, []);
+
+  useEffect(() => {
+    setMoneda(campos.moneda.valor);
+  }, [campos.moneda]);
+
 
   const camposCompletos = Object.values(campos)
     .filter(campo => campo.requerido)
@@ -151,12 +162,30 @@ const Checkout = () => {
           {carrito.map((producto, index) => (
             <div key={index} className="resumen-item">
               <span>{producto.titulo} (x{producto.cantidad})</span>
-              <span>{formatCurrency(producto.precio * producto.cantidad, producto.moneda)}</span>
+              <span>{ponerFacheroMoneda(producto.moneda)} {formatCurrency(producto.precio, producto.moneda)}</span>
             </div>
           ))}
           <Divider style={{ margin: '1rem 0' }} />
           <div className="resumen-total">
-            <Typography variant="h6">Total:</Typography>
+            <Typography variant="h6">Total: </Typography>
+
+                
+              <div className="select-y-total">
+                <select 
+                  value={campos.moneda?.valor || ""} 
+                  onChange={setValorDe('moneda')} 
+                  className="select-moneda"
+                >
+                  <option value="ARS">ARS</option>
+                  <option value="USD">USD</option>
+                  <option value="BRL">BRL</option>
+                </select>
+              </div>
+            
+
+
+
+
             <Typography variant="h6">{formatCurrency(precioTotalProductos, carrito[0]?.moneda)}</Typography>
           </div>
         </div>
