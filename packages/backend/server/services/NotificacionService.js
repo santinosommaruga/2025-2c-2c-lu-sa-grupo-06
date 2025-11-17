@@ -6,8 +6,17 @@ export class NotificacionService {
     }
 
     async enviarNotificacion(pedido) {
-        const notificacion = this.FactoryNotificacion.crearSegunPedido(pedido)
-        await this.NotificacionRepository.save(notificacion);
+        const resultadoFactory = this.FactoryNotificacion.crearSegunPedido(pedido);
+
+        const notificaciones = Array.isArray(resultadoFactory) 
+            ? resultadoFactory 
+            : [resultadoFactory];
+    
+        for (const notif of notificaciones) {
+            if (notif) {
+            await this.NotificacionRepository.save(notif);
+        }
+    }
 
     }
 
