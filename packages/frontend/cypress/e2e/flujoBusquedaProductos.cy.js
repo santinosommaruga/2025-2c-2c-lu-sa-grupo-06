@@ -2,13 +2,13 @@ const { get } = require("mongoose");
 
 describe('Flujo busqueda productos', () => {
   it('Flujo busqueda productos', () => {
-    cy.visit('http://localhost:3000')
+    cy.visit('https://mellow-horse-efbc39.netlify.app/')
 
     // Se loguea el comprador
     const botonPersona = cy.get(
       ".usuario .icon-link"
     );
-    cy.wait(1500);
+    cy.wait(3000);
     botonPersona.click();
 
     cy.get(
@@ -23,11 +23,14 @@ describe('Flujo busqueda productos', () => {
     );
     cy.wait(1500);
     botonEntrar.click();
-    cy.wait(3000);
+    cy.wait(4000);
 
     //Se verifica que se haya sesiado inicion
     botonPersona.click();
     cy.url().should('include', '/perfil')
+    cy.wait(2000);
+    cy.get(".datos-item").should('contain.text', 'Cristian Perez');
+
     const botonInicio = cy.get(
       ".top-bar-left a"
     );
@@ -37,28 +40,30 @@ describe('Flujo busqueda productos', () => {
 
     //Se va a la pagina de los productos
     const botonCategoria = cy.get(
-      ".nav-links li:nth-child(6) a"
+      ".nav-links li:nth-child(5) a"
     );
     cy.wait(1500);
     botonCategoria.click();
     cy.url().should('include', '/busqueda-productos?categoria=electr%C3%B3nica%20/%20audio');
     cy.get(".searchbar .search-container .MuiFormControl-root .MuiInputBase-root").type("Auriculares");
-    cy.wait(2000);
+    cy.wait(4000);
     const botonSearch = cy.get(
       ".searchbar .search-container button"
     );
     botonSearch.click();
-    cy.wait(2000);
+    cy.url().should('include', '&search=Auriculares');
+
+    cy.wait(4000);
 
     //Se agregan los filtros
     cy.get(".filter-item input[placeholder='Máx.']").type("40000");
     cy.wait(1500);
     cy.get('.filter-item svg').eq(0).click()
-    cy.wait(2000);
+    cy.wait(3000);
     cy.get(".filter-item input[placeholder='Min.']").type("10000");
     cy.wait(1500);
     cy.get('.filter-item svg').eq(1).click()
-    cy.wait(2000);
+    cy.wait(3000);
 
     cy.url().should('include','max_price=40000');
     cy.url().should('include','min_price=10000');
@@ -68,6 +73,8 @@ describe('Flujo busqueda productos', () => {
     );
     botonMasVendidos.click();
 
+    cy.wait(3000);
+
     cy.url().should('include','orden=ventas_desc');
 
     //Se agrega el producto al carrito
@@ -75,9 +82,8 @@ describe('Flujo busqueda productos', () => {
       ".product-grid .carousel-card:nth-child(1) .producto-card .producto-info .ver-detalles-container .ver-detalles a"
     )
     
-    cy.wait(1500);
     botonVerDetalle.click();
-    cy.wait(2000);
+    cy.wait(3000);
 
     const botonAumentarCantidad = cy.get(
       ".MuiButtonGroup-root button:nth-child(3)"
