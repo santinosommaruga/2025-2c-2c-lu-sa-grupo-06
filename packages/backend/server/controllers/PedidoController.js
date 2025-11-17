@@ -70,6 +70,8 @@ export class PedidoController {
                     id: pedido.id,
                     comprador: pedido.comprador.id,
                     nombreComprador: pedido.comprador.nombre,
+                    vendedor: pedido.obtenerVendedor().id,
+                    vendedorNombre: pedido.obtenerVendedor().nombre,
                     items: pedido.items.map(item => ({
                         productoID: item.producto.id,
                         titulo: item.producto.titulo,
@@ -81,6 +83,7 @@ export class PedidoController {
                     monedaPedido: pedido.moneda,
                     estado: pedido.estado,
                     total: pedido.calcularTotal(),
+                    fecha: pedido.fechaCreacion,
                 }))
             });
         } else {

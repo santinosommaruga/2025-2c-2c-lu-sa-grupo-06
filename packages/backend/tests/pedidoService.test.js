@@ -67,13 +67,14 @@ describe("Cancelacion de un pedidoService", () => {
 
     test("El pedido se cancela exitosamente", async () => {
         
-         const idPedido = "68e2ac92ca304178cdbb60c9";
+        const idPedido = "68e2ac92ca304178cdbb60c9";
+        const motivoCancelacion = "me arrepentí";
 
         const mockPedido = {
             id: idPedido,
             comprador: usuarioEjemplo,
             estado: EstadoPedido.Pendiente,
-            actualizarEstado: jest.fn().mockImplementation(function (nuevoEstado) {
+            actualizarEstado: jest.fn().mockImplementation(function (nuevoEstado, usuario, motivo) {
                  this.estado = nuevoEstado; // Simula el cambio de estado
             }),
          };
@@ -92,10 +93,10 @@ describe("Cancelacion de un pedidoService", () => {
         mockRepoPedido.actualizar.mockResolvedValue(mockPedido);
         mockNotificacionService.enviarNotificacion.mockResolvedValue();
         
-        const resultado = await pedidoService.cancelarPedido(idPedido, "me arrepentí");
+        const resultado = await pedidoService.cambiarEstadoPedido(idPedido, Estado.Cancelado, motivoCancelacion);
 
         expect(mockRepoPedido.obtenerPorId).toHaveBeenCalledWith(idPedido);
-        expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(EstadoPedido.Cancelado, usuarioEjemplo, "me arrepentí")
+        expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(EstadoPedido.Cancelado, mockPedido.comprador, motivoCancelacion)
         expect(mockRepoPedido.actualizar).toHaveBeenCalledWith(idPedido, mockPedido);
         expect(mockNotificacionService.enviarNotificacion).toHaveBeenCalledWith(mockPedido);
         expect(resultado.estado).toBe(EstadoPedido.Cancelado);
@@ -105,7 +106,7 @@ describe("Cancelacion de un pedidoService", () => {
     test("Si no encuentra el pedido, no se puede cancelar", async () => {
         const idPedido = mockRepoPedido.obtenerPorId.mockResolvedValue(null)
 
-        expect(async () => await pedidoService.cancelarPedido(idPedido, "ya encontré el producto en otro lado").toThrow());
+        expect(async () => await pedidoService.cambiarEstadoPedido(idPedido, Estado.Cancelado, "ya encontré el producto en otro lado").toThrow());
                     
     })
 
@@ -132,11 +133,12 @@ describe("Envio de un pedido", () => {
     test("Envio de un pedido correctamente", async () => {
 
         const idPedido = "68e2ac92ca304178cdbb60c9";
+        const motivoEnvio = "Pedido enviado";
 
         const mockPedido = {
             id: idPedido,
             comprador: usuarioEjemplo,
-            actualizarEstado: jest.fn().mockImplementation(function (nuevoEstado) {
+            actualizarEstado: jest.fn().mockImplementation(function (nuevoEstado, usuario, motivo) {
                  this.estado = nuevoEstado; 
         }),         
     };
@@ -146,11 +148,11 @@ describe("Envio de un pedido", () => {
         mockRepoPedido.actualizar.mockResolvedValue(mockPedido);
         mockNotificacionService.enviarNotificacion.mockResolvedValue();
 
-        const resultado = await pedidoService.enviarPedido(idPedido);
+        const resultado = await pedidoService.cambiarEstadoPedido(idPedido, EstadoPedido.Enviado, motivoEnvio);
 
 
         expect(mockRepoPedido.obtenerPorId).toHaveBeenCalledWith(idPedido);
-        expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(EstadoPedido.Enviado, usuarioEjemplo, "Pedido enviado");
+        expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(EstadoPedido.Enviado, mockPedido.comprador, motivoEnvio);
         expect(mockRepoPedido.actualizar).toHaveBeenCalledWith(idPedido, mockPedido);
         expect(mockNotificacionService.enviarNotificacion).toHaveBeenCalledWith(mockPedido);
         expect(resultado.estado).toBe(EstadoPedido.Enviado);

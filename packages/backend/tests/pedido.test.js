@@ -45,9 +45,11 @@ describe("Metodos para crear un pedido", () => {
     test("Calculamos el total del pedido", () =>{
         const pedido4 = pedidoBase();
         const alfajor = new Producto(vendedorBase, "alfajor", 2000, Moneda.Peso_Arg, 5);
-        const itemAlfajor = new ItemPedido(alfajor, 1);
+        const precioAlfajor = 2000;
+        const itemAlfajor = new ItemPedido(alfajor, 1, precioAlfajor);
         const caramelo = new Producto(vendedorBase, "caramelo", 50, Moneda.Peso_Arg, 5);
-        const itemCaramelo = new ItemPedido(caramelo, 1);
+        const precioCaramelo = 50;
+        const itemCaramelo = new ItemPedido(caramelo, 1, precioCaramelo);
         
         pedido4.agregarItem(itemAlfajor);
         pedido4.agregarItem(itemCaramelo);
