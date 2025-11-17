@@ -25,7 +25,6 @@ import { ZodMiniCustomStringFormat } from "zod/mini";
 import { MongoDBClient } from "./server/config/database.js";
 
 
-const rutaFisicaImagenes = process.env.RUTA_IMAGENES;
 
 const whitelist = ['https://mellow-horse-efbc39.netlify.app','http://localhost:3000'];
 
@@ -48,7 +47,6 @@ const corsOptions = {
 const app = express();
 app.use(express.json());
 app.use(cors(corsOptions));
-//app.use('/media', express.static(rutaFisicaImagenes));
 
 const port = process.env.PORT || 8000;
 dotenv.config()

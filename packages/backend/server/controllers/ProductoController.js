@@ -10,17 +10,24 @@ export class ProductoController {
 
     async crearProducto(req, res){
         try {
-            const datosCrudos = req.body;
+            const datos = req.body;
             const user = req.user; // viene de verificarToken
-            const fotos = req.files; 
+
+            console.log("--- DEBUG FOTOS ---");
+            console.log("Body completo:", JSON.stringify(datos, null, 2));
+            console.log("Fotos recibidas:", datos.fotos);
 
             const datosTransformados = {
-                ...datosCrudos,
-                titulo: datosCrudos.titulo, 
-                precio: Number(datosCrudos.precio),
-                stock: Number(datosCrudos.stock),
-                categorias: JSON.parse(datosCrudos.categorias || '[]')
+                titulo: datos.titulo,
+                descripcion: datos.descripcion,
+                precio: Number(datos.precio),
+                moneda: datos.moneda,
+                stock: Number(datos.stock),
+                categorias: datos.categorias, 
+                fotos: datos.fotos || [] 
             };
+
+            console.log("Datos recibidos en Controller:", datosTransformados);
 
             const resultBody = productoSchema.safeParse(datosTransformados);
 
@@ -32,8 +39,8 @@ export class ProductoController {
 
             const productoCreado = await this.ProductoService.crearProducto(
                 resultBody.data, 
-                user, 
-                fotos 
+                user,
+                datosTransformados.fotos
             );
 
             if(productoCreado){
@@ -44,7 +51,8 @@ export class ProductoController {
                     titulo: productoCreado.titulo,
                     precio: productoCreado.precio,
                     moneda: productoCreado.moneda,
-                    stock: productoCreado.stock
+                    stock: productoCreado.stock,
+                    fotos: productoCreado.fotos
                 });
             } else{
             return res.status(400).send({ error: "No se pudo crear el producto" });
@@ -69,70 +77,56 @@ export class ProductoController {
 
     }
 
-    async actualizarProducto(req, res){
+    async actualizarProducto(req, res, next) {
         try {
-            const datosCrudos = req.body; 
             const id = req.params.id;
-            const user = req.user; 
-            const nuevosArchivos = req.files;
+            const datos = req.body; 
+            const user = req.user;
 
             const datosTransformados = {
-                ...datosCrudos,
-                categorias: JSON.parse(datosCrudos.categorias || '[]'),
-                fotosExistentes: JSON.parse(datosCrudos.fotosExistentes || '[]'),
-                precio: Number(datosCrudos.precio),
-                stock: Number(datosCrudos.stock),
-                activo: datosCrudos.activo === 'true'
+                titulo: datos.nombre || datos.titulo, 
+                descripcion: datos.descripcion,
+                precio: Number(datos.precio),
+                stock: Number(datos.stock),
+                moneda: datos.moneda,
+                activo: datos.activo, 
+                categorias: datos.categorias || [], 
+                fotos: datos.fotos || [] 
             };
-        
-            // Extraemos antes las fotos de que zod las borre
-            const fotosExistentes = datosTransformados.fotosExistentes;
-            const categorias = datosTransformados.categorias;
-
-            if (datosTransformados.nombre) {
-                datosTransformados.titulo = datosTransformados.nombre;
-                delete datosTransformados.nombre;
-            }
 
             const updateSchema = productoSchema.partial();
             const resultBody = updateSchema.safeParse(datosTransformados);
-        
+
             if (resultBody.error) {
                 console.error("ERROR DE VALIDACIÓN ZOD:", resultBody.error.issues);
                 return res.status(400).json({ error: resultBody.error.issues });
             }
 
             const productoModificado = await this.ProductoService.actualizarProducto(
-                resultBody.data, 
-                id, 
-                user, 
-                nuevosArchivos,
-                fotosExistentes,
-                categorias 
+                id,
+                resultBody.data,
+                user
             );
 
             if (productoModificado) {
-                res.status(202).json({
+                res.status(200).json({
                     id: productoModificado.id,
-                    vendedor: productoModificado.vendedor.id,
-                    nombreVendedor: productoModificado.vendedor.nombre,
                     titulo: productoModificado.titulo,
-                    descripcion: productoModificado.descripcion,
-                    categorias: productoModificado.categorias,
                     precio: productoModificado.precio,
-                    moneda: productoModificado.moneda,
                     stock: productoModificado.stock,
-                    fotos: productoModificado.fotos,
-                    activo: productoModificado.activo
+                    fotos: productoModificado.fotos, 
+                    activo: productoModificado.activo,
+                    categorias: productoModificado.categorias,
+                    vendedor: productoModificado.vendedor
                 });
             } else {
-                return res.status(400).json({ error: "No se pudo actualizar el producto" });
+                return res.status(404).json({ error: "Producto no encontrado o no autorizado" });
             }
-        
+
         } catch (error) {
             console.error("Error en actualizarProducto:", error);
-            res.status(500).json({ error: error.message });
-        }   
+            next(error); // Usamos next para evitar el error 502
+        }
     }
 
     async buscarProductos(req, res) {
@@ -207,11 +201,11 @@ export class ProductoController {
 
 
 const productoSchema = z.object({
-  titulo: z.string(),
+  titulo: z.string().min(1, "El título es obligatorio"),
   descripcion: z.string().optional(), 
-  precio: z.number().min(0),
+  precio: z.number().positive("El precio debe ser positivo"),
   moneda: z.string(),
   stock: z.number().min(0),
   categorias: z.array(z.string()).optional(),
-  fotos: z.array(z.string()).optional(), 
+  fotos: z.array(z.string().url()).optional(), 
 });

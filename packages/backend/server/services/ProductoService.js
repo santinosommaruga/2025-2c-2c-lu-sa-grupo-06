@@ -14,18 +14,7 @@ export class ProductoService {
             throw new Error(`No sos un vendedor registrado`);
         }
 
-        let rutasDeFotos = []; 
-
-        if (fotos && fotos.length > 0) {
-            rutasDeFotos = fotos.map(file => {
-            
-                // Obtenemos el nombre del archivo (ej: "170123-mi-foto.jpg")
-                const filename = file.filename;
-
-                // Construimos la URL pública
-                return `${process.env.BASE_URL}/media/${filename}`;
-            });
-        }
+        let rutasDeFotos = fotos || [];
     
         const datosDelProducto = {
             ...nuevoProductoJSON, 
@@ -57,7 +46,7 @@ export class ProductoService {
         }   
     }
 
-    async actualizarProducto(datosBody, id, user, nuevosArchivos, fotosExistentes, categorias){
+    async actualizarProducto(id, datosActualizados, user){
         const producto = await this.ProductoRepository.buscarPorId(id);
 
         const esAdmin = user.tipo === 'ADMIN';
@@ -69,24 +58,8 @@ export class ProductoService {
             throw error;
         }
 
-        const nuevasFotosURLs = [];
-        if (nuevosArchivos && nuevosArchivos.length > 0) {
-            nuevosArchivos.forEach(file => {
-                // 'file.filename' es el nombre que le dio multer (ej: '12345-remera.jpg')
-                // Construye la URL pública que coincide con tu servidor de medios
-                const url = `http://localhost:8000/media/${file.filename}`;
-                nuevasFotosURLs.push(url);
-            });
-        }
-        
-        // El array final de URLs para la base de datos
-        const fotosFinales = [...(fotosExistentes || []), ...nuevasFotosURLs];
-
-
         const datosParaActualizar = {
-            ...datosBody, // Datos validados por zod
-            fotos: fotosFinales,
-            categorias: categorias 
+            ...datosActualizados
         };
 
         if(!producto){
