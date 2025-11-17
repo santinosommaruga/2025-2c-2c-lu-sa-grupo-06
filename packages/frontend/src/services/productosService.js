@@ -76,9 +76,10 @@ export const crearProducto = async (productoData) => {
   const response = await fetch(`${BASE_URL}/productos`, {
     method: 'POST',
     headers: {
+      'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`,
     },
-    body: productoData,
+    body: JSON.stringify(productoData),
   });
   if (!response.ok) {
     throw new Error('Error al crear el producto');

@@ -12,6 +12,9 @@ const Post = () => {
     const [categorias, setCategorias] = useState([]);
     const [cargandoEnvio, setCargandoEnvio] = useState(false);
 
+    const CLOUDINARY_CLOUD_NAME = "dxv1ko6sb"; 
+    const CLOUDINARY_UPLOAD_PRESET = "tienda_sol";
+
 
     const [formData, setFormData] = useState({
         nombre: '',
@@ -78,31 +81,69 @@ const Post = () => {
         setNewPhotos(e.target.files);
     };
 
+    const subirImagenACloudinary = async (file) => {
+        const data = new FormData();
+        data.append("file", file);
+        data.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+        data.append("cloud_name", CLOUDINARY_CLOUD_NAME);
+
+        try {
+            const response = await fetch(
+                `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+                {
+                    method: "POST",
+                    body: data,
+                }
+            );
+            const fileData = await response.json();
+            return fileData.secure_url; // Retorna la URL segura (https)
+        } catch (error) {
+            console.error("Error subiendo imagen a Cloudinary:", error);
+            throw error;
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault(); // Evita que la página se recargue
         setCargandoEnvio(true);
-        
-        const dataParaEnviar = new FormData();
 
-        dataParaEnviar.append('titulo', formData.nombre);
-        dataParaEnviar.append('descripcion', formData.descripcion);
-        dataParaEnviar.append('precio', formData.precio);
-        dataParaEnviar.append('moneda', formData.moneda);
-        dataParaEnviar.append('stock', formData.stock);
-        dataParaEnviar.append('categorias', JSON.stringify(formData.categorias));
-
-        if (newPhotos) {
-            for (let i = 0; i < newPhotos.length; i++) {
-                dataParaEnviar.append('fotos', newPhotos[i]); 
-            }
-        }
 
         try {
+            // Primero subimos las fotos a Cloudinary (si hay)
+            let urlsDeFotos = [];
+            
+            if (newPhotos && newPhotos.length > 0) {
+                // Creamos un array de promesas para subir todas las fotos en paralelo
+                const promesasDeSubida = Array.from(newPhotos).map(foto => 
+                    subirImagenACloudinary(foto)
+                );
+                
+                // Esperamos a que todas se suban y obtenemos las URLs
+                urlsDeFotos = await Promise.all(promesasDeSubida);
+                console.log("Fotos subidas a Cloudinary:", urlsDeFotos);
+            }
+        
+            const dataParaEnviar = {
+                titulo: formData.nombre,
+                descripcion: formData.descripcion,
+                precio: parseFloat(formData.precio), // Asegurar que sea número
+                moneda: formData.moneda,
+                stock: parseInt(formData.stock),     // Asegurar que sea número
+                categorias: formData.categorias,     
+                fotos: urlsDeFotos                 
+            };
+
             await crearProducto(dataParaEnviar); 
             
             if (popupPost.current) {
                 popupPost.current.showModal();
             }
+
+            setFormData({
+                nombre: '', descripcion: '', categorias: [], precio: '', moneda: '', stock: ''
+            });
+            setNewPhotos(null);
+
         } catch (error) {
             console.error("Error al crear el producto:", error);
             if (popupPostError.current) {
@@ -133,7 +174,7 @@ const Post = () => {
                             name="nombre" 
                             required
                             className="input-nombre"
-                            placeHolder="Nombre..."
+                            placeholder="Nombre..."
                             aria-required="true"
                             value={formData.nombre}
                             onChange={handleChange}
@@ -150,7 +191,7 @@ const Post = () => {
                             name="descripcion" 
                             rows="2"
                             className="input-descripcion"
-                            placeHolder="..."
+                            placeholder="..."
                             aria-required="false"
                             value={formData.descripcion}
                             onChange={handleChange} 
@@ -193,7 +234,7 @@ const Post = () => {
                                     min="1" 
                                     step="0.01"
                                     className="input-precio"
-                                    placeHolder="0,00"
+                                    placeholder="0,00"
                                     value={formData.precio} 
                                     onChange={handleChange}
                                 />
@@ -264,7 +305,7 @@ const Post = () => {
                             {cargandoEnvio ? 'Publicando...' : 'Publicar'}
                         </button>
                     </div>
-
+                </form>
                 <dialog className = "pop-up" ref={popupPost}>
                 <p>Producto publicado correctamente!</p>
                 <form method="dialog">
@@ -279,7 +320,6 @@ const Post = () => {
                 </form>
                 </dialog>
 
-                </form>
             </div>
         </div>
     );

@@ -2,7 +2,6 @@ import express from "express";
 import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 import { ProductoController } from "../controllers/ProductoController.js";
 import { verificarToken } from "../middlewares/authMiddleware.js";
-import { upload } from "../middlewares/descargaMiddleware.js";
 
 const pathProductos = "/productos";
 
@@ -11,7 +10,7 @@ export default function productosRoutes(getController) {
 
     router.use(loggerMiddleware);
 
-    router.post(pathProductos, verificarToken, upload.any(), async (req, res, next) => {
+    router.post(pathProductos, verificarToken, async (req, res, next) => {
         try {
             await getController(ProductoController).crearProducto(req, res);
         } catch (err) {
@@ -41,7 +40,7 @@ export default function productosRoutes(getController) {
         }
     });
 
-    router.put(pathProductos + "/:id", verificarToken, upload.any(), async (req, res, next) => {
+    router.put(pathProductos + "/:id", verificarToken, async (req, res, next) => {
        try {
             await getController(ProductoController).actualizarProducto(req,res);
         } catch (err){

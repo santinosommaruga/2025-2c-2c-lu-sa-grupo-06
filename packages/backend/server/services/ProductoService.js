@@ -14,18 +14,7 @@ export class ProductoService {
             throw new Error(`No sos un vendedor registrado`);
         }
 
-        let rutasDeFotos = []; 
-
-        if (fotos && fotos.length > 0) {
-            rutasDeFotos = fotos.map(file => {
-            
-                // Obtenemos el nombre del archivo (ej: "170123-mi-foto.jpg")
-                const filename = file.filename;
-
-                // Construimos la URL pública
-                return `${process.env.BASE_URL}/media/${filename}`;
-            });
-        }
+        let rutasDeFotos = fotos || [];
     
         const datosDelProducto = {
             ...nuevoProductoJSON, 

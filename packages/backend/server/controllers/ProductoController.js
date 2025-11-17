@@ -10,17 +10,24 @@ export class ProductoController {
 
     async crearProducto(req, res){
         try {
-            const datosCrudos = req.body;
+            const datos = req.body;
             const user = req.user; // viene de verificarToken
-            const fotos = req.files; 
+
+            console.log("--- DEBUG FOTOS ---");
+            console.log("Body completo:", JSON.stringify(datos, null, 2));
+            console.log("Fotos recibidas:", datos.fotos);
 
             const datosTransformados = {
-                ...datosCrudos,
-                titulo: datosCrudos.titulo, 
-                precio: Number(datosCrudos.precio),
-                stock: Number(datosCrudos.stock),
-                categorias: JSON.parse(datosCrudos.categorias || '[]')
+                titulo: datos.titulo,
+                descripcion: datos.descripcion,
+                precio: Number(datos.precio),
+                moneda: datos.moneda,
+                stock: Number(datos.stock),
+                categorias: datos.categorias, 
+                fotos: datos.fotos || [] 
             };
+
+            console.log("Datos recibidos en Controller:", datosTransformados);
 
             const resultBody = productoSchema.safeParse(datosTransformados);
 
@@ -32,8 +39,8 @@ export class ProductoController {
 
             const productoCreado = await this.ProductoService.crearProducto(
                 resultBody.data, 
-                user, 
-                fotos 
+                user,
+                datosTransformados.fotos
             );
 
             if(productoCreado){
@@ -44,7 +51,8 @@ export class ProductoController {
                     titulo: productoCreado.titulo,
                     precio: productoCreado.precio,
                     moneda: productoCreado.moneda,
-                    stock: productoCreado.stock
+                    stock: productoCreado.stock,
+                    fotos: productoCreado.fotos
                 });
             } else{
             return res.status(400).send({ error: "No se pudo crear el producto" });
@@ -207,11 +215,11 @@ export class ProductoController {
 
 
 const productoSchema = z.object({
-  titulo: z.string(),
+  titulo: z.string().min(1, "El título es obligatorio"),
   descripcion: z.string().optional(), 
-  precio: z.number().min(0),
+  precio: z.number().positive("El precio debe ser positivo"),
   moneda: z.string(),
   stock: z.number().min(0),
   categorias: z.array(z.string()).optional(),
-  fotos: z.array(z.string()).optional(), 
+  fotos: z.array(z.string().url()).optional(), 
 });
