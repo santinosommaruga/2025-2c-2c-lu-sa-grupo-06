@@ -109,8 +109,8 @@ export class PedidoService{
         pedido.actualizarEstado(nuevoEstado, pedido.comprador, motivo);
         const pedidoActualizado = await this.PedidoRepository.actualizar(pedido.id, pedido);
 
-        // ENVIAR NOTIFICACION SI EL ESTADO ES ENTREGADO O CANCELADO
-        if(nuevoEstado === EstadoPedido.Entregado || nuevoEstado === EstadoPedido.Cancelado){
+        // ENVIAR NOTIFICACION SI EL ESTADO ES ENTREGADO, ENVIADO O CANCELADO
+        if(nuevoEstado === EstadoPedido.Entregado || nuevoEstado === EstadoPedido.Cancelado || nuevoEstado === EstadoPedido.Enviado ){
             this.NotificacionService.enviarNotificacion(pedidoActualizado)
                 .catch(err => {
                         console.error("Error al enviar notificación:", err);

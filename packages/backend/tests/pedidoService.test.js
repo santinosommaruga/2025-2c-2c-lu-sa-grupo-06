@@ -6,6 +6,12 @@ import { Moneda } from "../server/models/entities/enum.js";
 import { PedidoService } from "../server/services/PedidoService.js";
 import { DireccionEntrega } from "../server/models/entities/Pedido/direccionEntrega.js";
 
+const mockPedidoService = {
+        calcularPrecioUnitario: jest.fn(async(precio, monedaProducto, monedaPedido) =>{
+            return precio;
+        })
+    }
+
 describe("PedidoService.listarPedidos", () => {
     const mockRepoPedido = {
         listarTodosPorPagina: jest.fn(),
@@ -15,6 +21,7 @@ describe("PedidoService.listarPedidos", () => {
     const mockRepoUsuario = {};
     const mockProductoService = {};  
     //en teoría estos 3 no los necesito para este test, pero creo que los necesito para instanciar el pedido service
+
 
     const pedidoService = new PedidoService(mockRepoPedido, mockNotificacionService, mockRepoUsuario, mockProductoService);
     const usuarioEjemplo = new Usuario("Pepe", TipoUsuario.Comprador);
@@ -32,10 +39,10 @@ describe("PedidoService.listarPedidos", () => {
         mockRepoPedido.listarTodosPorPagina.mockResolvedValue(sampleData);
         mockRepoPedido.contarTodos.mockResolvedValue(4);
 
-        const resultado = await pedidoService.listarPedidos(1, 2, usuarioId);
+        const resultado = await pedidoService.listarPedidos(1, 2, usuarioId, usuarioEjemplo.tipo);
 
-        expect(mockRepoPedido.listarTodosPorPagina).toHaveBeenCalledWith(1, 2, usuarioId);
-        expect(mockRepoPedido.contarTodos).toHaveBeenCalledWith(usuarioId);
+        expect(mockRepoPedido.listarTodosPorPagina).toHaveBeenCalledWith(1, 2, { comprador: usuarioId}); //el filtro ese que genera el service
+        expect(mockRepoPedido.contarTodos).toHaveBeenCalledWith({comprador: usuarioId});
 
         expect(resultado).toEqual({
             pagina: 1,
@@ -93,7 +100,7 @@ describe("Cancelacion de un pedidoService", () => {
         mockRepoPedido.actualizar.mockResolvedValue(mockPedido);
         mockNotificacionService.enviarNotificacion.mockResolvedValue();
         
-        const resultado = await pedidoService.cambiarEstadoPedido(idPedido, Estado.Cancelado, motivoCancelacion);
+        const resultado = await pedidoService.cambiarEstadoPedido(idPedido, EstadoPedido.Cancelado, motivoCancelacion);
 
         expect(mockRepoPedido.obtenerPorId).toHaveBeenCalledWith(idPedido);
         expect(mockPedido.actualizarEstado).toHaveBeenCalledWith(EstadoPedido.Cancelado, mockPedido.comprador, motivoCancelacion)
@@ -106,7 +113,7 @@ describe("Cancelacion de un pedidoService", () => {
     test("Si no encuentra el pedido, no se puede cancelar", async () => {
         const idPedido = mockRepoPedido.obtenerPorId.mockResolvedValue(null)
 
-        expect(async () => await pedidoService.cambiarEstadoPedido(idPedido, Estado.Cancelado, "ya encontré el producto en otro lado").toThrow());
+        expect(async () => await pedidoService.cambiarEstadoPedido(idPedido, EstadoPedido.Cancelado, "ya encontré el producto en otro lado").toThrow());
                     
     })
 
@@ -138,10 +145,11 @@ describe("Envio de un pedido", () => {
         const mockPedido = {
             id: idPedido,
             comprador: usuarioEjemplo,
+            estado: EstadoPedido.En_Preparacion,
             actualizarEstado: jest.fn().mockImplementation(function (nuevoEstado, usuario, motivo) {
                  this.estado = nuevoEstado; 
-        }),         
-    };
+            }),         
+        };
        // const pedidoAEnviar = new Pedido(usuarioEjemplo, Moneda.Real, direccionEjemplo)
 
         mockRepoPedido.obtenerPorId.mockResolvedValue(mockPedido);
@@ -177,6 +185,9 @@ describe("PedidoService.crearPedido", () => {
     };
 
     const pedidoService = new PedidoService(mockRepoPedido, mockNotificacionService, mockRepoUsuario, mockProductoService);
+    
+    pedidoService.calcularPrecioUnitario = mockPedidoService.calcularPrecioUnitario;
+   
     const idComprador = "68e2ac92ca304178cdbb60c9";
     const idProducto = "65e2ac92ca584178cdbb30c4";
     const idPedido = "69e2ac22ca7941234cdba32d6"
