@@ -61,8 +61,8 @@ export class PedidoController {
 
         if(pedidos){
             res.status(200).json({
-                pagina: page,
-                porPagina: limit,
+                pagina: pedidos.pagina,
+                porPagina: pedidos.porPagina,
                 totalPaginas: pedidos.totalPaginas,
                 totalPedidos: pedidos.total,
                 
