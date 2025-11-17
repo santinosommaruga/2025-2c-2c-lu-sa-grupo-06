@@ -82,7 +82,14 @@ const Checkout = () => {
     console.error('Error al obtener el perfil del usuario:', error);
     throw error; 
     } 
-};
+  };
+
+  function adaptarMonedaALaBase(monedaFea){
+      if(monedaFea == 'ARS') return 'PESO_ARG';
+      else if(monedaFea == 'USD') return 'DOLAR_USA';
+      else if(monedaFea == 'BRL') return 'REAL';
+      else return 'PESO_ARG';
+  }
 
   const handleComprar = async () => {
     setCargando(true);
@@ -91,7 +98,7 @@ const Checkout = () => {
       const userID = await handleObtenerIdUsuario();
         const payload = {
           comprador: userID,
-          moneda: carrito[0]?.moneda || 'PESO_ARG',
+          moneda: adaptarMonedaALaBase(campos.moneda.valor),
           direccionEntrega: {
             calle: {
               calle: campos.direccion.valor,
