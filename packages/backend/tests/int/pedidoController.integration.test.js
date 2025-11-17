@@ -3,7 +3,7 @@ import { buildTestServer } from "./utils/buildTestServer.js";
 import { PedidoService } from "../../server/services/PedidoService.js";
 import pedidosRoutes from "../../server/routes/pedidosRoutes.js";
 import { PedidoController } from "../../server/controllers/PedidoController.js";
-import { jest } from "@jest/globals";
+import { expect, jest } from "@jest/globals";
 import jwt from "jsonwebtoken"; 
 import { EstadoPedido } from "../../server/models/entities/enum.js"; 
 
@@ -41,12 +41,16 @@ const tokenVendedor = jwt.sign(
     { expiresIn: '1h' }
 );
 
+const vendedorMock = { id: "1", nombre: "Luis"}
+
 const pedidoMock = {
     id: "1",
     comprador: { id: TEST_USER_ID_COMPRADOR, nombre: "Carlos" },
     estado: "CONFIRMADO",
     moneda: "PESO_ARG",
     calcularTotal: () => 100, 
+    fechaCreacion: new Date().toISOString(),
+    obtenerVendedor: jest.fn(() => vendedorMock),
     items: [{ 
         id: "1",
         producto: { id: "1", titulo: "Remera Test", precio: 100, moneda: "PESO_ARG" },
@@ -93,6 +97,10 @@ describe("GET /pedidos (Listar Pedidos por TipoUsuario y Paginación)", () => {
         expect(res.body.pedidos).toHaveLength(limiteMock);
         
         expect(mockProductoService.buscarPorVendedor).toHaveBeenCalledWith(TEST_USER_ID_VENDEDOR);
+
+        const primerPedido = res.body.pedidos[0];
+        expect(primerPedido.vendedorNombre).toBe("Luis");
+        expect(primerPedido.items[0].titulo).toBe("Remera Test");
     });
 
     test("COMPRADOR: Caso de Acceso Denegado (Token Faltante)", async () => {
